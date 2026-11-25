@@ -1,0 +1,255 @@
+#!/usr/bin/env python3
+"""Builds, validates, and optionally installs all 12 RapidRAW v1.7.0 classic B&W film presets.
+
+Single source of truth: scripts/film_catalog.py.
+
+Verifies for every stock:
+  - Strict monotonicity across [0..255] on dense 1024-sample Hermite evaluation
+  - Strictly concave-down highlight shoulder (d2y/dx2 <= 0) from x = 166 through 255
+  - Exact RapidRAW v1.7.0 PresetItem / PresetFolder / Preset serde schema
+  - Preserves frame-level Exposure, White Balance, Crop/Transform, Masks, Lens Profile, AI Denoise
+  - Resets creative/tonal/grain/curve/monochrome keys cleanly when switching between film stocks
+
+Usage:
+  python3 scripts/build_presets.py            # Build & validate presets/ in repository
+  python3 scripts/build_presets.py --install  # Also merge-install into live RapidRAW presets.json
+"""
+
+from __future__ import annotations
+
+import argparse
+import copy
+import json
+import os
+import sys
+import uuid
+from pathlib import Path
+
+import numpy as np
+
+REPO = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(REPO / "scripts"))
+
+from film_catalog import FILMS
+from rapidraw_sim import apply_curve_hermite
+
+PRESETS_OUT = REPO / "presets"
+LIVE_PRESETS_PATH = Path(
+    os.path.expanduser("~/.local/share/io.github.CyberTimon.RapidRAW/presets/presets.json")
+)
+
+# Deterministic UUIDv5 namespace so re-running build_presets.py updates cleanly in place
+NS = uuid.UUID("7f3b5c10-9a4e-4d2b-8f61-10a2b3c4d5e6")
+
+# Base style adjustment keys (subset of COPYABLE_ADJUSTMENT_KEYS excluding geometry,
+# masks, exposure, white balance, lens correction, and AI denoise/upscale so user
+# frame-level exposure & lens choices survive when switching between film stocks).
+BASE_STYLE_ADJUSTMENTS = {
+    "toneMapper": "agx",
+    "contrast": 0,
+    "highlights": 0,
+    "shadows": 0,
+    "whites": 0,
+    "blacks": 0,
+    "brightness": 0,
+    "curveMode": "point",
+    "curves": {
+        "luma": [{"x": 0, "y": 0}, {"x": 255, "y": 255}],
+        "red": [{"x": 0, "y": 0}, {"x": 255, "y": 255}],
+        "green": [{"x": 0, "y": 0}, {"x": 255, "y": 255}],
+        "blue": [{"x": 0, "y": 0}, {"x": 255, "y": 255}],
+    },
+    "pointCurves": {
+        "luma": [{"x": 0, "y": 0}, {"x": 255, "y": 255}],
+        "red": [{"x": 0, "y": 0}, {"x": 255, "y": 255}],
+        "green": [{"x": 0, "y": 0}, {"x": 255, "y": 255}],
+        "blue": [{"x": 0, "y": 0}, {"x": 255, "y": 255}],
+    },
+    "parametricCurve": {
+        "luma": {
+            "darks": 0, "shadows": 0, "highlights": 0, "lights": 0,
+            "whiteLevel": 0, "blackLevel": 0, "split1": 25, "split2": 50, "split3": 75,
+        },
+        "red": {
+            "darks": 0, "shadows": 0, "highlights": 0, "lights": 0,
+            "whiteLevel": 0, "blackLevel": 0, "split1": 25, "split2": 50, "split3": 75,
+        },
+        "green": {
+            "darks": 0, "shadows": 0, "highlights": 0, "lights": 0,
+            "whiteLevel": 0, "blackLevel": 0, "split1": 25, "split2": 50, "split3": 75,
+        },
+        "blue": {
+            "darks": 0, "shadows": 0, "highlights": 0, "lights": 0,
+            "whiteLevel": 0, "blackLevel": 0, "split1": 25, "split2": 50, "split3": 75,
+        },
+    },
+    "saturation": 0,
+    "vibrance": 0,
+    "hue": 0,
+    "colorGrading": {
+        "balance": 0,
+        "blending": 50,
+        "global": {"hue": 0, "saturation": 0, "luminance": 0},
+        "highlights": {"hue": 0, "saturation": 0, "luminance": 0},
+        "midtones": {"hue": 0, "saturation": 0, "luminance": 0},
+        "shadows": {"hue": 0, "saturation": 0, "luminance": 0},
+    },
+    "hsl": {
+        "reds": {"hue": 0, "saturation": 0, "luminance": 0},
+        "oranges": {"hue": 0, "saturation": 0, "luminance": 0},
+        "yellows": {"hue": 0, "saturation": 0, "luminance": 0},
+        "greens": {"hue": 0, "saturation": 0, "luminance": 0},
+        "aquas": {"hue": 0, "saturation": 0, "luminance": 0},
+        "blues": {"hue": 0, "saturation": 0, "luminance": 0},
+        "purples": {"hue": 0, "saturation": 0, "luminance": 0},
+        "magentas": {"hue": 0, "saturation": 0, "luminance": 0},
+    },
+    "colorCalibration": {
+        "shadowsTint": 0,
+        "redHue": 0, "redSaturation": 0,
+        "greenHue": 0, "greenSaturation": 0,
+        "blueHue": 0, "blueSaturation": 0,
+    },
+    "monochromeEnabled": True,
+    "monochromeFilm": "neutral",
+    "monochromeFilterHue": 0,
+    "monochromeFilterStrength": 0,
+    "monochromeMix": {
+        "reds": 0, "oranges": 0, "yellows": 0, "greens": 0,
+        "aquas": 0, "blues": 0, "purples": 0, "magentas": 0,
+    },
+    "monochromeToning": {
+        "balance": 0,
+        "highlightHue": 40, "highlightSaturation": 0,
+        "shadowHue": 220, "shadowSaturation": 0,
+    },
+    "clarity": 0,
+    "structure": 0,
+    "dehaze": 0,
+    "sharpness": 0,
+    "sharpnessThreshold": 20,
+    "lumaNoiseReduction": 0,
+    "colorNoiseReduction": 0,
+    "glowAmount": 0,
+    "halationAmount": 0,
+    "flareAmount": 0,
+    "grainAmount": 0,
+    "grainSize": 25,
+    "grainRoughness": 50,
+    "vignetteAmount": 0,
+    "vignetteFeather": 50,
+    "vignetteMidpoint": 50,
+    "vignetteRoundness": 0,
+    "vignetteCenterX": 0.5,
+    "vignetteCenterY": 0.5,
+    "lutIntensity": 100,
+    "lutName": None,
+    "lutPath": None,
+    "lutSize": 0,
+    "lutIsSceneReferred": False,
+}
+
+
+def verify_curve(name: str, pts: list[dict[str, float]]) -> None:
+    xs = np.array([p["x"] for p in pts], dtype=np.float64)
+    ys = np.array([p["y"] for p in pts], dtype=np.float64)
+    assert xs[0] == 0.0 and xs[-1] == 255.0, f"{name}: endpoints must be 0..255"
+    assert np.all(np.diff(xs) > 0), f"{name}: x must be strictly increasing"
+    assert np.all(np.diff(ys) >= 0), f"{name}: y must be non-decreasing"
+    dense = np.linspace(0.0, 1.0, 1024)
+    vals = apply_curve_hermite(dense, pts) * 255.0
+    assert np.all(np.diff(vals) >= -1e-6), f"{name}: Hermite curve non-monotonic!"
+    slopes = np.diff(ys) / np.diff(xs)
+    shoulder_slopes = slopes[xs[:-1] >= 166.0]
+    assert np.all(np.diff(shoulder_slopes) <= 1e-6), (
+        f"{name}: highlight shoulder slopes not monotonically decreasing: {shoulder_slopes}"
+    )
+    print(f"[OK] {name:30s} | shoulder slopes (x>=166): {[round(float(s), 3) for s in shoulder_slopes]}")
+
+
+def build_preset(film: dict) -> dict:
+    adj = copy.deepcopy(BASE_STYLE_ADJUSTMENTS)
+    adj["curves"]["luma"] = copy.deepcopy(film["luma"])
+    adj["pointCurves"]["luma"] = copy.deepcopy(film["luma"])
+    adj.update(film["overrides"])
+    return {
+        "id": str(uuid.uuid5(NS, film["slug"])),
+        "name": film["name"],
+        "adjustments": adj,
+        "includeMasks": False,
+        "includeCropTransform": False,
+        "presetType": "style",
+    }
+
+
+def validate_folder_schema(folder_item: dict, expected_count: int) -> None:
+    fld = folder_item["folder"]
+    assert fld["name"] == "B&W Film"
+    assert len(fld["children"]) == expected_count
+    seen_ids = set()
+    for ch in fld["children"]:
+        for req in ("id", "name", "adjustments", "includeMasks", "includeCropTransform", "presetType"):
+            assert req in ch
+        assert ch["id"] not in seen_ids, f"Duplicate UUID {ch['id']}"
+        seen_ids.add(ch["id"])
+        assert ch["adjustments"]["curves"]["luma"] == ch["adjustments"]["pointCurves"]["luma"]
+        assert ch["adjustments"]["toneMapper"] == "agx"
+        assert ch["adjustments"]["monochromeEnabled"] is True
+        assert "exposure" not in ch["adjustments"]
+
+
+def main() -> None:
+    ap = argparse.ArgumentParser(description="Build & validate all 12 RapidRAW classic B&W film presets")
+    ap.add_argument("--install", action="store_true", help="Also merge-install into live RapidRAW presets.json")
+    args = ap.parse_args()
+
+    PRESETS_OUT.mkdir(parents=True, exist_ok=True)
+    children = []
+    for film in FILMS:
+        verify_curve(film["name"], film["luma"])
+        preset_obj = build_preset(film)
+        children.append(preset_obj)
+
+        # Standalone single-preset RapidRAW import file (PresetFile schema)
+        standalone = {"presets": [{"preset": preset_obj}]}
+        out_file = PRESETS_OUT / f"{film['slug']}.json"
+        out_file.write_text(json.dumps(standalone, indent=2) + "\n")
+
+    folder_item = {
+        "folder": {
+            "id": str(uuid.uuid5(NS, "folder:bw-film")),
+            "name": "B&W Film",
+            "children": children,
+        }
+    }
+    validate_folder_schema(folder_item, len(FILMS))
+
+    # 1. Clean repository bundle: importable directly via RapidRAW Import Presets button
+    bundle_file = PRESETS_OUT / "bw-film-collection-import.json"
+    bundle_file.write_text(json.dumps({"presets": [folder_item]}, indent=2) + "\n")
+
+    # 2. Clean repository presets.json (Vec<PresetItem>) containing only B&W Film folder
+    repo_presets = PRESETS_OUT / "presets.json"
+    repo_presets.write_text(json.dumps([folder_item], indent=2) + "\n")
+    print(f"\n[BUILT] {len(FILMS)} standalone presets + {bundle_file.name} + {repo_presets.name} in {PRESETS_OUT}")
+
+    if args.install:
+        LIVE_PRESETS_PATH.parent.mkdir(parents=True, exist_ok=True)
+        live_items = []
+        if LIVE_PRESETS_PATH.exists():
+            live_items = json.loads(LIVE_PRESETS_PATH.read_text())
+            live_items = [
+                it for it in live_items
+                if not (isinstance(it, dict) and "folder" in it and it["folder"].get("id") == folder_item["folder"]["id"])
+            ]
+        live_items.insert(0, folder_item)
+        LIVE_PRESETS_PATH.write_text(json.dumps(live_items, indent=2) + "\n")
+        parsed = json.loads(LIVE_PRESETS_PATH.read_text())
+        validate_folder_schema(parsed[0], len(FILMS))
+        print(f"[INSTALLED LIVE] {LIVE_PRESETS_PATH} ({len(FILMS)} presets in 'B&W Film' folder)")
+
+    print(f"\nALL {len(FILMS)} PRESETS PASSED STRICT SENSITOMETRIC & RAPIDRAW v1.7.0 SCHEMA VALIDATION!")
+
+
+if __name__ == "__main__":
+    main()

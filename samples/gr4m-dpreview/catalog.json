@@ -1,0 +1,182 @@
+{
+  "01_portrait_window_iso320.dng": {
+    "iso": 320,
+    "fnumber": 2.8,
+    "shutter": "1/640",
+    "ev_comp": 0,
+    "black": 64,
+    "white": 16317,
+    "baseline_ev": 0.4940185547,
+    "orientation": 1
+  },
+  "02_desert_sun_iso160.dng": {
+    "iso": 160,
+    "fnumber": 16.0,
+    "shutter": "1/80",
+    "ev_comp": -0.3,
+    "black": 64,
+    "white": 16317,
+    "baseline_ev": -0.5059661865,
+    "orientation": 1
+  },
+  "03_landscape_river_iso160.dng": {
+    "iso": 160,
+    "fnumber": 8.0,
+    "shutter": "1/250",
+    "ev_comp": 0,
+    "black": 64,
+    "white": 16317,
+    "baseline_ev": -0.5059661865,
+    "orientation": 1
+  },
+  "06_skyscrapers_iso320.dng": {
+    "iso": 320,
+    "fnumber": 4.0,
+    "shutter": "1/1600",
+    "ev_comp": 0,
+    "black": 64,
+    "white": 16317,
+    "baseline_ev": 0.4940185547,
+    "orientation": 8
+  },
+  "07_night_puddle_iso12800.dng": {
+    "iso": 12800,
+    "fnumber": 5.6,
+    "shutter": "1/30",
+    "ev_comp": -1.3,
+    "black": 1024,
+    "white": 14327,
+    "baseline_ev": 0.3063812256,
+    "orientation": 8
+  },
+  "08_overcast_van_iso320.dng": {
+    "iso": 320,
+    "fnumber": 2.8,
+    "shutter": "1/800",
+    "ev_comp": 0,
+    "black": 64,
+    "white": 16317,
+    "baseline_ev": 0.4940185547,
+    "orientation": 8
+  },
+  "1311446772.dng": {
+    "iso": 1000,
+    "fnumber": 2.8,
+    "shutter": "1/30",
+    "ev_comp": -1.7,
+    "black": 256,
+    "white": 16124,
+    "baseline_ev": 0.476852417,
+    "orientation": 1
+  },
+  "3054785005.dng": {
+    "iso": 1000,
+    "fnumber": 2.8,
+    "shutter": "1/30",
+    "ev_comp": 0,
+    "black": 256,
+    "white": 16124,
+    "baseline_ev": 0.476852417,
+    "orientation": 1
+  },
+  "3208214667.dng": {
+    "iso": 5000,
+    "fnumber": 5.0,
+    "shutter": "1/30",
+    "ev_comp": 0,
+    "black": 1024,
+    "white": 15355,
+    "baseline_ev": 0.4063415527,
+    "orientation": 6
+  },
+  "3247430364.dng": {
+    "iso": 16000,
+    "fnumber": 4.0,
+    "shutter": "1/30",
+    "ev_comp": 0,
+    "black": 1024,
+    "white": 14324,
+    "baseline_ev": 0.3060760498,
+    "orientation": 1
+  },
+  "3515581489.dng": {
+    "iso": 25600,
+    "fnumber": 16.0,
+    "shutter": "1/20",
+    "ev_comp": -1.3,
+    "black": 1024,
+    "white": 14320,
+    "baseline_ev": 0.3056640625,
+    "orientation": 1
+  },
+  "4229965894.dng": {
+    "iso": 320,
+    "fnumber": 2.8,
+    "shutter": "1/1250",
+    "ev_comp": 0,
+    "black": 64,
+    "white": 16317,
+    "baseline_ev": 0.4940185547,
+    "orientation": 1
+  },
+  "4468084020.dng": {
+    "iso": 500,
+    "fnumber": 5.0,
+    "shutter": "1/30",
+    "ev_comp": 0,
+    "black": 128,
+    "white": 16253,
+    "baseline_ev": 0.4883422852,
+    "orientation": 1
+  },
+  "4894568562.dng": {
+    "iso": 320,
+    "fnumber": 5.0,
+    "shutter": "1/1600",
+    "ev_comp": -0.3,
+    "black": 64,
+    "white": 16317,
+    "baseline_ev": 0.4940185547,
+    "orientation": 1
+  },
+  "7817021369.dng": {
+    "iso": 1250,
+    "fnumber": 2.8,
+    "shutter": "1/30",
+    "ev_comp": -0.3,
+    "black": 256,
+    "white": 16124,
+    "baseline_ev": 0.476852417,
+    "orientation": 1
+  },
+  "8033691929.dng": {
+    "iso": 3200,
+    "fnumber": 2.8,
+    "shutter": "1/30",
+    "ev_comp": 0,
+    "black": 1024,
+    "white": 15355,
+    "baseline_ev": 0.4063415527,
+    "orientation": 8
+  },
+  "9558896950.dng": {
+    "iso": 320,
+    "fnumber": 2.8,
+    "shutter": "1/500",
+    "ev_comp": -0.7,
+    "black": 64,
+    "white": 16317,
+    "baseline_ev": 0.4940185547,
+    "orientation": 1
+  },
+  "9905533228.dng": {
+    "iso": 4000,
+    "fnumber": 2.8,
+    "shutter": "1/30",
+    "ev_comp": -0.3,
+    "black": 1024,
+    "white": 15355,
+    "baseline_ev": 0.4063415527,
+    "orientation": 1
+  }
+}

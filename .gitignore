@@ -1,0 +1,19 @@
+# Heavy / third-party raw DNGs and unpacked linear TIFFs (reproducible via samples/MANIFEST.md)
+samples/**/*.dng
+samples/**/*.DNG
+samples/**/*.tiff
+samples/**/*.tif
+samples/real-film-scans/**/*.jpg
+samples/real-film-scans/**/*.jpeg
+samples/real-film-scans/**/*.png
+samples/real-film-scans/**/*.tif
+
+# Downloaded manufacturer PDF datasheets (links and digitized tables live in data/ and docs/)
+data/datasheets/*.pdf
+
+# Python caches & temporary scratch files
+__pycache__/
+*.pyc
+.pytest_cache/
+*.tmp
+.DS_Store
