@@ -16,7 +16,7 @@
 | **Darkroom Print Model** | Grade 2.25 fiber with authentic D_min = 0.32 base-fog charcoal floor (Q = 1.05) |
 | **Datasheet RMS Granularity** | `28` (48 um diffuse aperture) |
 | **Datasheet Resolving Power** | `32 / 70 lines/mm` |
-| **Measured Simulation Z5 Grain** | `17.58 / 255` RMS, `5.47 px/cycle` at 6224 px |
+| **Measured Simulation Z5 Grain** | `17.88 / 255` RMS, `5.45 px/cycle` at 6224 px |
 | **RapidRAW Micro-Contrast & Glow** | Clarity `3` · Structure `12` · Glow `6` |
 | **RapidRAW Grain Parameters** | Amount `72` · Size `68` · Roughness `84` |
 | **Highlight Shoulder Slopes (`x >= 166`)** | `[0.964, 0.775, 0.577, 0.489]` (strictly concave-down) |
@@ -63,13 +63,13 @@ Evaluated via the exact RapidRAW v1.7.0 GPU shader simulation (`scripts/rapidraw
 
 | DPReview GR IV Monochrome Scene | `p5` (AgX) | `p25` (AgX) | `p50` (AgX) | `p99` (AgX) | `IQR` (AgX) | Clip White `>=253` |
 |---|---:|---:|---:|---:|---:|---:|
-| Portrait / Window (ISO 320) | `12` (`3`) | `18` (`19`) | `70` (`73`) | `232` (`221`) | `124` (`110`) | `0.00%` |
-| Harsh Desert Sun (ISO 160) | `14` (`11`) | `29` (`38`) | `63` (`67`) | `167` (`146`) | `70` (`58`) | `0.00%` |
-| River & Rock (ISO 160) | `13` (`7`) | `21` (`26`) | `79` (`79`) | `188` (`160`) | `132` (`114`) | `0.00%` |
-| Architectural Louvers (ISO 320) | `10` (`0`) | `13` (`3`) | `26` (`33`) | `199` (`174`) | `105` (`108`) | `0.00%` |
-| Studio High-DR (ISO 500) | `11` (`2`) | `18` (`20`) | `72` (`73`) | `247` (`255`) | `131` (`114`) | `0.00%` |
-| Subway Platform (ISO 1250) | `11` (`3`) | `16` (`15`) | `27` (`35`) | `226` (`214`) | `40` (`46`) | `0.00%` |
-| Night Neon Puddle (ISO 12800) | `9` (`0`) | `11` (`0`) | `13` (`4`) | `242` (`247`) | `8` (`20`) | `0.00%` |
+| Portrait / Window (ISO 320) | `10` (`2`) | `16` (`13`) | `50` (`58`) | `220` (`200`) | `101` (`98`) | `0.00%` |
+| Harsh Desert Sun (ISO 160) | `15` (`16`) | `42` (`51`) | `84` (`84`) | `192` (`167`) | `82` (`64`) | `0.00%` |
+| River & Rock (ISO 160) | `13` (`11`) | `29` (`37`) | `102` (`97`) | `212` (`182`) | `146` (`124`) | `0.00%` |
+| Architectural Louvers (ISO 320) | `9` (`0`) | `12` (`1`) | `20` (`22`) | `186` (`155`) | `81` (`91`) | `0.00%` |
+| Studio High-DR (ISO 500) | `10` (`1`) | `16` (`13`) | `51` (`57`) | `240` (`235`) | `108` (`102`) | `0.00%` |
+| Subway Platform (ISO 1250) | `10` (`1`) | `14` (`9`) | `21` (`25`) | `211` (`193`) | `27` (`40`) | `0.00%` |
+| Night Neon Puddle (ISO 12800) | `8` (`0`) | `11` (`0`) | `13` (`3`) | `239` (`243`) | `8` (`17`) | `0.00%` |
 
 ---
 

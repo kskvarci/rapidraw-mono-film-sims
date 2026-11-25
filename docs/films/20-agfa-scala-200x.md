@@ -16,10 +16,10 @@
 | **Darkroom Print Model** | Direct-positive slide transmittance (no negative-paper cascade; D_max 3.01) |
 | **Datasheet RMS Granularity** | `11` (48 um diffuse aperture) |
 | **Datasheet Resolving Power** | `50 / 120 lines/mm` |
-| **Measured Simulation Z5 Grain** | `7.24 / 255` RMS, `4.41 px/cycle` at 6224 px |
+| **Measured Simulation Z5 Grain** | `7.30 / 255` RMS, `4.39 px/cycle` at 6224 px |
 | **RapidRAW Micro-Contrast & Glow** | Clarity `8` · Structure `10` · Glow `2` |
 | **RapidRAW Grain Parameters** | Amount `29` · Size `38` · Roughness `42` |
-| **Highlight Shoulder Slopes (`x >= 166`)** | `[1.229, 0.585, 0.359, 0.237]` (strictly concave-down) |
+| **Highlight Shoulder Slopes (`x >= 166`)** | `[1.179, 0.6, 0.273, 0.158]` (strictly concave-down) |
 | **Real 35mm Reference Corpus** | **8 independent scans** from **8 unique photographers** (flickr: 4, wikimedia: 4) |
 
 ---
@@ -41,16 +41,16 @@ The tone curve is derived by cascading the digitized manufacturer D–log H nega
 | Input `x` (Post-AgX sRGB) | Output `y` (Film sRGB) | Delta (`y - x`) |
 |---:|---:|---:|
 | `  0.0` | `  1.0` | ` +1.0` |
-| ` 12.0` | `  1.4` | `-10.6` |
-| ` 26.0` | `  3.8` | `-22.2` |
-| ` 46.0` | ` 16.7` | `-29.3` |
-| ` 72.0` | ` 43.2` | `-28.8` |
-| `102.0` | ` 90.5` | `-11.5` |
-| `134.0` | `145.7` | `+11.7` |
-| `166.0` | `196.5` | `+30.5` |
-| `194.0` | `230.9` | `+36.9` |
-| `214.0` | `242.6` | `+28.6` |
-| `236.0` | `250.5` | `+14.5` |
+| ` 12.0` | `  1.0` | `-11.0` |
+| ` 26.0` | `  5.0` | `-21.0` |
+| ` 46.0` | ` 21.0` | `-25.0` |
+| ` 72.0` | ` 51.0` | `-21.0` |
+| `102.0` | ` 98.0` | ` -4.0` |
+| `134.0` | `152.0` | `+18.0` |
+| `166.0` | `201.0` | `+35.0` |
+| `194.0` | `234.0` | `+40.0` |
+| `214.0` | `246.0` | `+32.0` |
+| `236.0` | `252.0` | `+16.0` |
 | `255.0` | `255.0` | ` +0.0` |
 
 ---
@@ -63,13 +63,13 @@ Evaluated via the exact RapidRAW v1.7.0 GPU shader simulation (`scripts/rapidraw
 
 | DPReview GR IV Monochrome Scene | `p5` (AgX) | `p25` (AgX) | `p50` (AgX) | `p99` (AgX) | `IQR` (AgX) | Clip White `>=253` |
 |---|---:|---:|---:|---:|---:|---:|
-| Portrait / Window (ISO 320) | `1` (`3`) | `2` (`19`) | `44` (`73`) | `246` (`221`) | `137` (`110`) | `0.34%` |
-| Harsh Desert Sun (ISO 160) | `1` (`11`) | `10` (`38`) | `37` (`67`) | `167` (`146`) | `70` (`58`) | `0.00%` |
-| River & Rock (ISO 160) | `1` (`7`) | `4` (`26`) | `54` (`79`) | `189` (`160`) | `152` (`114`) | `0.00%` |
-| Architectural Louvers (ISO 320) | `1` (`0`) | `1` (`3`) | `7` (`33`) | `211` (`174`) | `106` (`108`) | `0.00%` |
-| Studio High-DR (ISO 500) | `1` (`2`) | `2` (`20`) | `46` (`73`) | `255` (`255`) | `145` (`114`) | `5.06%` |
-| Subway Platform (ISO 1250) | `1` (`3`) | `2` (`15`) | `8` (`35`) | `243` (`214`) | `28` (`46`) | `0.52%` |
-| Night Neon Puddle (ISO 12800) | `1` (`0`) | `1` (`0`) | `1` (`4`) | `253` (`247`) | `1` (`20`) | `1.38%` |
+| Portrait / Window (ISO 320) | `1` (`2`) | `1` (`13`) | `33` (`58`) | `239` (`200`) | `112` (`98`) | `0.02%` |
+| Harsh Desert Sun (ISO 160) | `1` (`16`) | `26` (`51`) | `70` (`84`) | `203` (`167`) | `94` (`64`) | `0.00%` |
+| River & Rock (ISO 160) | `1` (`11`) | `13` (`37`) | `92` (`97`) | `223` (`182`) | `181` (`124`) | `0.00%` |
+| Architectural Louvers (ISO 320) | `1` (`0`) | `1` (`1`) | `3` (`22`) | `190` (`155`) | `81` (`91`) | `0.00%` |
+| Studio High-DR (ISO 500) | `1` (`1`) | `1` (`13`) | `33` (`57`) | `252` (`235`) | `121` (`102`) | `0.43%` |
+| Subway Platform (ISO 1250) | `1` (`1`) | `1` (`9`) | `4` (`25`) | `235` (`193`) | `23` (`40`) | `0.14%` |
+| Night Neon Puddle (ISO 12800) | `1` (`0`) | `1` (`0`) | `1` (`3`) | `253` (`243`) | `1` (`17`) | `1.34%` |
 
 ---
 

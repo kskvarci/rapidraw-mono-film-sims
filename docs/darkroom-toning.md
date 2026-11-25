@@ -23,12 +23,12 @@ Inspecting RapidRAW's preset engine (`src/components/panel/right/PresetsPanel.ts
 
 | ID | Toner Preset | Shadow (`Hue / Sat`) | Highlight (`Hue / Sat`) | Balance | Exact OKLab Neutral Ramp (`L=20% / 50% / 80%`) | Preset File |
 |---|---|---|---|---:|---|---|
-| `T01` | **Toner: Selenium Fiber** | `305° / 14` | `42° / 4` | `-20` | `RGB(57, 48, 55)` / `RGB(132, 126, 128)` / `RGB(206, 204, 201)` | [`presets/toning/t01-selenium-fiber.json`](../presets/toning/t01-selenium-fiber.json) |
-| `T02` | **Toner: Warmtone Chlorobromide Fiber** | `34° / 16` | `44° / 18` | `+10` | `RGB(59, 49, 40)` / `RGB(135, 126, 113)` / `RGB(211, 203, 189)` | [`presets/toning/t02-warmtone-chlorobromide.json`](../presets/toning/t02-warmtone-chlorobromide.json) |
-| `T03` | **Toner: Classic Archival Sepia** | `30° / 30` | `40° / 34` | `+5` | `RGB(66, 46, 32)` / `RGB(144, 124, 102)` / `RGB(220, 201, 177)` | [`presets/toning/t03-classic-archival-sepia.json`](../presets/toning/t03-classic-archival-sepia.json) |
-| `T04` | **Toner: Split-Tone Selenium + Warm Fiber** | `295° / 20` | `42° / 20` | `+0` | `RGB(58, 47, 56)` / `RGB(136, 125, 118)` / `RGB(213, 203, 188)` | [`presets/toning/t04-split-selenium-warmtone.json`](../presets/toning/t04-split-selenium-warmtone.json) |
-| `T05` | **Toner: Gold Chloride Blue-Black** | `218° / 18` | `212° / 10` | `-15` | `RGB(45, 51, 63)` / `RGB(122, 128, 138)` / `RGB(200, 205, 212)` | [`presets/toning/t05-gold-chloride-blue-black.json`](../presets/toning/t05-gold-chloride-blue-black.json) |
-| `T06` | **Toner: Cyanotype Prussian Blue** | `214° / 68` | `206° / 28` | `-12` | `RGB(23, 50, 93)` / `RGB(107, 129, 160)` / `RGB(189, 206, 225)` | [`presets/toning/t06-cyanotype-prussian-blue.json`](../presets/toning/t06-cyanotype-prussian-blue.json) |
+| `T01` | **Toner: Selenium Fiber** | `305° / 14` | `42° / 4` | `-20` | `RGB(56, 48, 54)` / `RGB(132, 126, 129)` / `RGB(206, 204, 201)` | [`presets/toning/t01-selenium-fiber.json`](../presets/toning/t01-selenium-fiber.json) |
+| `T02` | **Toner: Warmtone Chlorobromide Fiber** | `34° / 16` | `44° / 18` | `+10` | `RGB(58, 49, 40)` / `RGB(136, 127, 114)` / `RGB(211, 203, 190)` | [`presets/toning/t02-warmtone-chlorobromide.json`](../presets/toning/t02-warmtone-chlorobromide.json) |
+| `T03` | **Toner: Classic Archival Sepia** | `30° / 30` | `40° / 34` | `+5` | `RGB(66, 46, 32)` / `RGB(145, 124, 102)` / `RGB(220, 201, 177)` | [`presets/toning/t03-classic-archival-sepia.json`](../presets/toning/t03-classic-archival-sepia.json) |
+| `T04` | **Toner: Split-Tone Selenium + Warm Fiber** | `295° / 20` | `42° / 20` | `+0` | `RGB(57, 47, 56)` / `RGB(137, 126, 119)` / `RGB(213, 203, 188)` | [`presets/toning/t04-split-selenium-warmtone.json`](../presets/toning/t04-split-selenium-warmtone.json) |
+| `T05` | **Toner: Gold Chloride Blue-Black** | `218° / 18` | `212° / 10` | `-15` | `RGB(44, 51, 62)` / `RGB(123, 129, 139)` / `RGB(200, 205, 212)` | [`presets/toning/t05-gold-chloride-blue-black.json`](../presets/toning/t05-gold-chloride-blue-black.json) |
+| `T06` | **Toner: Cyanotype Prussian Blue** | `214° / 68` | `206° / 28` | `-12` | `RGB(23, 50, 92)` / `RGB(108, 130, 161)` / `RGB(190, 206, 225)` | [`presets/toning/t06-cyanotype-prussian-blue.json`](../presets/toning/t06-cyanotype-prussian-blue.json) |
 
 ---
 

@@ -37,7 +37,7 @@ EXIF characterization across 20 real GR IV Monochrome DNGs revealed ISO-dependen
 | ISO 3200–5000 | 1024 | 15355 | `+0.406 EV` | High gain |
 | ISO 12800–25600 | 1024 | 14320–14327 | `+0.306 EV` | Extended high ISO |
 
-RapidRAW automatically reads and applies each DNG's `BaselineExposure` tag before tone mapping, normalizing every ISO step to the same scene-referred 18% middle-gray reference (`L = 0.18`). Accordingly, **every preset leaves `exposure`, `contrast`, `highlights`, `shadows`, `whites`, and `blacks` at `0`** and encodes its entire sensitometric transfer in the scene-independent post-AgX `curves.luma` spline. This ensures:
+RapidRAW v1.7.0 renders Ricoh GR IV Monochrome `LinearRaw` DNGs at an effective `BaselineExposure = 0.0 EV` in its production GPU pipeline (verified directly against headless `rapidraw export` across all 7 ISO 160–12,800 DNGs; upstream `main` subsequently added DNG `BaselineExposure` handling). Because ISO 160 DNGs carry `-0.506 EV` and ISO 320–1250 DNGs carry `+0.477` to `+0.494 EV` tags around the same neutral AgX midtone, **every preset leaves `exposure`, `contrast`, `highlights`, `shadows`, `whites`, and `blacks` at `0`** and encodes its entire sensitometric transfer in the scene-independent post-AgX `curves.luma` spline calibrated directly against RapidRAW v1.7.0's actual GPU output. This ensures:
 
 - Identical tonal behavior across ISO 160 through ISO 25,600.
 - Identical behavior across high-key, low-key, and normal scenes (avoiding RapidRAW's scene-adaptive `contrast` pivot).
@@ -45,9 +45,15 @@ RapidRAW automatically reads and applies each DNG's `BaselineExposure` tag befor
 
 ---
 
-## 3. Exact RapidRAW v1.7.0 Pipeline Order (`shader.wgsl`)
+## 3. Direct Headless GPU Execution & RapidRAW v1.7.0 Pipeline Order (`shader.wgsl`)
 
-Our Python/NumPy simulator (`scripts/rapidraw_sim.py`) reproduces RapidRAW v1.7.0's exact shader order:
+All **71 proof images** (`66` per-film + `5` master overview sheets), **1:1 native `6192×4128` pixel crops**, **Zone V grain RMS / 2D FFT scale measurements**, **OKLab darkroom toning swatches**, and **all telemetry in `data/validation_metrics.json`** are exported **directly through the real installed RapidRAW v1.7.0 Vulkan GPU binary** using its headless CLI:
+
+```bash
+rapidraw export <dng_batch_dir> --output <out_dir> --format tiff --tiff-bit-depth 8 --adjustments <preset_adjustments.json>
+```
+
+Our Python/NumPy port (`scripts/rapidraw_sim.py`, selectable via `--engine sim` for machines without RapidRAW installed) reproduces RapidRAW v1.7.0's exact WGSL shader order and is automatically cross-checked against the real GPU binary (`≤ 1.0 / 255` maximum percentile error across `p5`–`p99` on Default AgX and Kodak Tri-X 400, and `≤ 1 / 255` max RGB delta across all 6 OKLab darkroom toners at `L = 20%, 50%, 80%`):
 
 1. **Sharpening & automatic `grain_softness`** — Adding grain triggers `grain_softness = min(grain_amount * 3.75, 1.0) * min(grain_size_u, 1.0) * 0.75`, gently softening sub-pixel digital crispness to mirror emulsion optical turbidity.
 2. **Local contrast (`clarity` /125, `structure` /125)** — Guided-filter log2 fine and broad detail layers; models Eberhard chemical adjacency and semi-condenser micro-contrast without unsharp-mask edge halos (`sharpness = 0` on all presets unless specifically required).

@@ -2,11 +2,17 @@
 """Standardized validation, telemetry, and 3-artifact proof-pack generator for all 22 film sims
 plus the 6 stackable OKLab darkroom paper toners.
 
+When the `rapidraw` binary is installed (default `--engine auto`), ALL 7-scene renders,
+100% native 6192x4128 pixel crops, Zone V grain RMS / FFT measurements, and OKLab darkroom
+toning proofs are exported directly through RapidRAW's real headless Vulkan GPU pipeline
+(`rapidraw export ... --adjustments <json>`). Pass `--engine sim` to fall back to the
+Python/NumPy shader replica (`rapidraw_sim.py`).
+
 For each film stock in scripts/film_catalog.py, this script:
   1. Validates strict monotonicity, strictly concave-down highlight shoulder (x >= 166),
-     and Zone V procedural grain metrics (RMS and spatial px/cycle at native 6224px).
-  2. Evaluates the exact RapidRAW v1.7.0 shader simulation across 7 diverse-lighting
-     DPReview Ricoh GR IV Monochrome DNGs (ISO 160 to ISO 12,800).
+     and Zone V procedural grain metrics (RMS and spatial px/cycle at native 6K resolution).
+  2. Evaluates all 7 diverse-lighting DPReview Ricoh GR IV Monochrome DNGs (ISO 160 to 12,800)
+     plus ISO 16,000 nocturnal street crop directly through RapidRAW.
   3. Generates the standardized 3-artifact proof pack under renders/films/<slug>/:
        - 01-transfer-curve.png         (Scene EV -> sRGB vs Default AgX & family peers)
        - 02-lighting-contact-sheet.png (6-scene Default AgX vs Film lighting proof sheet)
@@ -22,18 +28,26 @@ For each film stock in scripts/film_catalog.py, this script:
 
 from __future__ import annotations
 
+import argparse
 import json
 import math
+import re
+import shutil
+import subprocess
 import sys
+import tempfile
+import time
 from pathlib import Path
 from typing import Any
 
 import numpy as np
 from PIL import Image, ImageDraw, ImageFont
+from scipy.ndimage import gaussian_filter
 
 REPO = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(REPO / "scripts"))
 
+from build_presets import build_preset, build_toner_preset
 from film_catalog import DARKROOM_TONERS, FILMS, FILMS_BY_SLUG
 from film_physics import agx_tonemap_ev
 from rapidraw_sim import (
@@ -156,8 +170,27 @@ def compute_stats(img_u8: np.ndarray) -> dict[str, float]:
     }
 
 
-def measure_z5_grain(film: dict[str, Any]) -> dict[str, float]:
-    """Measure Zone V procedural grain RMS (0-255) and dominant spatial scale (px/cyc) on 512x512 native tile."""
+def measure_z5_grain_from_patch(patch_u8: np.ndarray) -> dict[str, float]:
+    """Compute Zone V procedural grain RMS (0-255) and dominant spatial scale (px/cyc) on a 512x512 native tile."""
+    arr = patch_u8.astype(np.float64)
+    if arr.ndim == 3:
+        arr = arr[..., 0]
+    rms = float(arr.std())
+    f = np.fft.fftshift(np.abs(np.fft.fft2(arr - arr.mean())) ** 2)
+    h, w = arr.shape
+    yy, xx = np.ogrid[-(h // 2) : h - (h // 2), -(w // 2) : w - (w // 2)]
+    rr = np.sqrt((xx / float(w)) ** 2 + (yy / float(h)) ** 2)  # cycles / pixel
+    mask = (rr >= 0.02) & (rr <= 0.48)
+    mean_freq = float((rr[mask] * f[mask]).sum() / max(f[mask].sum(), 1e-9))
+    px_per_cyc = 1.0 / max(mean_freq, 1e-6)
+    return {
+        "z5_rms_255": round(rms, 2),
+        "px_per_cycle_6k": round(px_per_cyc, 2),
+    }
+
+
+def measure_z5_grain_sim(film: dict[str, Any]) -> dict[str, float]:
+    """Fallback Python/NumPy Zone V grain measurement when --engine sim is selected."""
     tile = np.full((512, 512), 0.18, dtype=np.float32)
     out_f = simulate_rapidraw(
         tile,
@@ -166,18 +199,174 @@ def measure_z5_grain(film: dict[str, Any]) -> dict[str, float]:
         downsample=1,
         crop_box=(2000, 1500, 2512, 2012),
     )
-    arr = out_f.astype(np.float64) * 255.0
-    rms = float(arr.std())
-    f = np.fft.fftshift(np.abs(np.fft.fft2(arr - arr.mean())) ** 2)
-    yy, xx = np.ogrid[-256:256, -256:256]
-    rr = np.sqrt(xx * xx + yy * yy) / 512.0  # cycles / pixel
-    mask = (rr >= 0.02) & (rr <= 0.48)
-    mean_freq = float((rr[mask] * f[mask]).sum() / max(f[mask].sum(), 1e-9))
-    px_per_cyc = 1.0 / max(mean_freq, 1e-6)
-    return {
-        "z5_rms_255": round(rms, 2),
-        "px_per_cycle_6k": round(px_per_cyc, 2),
-    }
+    return measure_z5_grain_from_patch(out_f * 255.0)
+
+
+def extract_100pct_crop(
+    img: np.ndarray,
+    cx_frac: float,
+    cy_frac: float,
+    crop_w: int = 460,
+    crop_h: int = 340,
+) -> np.ndarray:
+    h, w = img.shape[:2]
+    cx, cy = int(w * cx_frac), int(h * cy_frac)
+    x0 = max(0, min(w - crop_w, cx - crop_w // 2))
+    y0 = max(0, min(h - crop_h, cy - crop_h // 2))
+    return np.ascontiguousarray(img[y0 : y0 + crop_h, x0 : x0 + crop_w])
+
+
+class RapidRawGpuRunner:
+    """Headless Vulkan GPU exporter wrapping the real installed `rapidraw export` CLI."""
+
+    def __init__(self, binary: str) -> None:
+        self.binary = binary
+        self.version = "rapidraw-unknown"
+        self.gpu_adapter = "unknown"
+        self._tmpdir = Path(tempfile.mkdtemp(prefix="rapidraw-film-validate-"))
+        self.dng_batch_dir = self._tmpdir / "dng_batch"
+        self.dng_batch_dir.mkdir(parents=True, exist_ok=True)
+
+        # Stage symlinks to all 7 SCENES + ISO 16,000 nocturnal street crop DNG
+        dng_names = [dng for _, _, dng in SCENES] + ["3247430364.dng"]
+        for dng in dng_names:
+            src = DPREVIEW_DIR / dng
+            if not src.exists():
+                raise FileNotFoundError(f"Missing sample DNG: {src}")
+            (self.dng_batch_dir / dng).symlink_to(src)
+
+        # Stage uniform 6192x4128 Zone V plate (PNG=116 -> sRGB ~127/255 under Default AgX)
+        self.z5_plate_path = self._tmpdir / "z5_plate_6192x4128.png"
+        z5_arr = np.full((4128, 6192, 3), 116, dtype=np.uint8)
+        Image.fromarray(z5_arr, mode="RGB").save(self.z5_plate_path)
+
+        # Stage 3-file toning batch (Portrait DNG + River DNG + 0..255 horizontal ramp PNG)
+        self.toning_batch_dir = self._tmpdir / "toning_batch"
+        self.toning_batch_dir.mkdir(parents=True, exist_ok=True)
+        (self.toning_batch_dir / "01_portrait_window_iso320.dng").symlink_to(
+            DPREVIEW_DIR / "01_portrait_window_iso320.dng"
+        )
+        (self.toning_batch_dir / "03_landscape_river_iso160.dng").symlink_to(
+            DPREVIEW_DIR / "03_landscape_river_iso160.dng"
+        )
+        ramp_x = np.linspace(0, 255, 1024, dtype=np.uint8)
+        ramp_rgb = np.repeat(np.tile(ramp_x[None, :], (64, 1))[..., None], 3, axis=2)
+        Image.fromarray(ramp_rgb, mode="RGB").save(self.toning_batch_dir / "toning_ramp.png")
+
+    def close(self) -> None:
+        shutil.rmtree(self._tmpdir, ignore_errors=True)
+
+    def _run_export(self, input_path: Path, adjustments: dict[str, Any], tag: str) -> Path:
+        out_dir = self._tmpdir / f"out_{tag}"
+        if out_dir.exists():
+            shutil.rmtree(out_dir)
+        out_dir.mkdir(parents=True, exist_ok=True)
+        adj_file = self._tmpdir / f"adj_{tag}.json"
+        adj_file.write_text(json.dumps(adjustments))
+
+        proc = subprocess.run(
+            [
+                self.binary,
+                "export",
+                str(input_path),
+                "--output",
+                str(out_dir),
+                "--format",
+                "tiff",
+                "--tiff-bit-depth",
+                "8",
+                "--adjustments",
+                str(adj_file),
+            ],
+            capture_output=True,
+            text=True,
+            check=True,
+        )
+        combined = (proc.stdout or "") + "\n" + (proc.stderr or "")
+        if self.gpu_adapter == "unknown":
+            m_gpu = re.search(r"Successfully initialized GPU:\s*(.+)", combined)
+            if m_gpu:
+                self.gpu_adapter = m_gpu.group(1).strip()
+            else:
+                m_alt = re.search(r"(AMD Radeon[^\n]+|NVIDIA[^\n]+|Intel[^\n]+)", combined)
+                if m_alt:
+                    self.gpu_adapter = m_alt.group(1).strip()
+                else:
+                    self.gpu_adapter = "Vulkan GPU (wgpu headless)"
+        if self.version == "rapidraw-unknown":
+            m_ver = re.search(r"rapidraw-([0-9]+\.[0-9]+\.[0-9]+)", str(Path(self.binary).resolve()))
+            self.version = f"rapidraw-{m_ver.group(1)}" if m_ver else "rapidraw-cli"
+        return out_dir
+
+    def export_dng_batch(
+        self, adjustments: dict[str, Any], tag: str
+    ) -> tuple[dict[str, np.ndarray], dict[str, dict[str, float]], dict[str, np.ndarray]]:
+        """Export all 8 real GR IV Monochrome DNGs in one GPU pass, returning downsampled tiles,
+        full-resolution 25.5MP stats, and exact 1:1 native 6192x4128 crops."""
+        out_dir = self._run_export(self.dng_batch_dir, adjustments, tag)
+        renders: dict[str, np.ndarray] = {}
+        stats: dict[str, dict[str, float]] = {}
+        crops: dict[str, np.ndarray] = {}
+
+        crop_specs = {
+            "01_portrait_window_iso320.dng": ("portrait_100", 0.44, 0.50),
+            "02_desert_sun_iso160.dng": ("desert_100", 0.45, 0.28),
+            "3247430364.dng": ("night16k_100", 0.50, 0.50),
+        }
+
+        for skey, _, dng_name in SCENES:
+            stem = Path(dng_name).stem
+            tif_path = out_dir / f"{stem}_edited.tiff"
+            with Image.open(tif_path) as im:
+                full = np.asarray(im, dtype=np.uint8)
+            gray = full[..., 0] if full.ndim == 3 else full
+            stats[skey] = compute_stats(gray)
+            # Downsample 4x cleanly for contact sheets while keeping full-res stats above
+            renders[skey] = np.ascontiguousarray(gray[::4, ::4])
+            if dng_name in crop_specs:
+                ckey, cx, cy = crop_specs[dng_name]
+                crops[ckey] = extract_100pct_crop(gray, cx, cy, 460, 340)
+
+        # ISO 16,000 nocturnal street crop
+        with Image.open(out_dir / "3247430364_edited.tiff") as im:
+            full16 = np.asarray(im, dtype=np.uint8)
+        gray16 = full16[..., 0] if full16.ndim == 3 else full16
+        ckey, cx, cy = crop_specs["3247430364.dng"]
+        crops[ckey] = extract_100pct_crop(gray16, cx, cy, 460, 340)
+
+        shutil.rmtree(out_dir, ignore_errors=True)
+        return renders, stats, crops
+
+    def measure_z5_grain_gpu(self, film: dict[str, Any]) -> dict[str, float]:
+        """Measure Zone V grain directly from RapidRAW's real WGSL grain shader at native 6192x4128."""
+        ov = film["overrides"]
+        adj = {
+            "toneMapper": "agx",
+            "monochromeEnabled": True,
+            "grainAmount": ov["grainAmount"],
+            "grainSize": ov["grainSize"],
+            "grainRoughness": ov["grainRoughness"],
+        }
+        out_dir = self._run_export(self.z5_plate_path, adj, f"z5_{film['slug']}")
+        with Image.open(out_dir / "z5_plate_6192x4128_edited.tiff") as im:
+            full = np.asarray(im, dtype=np.uint8)
+        patch = full[1800:2312, 2840:3352, 0]
+        shutil.rmtree(out_dir, ignore_errors=True)
+        return measure_z5_grain_from_patch(patch)
+
+    def export_toning_batch(
+        self, adjustments: dict[str, Any], tag: str
+    ) -> tuple[np.ndarray, np.ndarray, np.ndarray]:
+        """Export Portrait DNG, River DNG, and luminance ramp PNG through real GPU OKLab toning."""
+        out_dir = self._run_export(self.toning_batch_dir, adjustments, f"tone_{tag}")
+        with Image.open(out_dir / "01_portrait_window_iso320_edited.tiff") as im:
+            port_rgb = np.ascontiguousarray(np.asarray(im, dtype=np.uint8)[::4, ::4, :3])
+        with Image.open(out_dir / "03_landscape_river_iso160_edited.tiff") as im:
+            riv_rgb = np.ascontiguousarray(np.asarray(im, dtype=np.uint8)[::4, ::4, :3])
+        with Image.open(out_dir / "toning_ramp_edited.tiff") as im:
+            ramp_rgb = np.ascontiguousarray(np.asarray(im, dtype=np.uint8)[..., :3])
+        shutil.rmtree(out_dir, ignore_errors=True)
+        return port_rgb, riv_rgb, ramp_rgb
 
 
 def verify_film_curve(film: dict[str, Any]) -> list[float]:
@@ -199,7 +388,8 @@ def verify_film_curve(film: dict[str, Any]) -> list[float]:
 
 
 def ev_to_film_srgb(evs: np.ndarray, luma_pts: list[dict[str, float]]) -> np.ndarray:
-    agx = agx_tonemap_ev(evs + GR4M_BASELINE_EXPOSURE)
+    # RapidRAW v1.7.0 renders Ricoh GR IV Monochrome DNGs at effective BaselineExposure = 0.0 EV
+    agx = agx_tonemap_ev(evs)
     return apply_curve_hermite(agx, luma_pts) * 255.0
 
 
@@ -319,7 +509,7 @@ def render_lighting_contact_sheet(
     d.text((pad_x, 14), f"{film['num']:02d}. {film['name']} - 6-Scene Ricoh GR IV Monochrome Lighting Proof", fill=(242, 244, 248), font=FONT_LG)
     d.text(
         (pad_x, 38),
-        "Left: Default RapidRAW AgX  |  Right: Film Simulation (ISO 160-1250, native DNG BaselineExposure & BlackLevel/WhiteLevel)",
+        "Left: Default RapidRAW AgX  |  Right: Film Simulation (direct RapidRAW v1.7.0 headless Vulkan GPU export from 14-bit DNGs)",
         fill=(155, 160, 172),
         font=FONT_SM,
     )
@@ -576,20 +766,22 @@ def render_overview_grid(
 
 
 def render_darkroom_toning_sheet(
+    gpu: RapidRawGpuRunner | None,
     scene_lin: dict[str, np.ndarray],
     scene_ev: dict[str, float],
     out_path: Path,
 ) -> dict[str, Any]:
     """Render side-by-side OKLab proof of Neutral Tri-X 400 + all 6 stackable darkroom toners."""
     base_film = FILMS_BY_SLUG["01-kodak-tri-x-400"]
-    base_preset = make_preset_dict(base_film)
+    base_preset_sim = make_preset_dict(base_film)
+    base_adj_gpu = build_preset(base_film)["adjustments"]
 
     # 7 entries: Neutral B&W + 6 stackable toners on Portrait & River scenes + OKLab ramp
-    entries: list[tuple[str, str, dict[str, Any] | None]] = [
-        ("Neutral Fiber (No Toner)", "Base: Kodak Tri-X 400 (neutral monochrome)", None)
+    entries: list[tuple[str, str, dict[str, Any] | None, dict[str, Any] | None]] = [
+        ("Neutral Fiber (No Toner)", "Base: Kodak Tri-X 400 (neutral monochrome)", None, None)
     ]
     for t in DARKROOM_TONERS:
-        entries.append((t["name"], t["chemistry"][:58], t["toning"]))
+        entries.append((t["name"], t["chemistry"][:58], t["toning"], t))
 
     cols = 4
     rows = 2
@@ -603,7 +795,8 @@ def render_darkroom_toning_sheet(
 
     canvas = Image.new("RGB", (W, H), (18, 19, 22))
     d = ImageDraw.Draw(canvas)
-    d.text((pad_x, 14), "Stackable B&W Darkroom Paper Toners (presetType: 'tool' - RapidRAW v1.7.0 Exact OKLab Engine)", fill=(242, 244, 248), font=FONT_LG)
+    engine_label = f"{gpu.version} headless Vulkan GPU" if gpu is not None else "RapidRAW v1.7.0 Exact OKLab Engine"
+    d.text((pad_x, 14), f"Stackable B&W Darkroom Paper Toners (presetType: 'tool' - {engine_label})", fill=(242, 244, 248), font=FONT_LG)
     d.text(
         (pad_x, 38),
         "Every toner stacks cleanly onto any of the 22 film stocks without altering curve/grain (shown stacked on Kodak Tri-X 400; intensity slider compatible).",
@@ -614,35 +807,70 @@ def render_darkroom_toning_sheet(
     ramp_l = np.tile(np.linspace(0.05, 0.96, tw, dtype=np.float32)[None, :], (ramp_h, 1))
     swatch_l = np.array([[0.20, 0.50, 0.80]], dtype=np.float32)
     toner_metrics: dict[str, Any] = {}
+    neutral_ramp_luma: np.ndarray | None = None
 
-    for idx, (label, sub, toning) in enumerate(entries):
+    for idx, (label, sub, toning, toner_def) in enumerate(entries):
         r, c = divmod(idx, cols)
         ox = pad_x + c * (tw + gap)
         oy = pad_y + r * cell_h
 
-        adj = dict(base_preset)
-        if toning is not None:
-            adj["monochromeEnabled"] = True
-            adj["monochromeToning"] = toning
+        if gpu is not None:
+            stacked_adj = dict(base_adj_gpu)
+            tag = "neutral"
+            if toner_def is not None:
+                stacked_adj.update(build_toner_preset(toner_def)["adjustments"])
+                tag = toner_def["slug"]
+            im1_u8, im2_u8, gpu_ramp = gpu.export_toning_batch(stacked_adj, tag)
+            canvas.paste(fit_tile(im1_u8, tw, th), (ox, oy))
+            canvas.paste(fit_tile(im2_u8, tw, th), (ox, oy + th + 4))
 
-        im1_u8 = to_u8(simulate_rapidraw(scene_lin["portrait"], adj, baseline_ev=scene_ev["portrait"], downsample=4))
-        im2_u8 = to_u8(simulate_rapidraw(scene_lin["river"], adj, baseline_ev=scene_ev["river"], downsample=4))
-        canvas.paste(fit_tile(im1_u8, tw, th), (ox, oy))
-        canvas.paste(fit_tile(im2_u8, tw, th), (ox, oy + th + 4))
+            if idx == 0:
+                # Calibrate L=20%, 50%, 80% column indices on neutral GPU ramp (middle row)
+                neutral_ramp_luma = gpu_ramp[gpu_ramp.shape[0] // 2, :, 0].astype(np.float32)
 
-        if toning is not None:
-            ramp_rgb = to_u8(apply_monochrome_toning(ramp_l, toning))
-            sw_rgb = np.round(apply_monochrome_toning(swatch_l, toning)[0] * 255.0).astype(int).tolist()
-            toner_slug = DARKROOM_TONERS[idx - 1]["slug"]
-            toner_metrics[toner_slug] = {
-                "name": label,
-                "toning": toning,
-                "oklab_rgb_L20_L50_L80": sw_rgb,
-            }
+            # Display smooth GPU-rendered ramp across L=5%..96%
+            ramp_strip = Image.fromarray(gpu_ramp, mode="RGB").resize((tw, ramp_h), Image.Resampling.LANCZOS)
+            canvas.paste(ramp_strip, (ox, oy + th * 2 + 8))
+
+            if toning is not None and toner_def is not None:
+                # Sample real GPU RGB at exact L=20% (51), 50% (128), 80% (204) neutral luminance positions
+                assert neutral_ramp_luma is not None
+                mid_row = gpu_ramp[gpu_ramp.shape[0] // 2]
+                sw_gpu = []
+                for target_l in (51.0, 128.0, 204.0):
+                    col_i = int(np.argmin(np.abs(neutral_ramp_luma - target_l)))
+                    sw_gpu.append([int(x) for x in mid_row[col_i]])
+                sw_sim = np.round(apply_monochrome_toning(swatch_l, toning)[0] * 255.0).astype(int).tolist()
+                toner_metrics[toner_def["slug"]] = {
+                    "name": label,
+                    "toning": toning,
+                    "oklab_rgb_L20_L50_L80": sw_gpu,
+                    "oklab_rgb_sim_reference": sw_sim,
+                }
         else:
-            ramp_rgb = np.repeat(to_u8(ramp_l)[..., None], 3, axis=2)
+            adj = dict(base_preset_sim)
+            if toning is not None:
+                adj["monochromeEnabled"] = True
+                adj["monochromeToning"] = toning
 
-        canvas.paste(Image.fromarray(ramp_rgb, mode="RGB"), (ox, oy + th * 2 + 8))
+            im1_u8 = to_u8(simulate_rapidraw(scene_lin["portrait"], adj, baseline_ev=scene_ev["portrait"], downsample=4))
+            im2_u8 = to_u8(simulate_rapidraw(scene_lin["river"], adj, baseline_ev=scene_ev["river"], downsample=4))
+            canvas.paste(fit_tile(im1_u8, tw, th), (ox, oy))
+            canvas.paste(fit_tile(im2_u8, tw, th), (ox, oy + th + 4))
+
+            if toning is not None and toner_def is not None:
+                ramp_rgb = to_u8(apply_monochrome_toning(ramp_l, toning))
+                sw_rgb = np.round(apply_monochrome_toning(swatch_l, toning)[0] * 255.0).astype(int).tolist()
+                toner_metrics[toner_def["slug"]] = {
+                    "name": label,
+                    "toning": toning,
+                    "oklab_rgb_L20_L50_L80": sw_rgb,
+                }
+            else:
+                ramp_rgb = np.repeat(to_u8(ramp_l)[..., None], 3, axis=2)
+
+            canvas.paste(Image.fromarray(ramp_rgb, mode="RGB"), (ox, oy + th * 2 + 8))
+
         d.rectangle([ox, oy, ox + tw - 1, oy + th * 2 + 8 + ramp_h - 1], outline=(62, 65, 75))
         d.text((ox + 2, oy + th * 2 + 10 + ramp_h), label, fill=(248, 198, 68), font=FONT_MD)
         if toning is not None:
@@ -689,148 +917,219 @@ def render_darkroom_toning_sheet(
 
 
 def main() -> None:
-    target_slugs = set(sys.argv[1:]) if len(sys.argv) > 1 else None
+    parser = argparse.ArgumentParser(description="Validate and render all 22 RapidRAW B&W film presets + 6 toners.")
+    parser.add_argument(
+        "--engine",
+        choices=("auto", "gpu", "sim"),
+        default="auto",
+        help="Render engine: 'gpu' uses real `rapidraw export` CLI, 'sim' uses Python replica, 'auto' prefers gpu.",
+    )
+    parser.add_argument("slugs", nargs="*", help="Optional subset of film slugs to render.")
+    args = parser.parse_args()
+
+    target_slugs = set(args.slugs) if args.slugs else None
     catalog = json.loads(CATALOG_JSON.read_text())
     scans_manifest = json.loads(SCANS_MANIFEST.read_text())
 
-    print("Loading 7 DPReview GR IV Monochrome DNGs (stride=4) + 3 native 100% crops...", flush=True)
+    rapidraw_bin = shutil.which("rapidraw")
+    use_gpu = (args.engine == "gpu") or (args.engine == "auto" and rapidraw_bin is not None)
+    if args.engine == "gpu" and rapidraw_bin is None:
+        raise RuntimeError("--engine gpu requested, but `rapidraw` binary is not on PATH.")
+
+    gpu: RapidRawGpuRunner | None = None
+    t0 = time.monotonic()
+
     scene_lin: dict[str, np.ndarray] = {}
     scene_ev: dict[str, float] = {}
-    agx_renders: dict[str, np.ndarray] = {}
-    agx_stats: dict[str, dict[str, float]] = {}
+    raw_crops_100: dict[str, tuple[np.ndarray, tuple[int, int, int, int], float]] = {}
 
-    default_agx_preset = {
+    default_agx_sim = {
         "curves": {"luma": [{"x": 0.0, "y": 0.0}, {"x": 255.0, "y": 255.0}]},
         "clarity": 0, "structure": 0, "sharpness": 0, "glowAmount": 0,
         "grainAmount": 0, "grainSize": 25, "grainRoughness": 50,
     }
-
-    for skey, _, dng_name in SCENES:
-        meta = catalog[dng_name]
-        scene_lin[skey] = load_scene_downsampled(dng_name, meta, downsample=4)
-        scene_ev[skey] = float(meta["baseline_ev"])
-        agx_u8 = to_u8(simulate_rapidraw(scene_lin[skey], default_agx_preset, baseline_ev=scene_ev[skey], downsample=4))
-        agx_renders[skey] = agx_u8
-        agx_stats[skey] = compute_stats(agx_u8)
-
-    # 3 native 100% 1:1 6224px crops for Artifact 03 + grain ladder overview
-    raw_crops_100 = {
-        "portrait_100": (
-            *load_scene_100pct_crop("01_portrait_window_iso320.dng", catalog["01_portrait_window_iso320.dng"], 0.44, 0.50, 460, 340),
-            float(catalog["01_portrait_window_iso320.dng"]["baseline_ev"]),
-        ),
-        "desert_100": (
-            *load_scene_100pct_crop("02_desert_sun_iso160.dng", catalog["02_desert_sun_iso160.dng"], 0.45, 0.28, 460, 340),
-            float(catalog["02_desert_sun_iso160.dng"]["baseline_ev"]),
-        ),
-        "night16k_100": (
-            *load_scene_100pct_crop("3247430364.dng", catalog["3247430364.dng"], 0.50, 0.50, 460, 340),
-            float(catalog["3247430364.dng"]["baseline_ev"]),
-        ),
+    default_agx_gpu = {
+        "toneMapper": "agx",
+        "monochromeEnabled": True,
     }
 
-    all_metrics: dict[str, Any] = {"default_agx": agx_stats, "films": {}}
-    portrait_by_slug: dict[str, np.ndarray] = {}
-    portrait_sub: dict[str, str] = {}
-    studio_by_slug: dict[str, np.ndarray] = {}
-    studio_sub: dict[str, str] = {}
-    grain_crop_by_slug: dict[str, np.ndarray] = {}
-    grain_sub: dict[str, str] = {}
+    try:
+        if use_gpu:
+            assert rapidraw_bin is not None
+            gpu = RapidRawGpuRunner(rapidraw_bin)
+            print(f"Using REAL RapidRAW headless Vulkan GPU export ({rapidraw_bin})...", flush=True)
+            agx_renders, agx_stats, _ = gpu.export_dng_batch(default_agx_gpu, "default_agx")
+            print(f"  Initialized {gpu.version} on {gpu.gpu_adapter} (Default AgX 8-DNG batch ready)", flush=True)
+        else:
+            print("Using Python/NumPy simulator fallback (`rapidraw_sim.py`, ev=0.0)...", flush=True)
+            agx_renders = {}
+            agx_stats = {}
+            for skey, _, dng_name in SCENES:
+                meta = catalog[dng_name]
+                scene_lin[skey] = load_scene_downsampled(dng_name, meta, downsample=4)
+                scene_ev[skey] = 0.0
+                agx_u8 = to_u8(simulate_rapidraw(scene_lin[skey], default_agx_sim, baseline_ev=0.0, downsample=4))
+                agx_renders[skey] = agx_u8
+                agx_stats[skey] = compute_stats(agx_u8)
 
-    for film in FILMS:
-        slug = film["slug"]
-        sh_slopes = verify_film_curve(film)
-        z5_grain = measure_z5_grain(film)
-        preset = make_preset_dict(film)
+            raw_crops_100 = {
+                "portrait_100": (
+                    *load_scene_100pct_crop("01_portrait_window_iso320.dng", catalog["01_portrait_window_iso320.dng"], 0.44, 0.50, 460, 340),
+                    0.0,
+                ),
+                "desert_100": (
+                    *load_scene_100pct_crop("02_desert_sun_iso160.dng", catalog["02_desert_sun_iso160.dng"], 0.45, 0.28, 460, 340),
+                    0.0,
+                ),
+                "night16k_100": (
+                    *load_scene_100pct_crop("3247430364.dng", catalog["3247430364.dng"], 0.50, 0.50, 460, 340),
+                    0.0,
+                ),
+            }
 
-        film_renders: dict[str, np.ndarray] = {}
-        film_stats: dict[str, dict[str, float]] = {}
-        for skey, _, _ in SCENES:
-            u8 = to_u8(simulate_rapidraw(scene_lin[skey], preset, baseline_ev=scene_ev[skey], downsample=4))
-            film_renders[skey] = u8
-            film_stats[skey] = compute_stats(u8)
+        all_metrics: dict[str, Any] = {
+            "render_engine": {
+                "mode": "rapidraw-headless-gpu" if gpu is not None else "python-sim-fallback",
+                "version": gpu.version if gpu is not None else "rapidraw_sim.py (v1.7.0 replica)",
+                "gpu_adapter": gpu.gpu_adapter if gpu is not None else None,
+                "baseline_exposure_applied": False,
+                "note": (
+                    "RapidRAW v1.7.0 headless Vulkan GPU export processes Ricoh GR IV Monochrome DNGs "
+                    "at effective BaselineExposure=0.0 EV and exports full 6192x4128 8-bit RGB TIFFs."
+                ),
+            },
+            "default_agx": agx_stats,
+            "films": {},
+        }
+        portrait_by_slug: dict[str, np.ndarray] = {}
+        portrait_sub: dict[str, str] = {}
+        studio_by_slug: dict[str, np.ndarray] = {}
+        studio_sub: dict[str, str] = {}
+        grain_crop_by_slug: dict[str, np.ndarray] = {}
+        grain_sub: dict[str, str] = {}
 
-        crops_u8: dict[str, np.ndarray] = {}
-        for ckey, (clin, cbox, cev) in raw_crops_100.items():
-            crops_u8[ckey] = to_u8(simulate_rapidraw(clin, preset, baseline_ev=cev, downsample=1, crop_box=cbox))
+        for film in FILMS:
+            slug = film["slug"]
+            if target_slugs is not None and slug not in target_slugs:
+                continue
 
-        # Render 3-artifact proof pack
-        if target_slugs is None or slug in target_slugs:
+            sh_slopes = verify_film_curve(film)
+            if gpu is not None:
+                adj_gpu = build_preset(film)["adjustments"]
+                film_renders, film_stats, crops_u8 = gpu.export_dng_batch(adj_gpu, slug)
+                z5_grain = gpu.measure_z5_grain_gpu(film)
+            else:
+                z5_grain = measure_z5_grain_sim(film)
+                preset = make_preset_dict(film)
+                film_renders = {}
+                film_stats = {}
+                for skey, _, _ in SCENES:
+                    u8 = to_u8(simulate_rapidraw(scene_lin[skey], preset, baseline_ev=scene_ev[skey], downsample=4))
+                    film_renders[skey] = u8
+                    film_stats[skey] = compute_stats(u8)
+                crops_u8 = {}
+                for ckey, (clin, cbox, cev) in raw_crops_100.items():
+                    crops_u8[ckey] = to_u8(simulate_rapidraw(clin, preset, baseline_ev=cev, downsample=1, crop_box=cbox))
+
+            # Render 3-artifact proof pack
             fdir = RENDERS_FILMS / slug
             render_transfer_curve(film, fdir / "01-transfer-curve.png")
             render_lighting_contact_sheet(film, agx_renders, film_renders, film_stats, fdir / "02-lighting-contact-sheet.png")
             render_grain_and_detail_sheet(film, crops_u8, scans_manifest, z5_grain, fdir / "03-grain-and-detail-100pct.png")
 
-        portrait_by_slug[slug] = film_renders["portrait"]
-        sp = film_stats["portrait"]
-        portrait_sub[slug] = f"p5={sp['p5']:.0f} p25={sp['p25']:.0f} p50={sp['p50']:.0f} p99={sp['p99']:.0f} IQR={sp['iqr']:.0f}"
+            portrait_by_slug[slug] = film_renders["portrait"]
+            sp = film_stats["portrait"]
+            portrait_sub[slug] = f"p5={sp['p5']:.0f} p25={sp['p25']:.0f} p50={sp['p50']:.0f} p99={sp['p99']:.0f} IQR={sp['iqr']:.0f}"
 
-        studio_by_slug[slug] = film_renders["studio"]
-        ss = film_stats["studio"]
-        studio_sub[slug] = f"p25={ss['p25']:.0f} IQR={ss['iqr']:.0f} p99={ss['p99']:.0f} clipW={ss['pct_white']:.2f}%"
+            studio_by_slug[slug] = film_renders["studio"]
+            ss = film_stats["studio"]
+            studio_sub[slug] = f"p25={ss['p25']:.0f} IQR={ss['iqr']:.0f} p99={ss['p99']:.0f} clipW={ss['pct_white']:.2f}%"
 
-        grain_crop_by_slug[slug] = crops_u8["desert_100"]
-        grain_sub[slug] = f"RMS={film['rms_granularity']} | Z5={z5_grain['z5_rms_255']:.1f}/255 ({z5_grain['px_per_cycle_6k']:.1f}px)"
+            grain_crop_by_slug[slug] = crops_u8["desert_100"]
+            grain_sub[slug] = f"RMS={film['rms_granularity']} | Z5={z5_grain['z5_rms_255']:.1f}/255 ({z5_grain['px_per_cycle_6k']:.1f}px)"
 
-        scan_entry = scans_manifest.get(film["scan_slug"], {})
-        all_metrics["films"][slug] = {
-            "name": film["name"],
-            "rms_granularity_datasheet": film["rms_granularity"],
-            "shoulder_slopes": sh_slopes,
-            "grain_z5": z5_grain,
-            "real_scans_count": scan_entry.get("count", 0),
-            "real_scans_unique_authors": scan_entry.get("unique_authors", 0),
-            "real_scans_platforms": scan_entry.get("platforms", {}),
-            "scenes": film_stats,
-        }
-        print(
-            f"[OK] {slug:<30} | Z5_RMS={z5_grain['z5_rms_255']:5.2f} ({z5_grain['px_per_cycle_6k']:.2f}px) | "
-            f"Port p25={sp['p25']:4.1f} IQR={sp['iqr']:5.1f} p99={sp['p99']:5.1f} | "
-            f"Studio clipW={ss['pct_white']:5.2f}% | sh={sh_slopes}",
-            flush=True,
-        )
+            scan_entry = scans_manifest.get(film["scan_slug"], {})
+            all_metrics["films"][slug] = {
+                "name": film["name"],
+                "rms_granularity_datasheet": film["rms_granularity"],
+                "shoulder_slopes": sh_slopes,
+                "grain_z5": z5_grain,
+                "real_scans_count": scan_entry.get("count", 0),
+                "real_scans_unique_authors": scan_entry.get("unique_authors", 0),
+                "real_scans_platforms": scan_entry.get("platforms", {}),
+                "scenes": film_stats,
+            }
+            print(
+                f"[OK] {slug:<30} | Z5_RMS={z5_grain['z5_rms_255']:5.2f} ({z5_grain['px_per_cycle_6k']:.2f}px) | "
+                f"Port p25={sp['p25']:4.1f} IQR={sp['iqr']:5.1f} p99={sp['p99']:5.1f} | "
+                f"Studio clipW={ss['pct_white']:5.2f}% | sh={sh_slopes}",
+                flush=True,
+            )
 
-    # Render master overview visual sheets when running full suite
-    if target_slugs is None:
-        # Remove superseded 12-film overview PNGs if present
-        for old_png in RENDERS_OVERVIEW.glob("all-12-*.png"):
-            old_png.unlink()
+        # Render master overview visual sheets when running full suite
+        if target_slugs is None:
+            for old_png in RENDERS_OVERVIEW.glob("all-12-*.png"):
+                old_png.unlink()
 
-        render_overview_curves(RENDERS_OVERVIEW / "all-22-transfer-curves.png")
-        render_overview_grid(
-            "All 22 Classic B&W Film Simulations - Portrait & Window Light (Ricoh GR IV Monochrome, ISO 320)",
-            "Identical GR IV Monochrome RAW frame rendered through every film's sensitometric curve, micro-contrast, glow, and 35mm grain.",
-            portrait_by_slug,
-            portrait_sub,
-            RENDERS_OVERVIEW / "all-22-portrait-grid.png",
-        )
-        render_overview_grid(
-            "All 22 Classic B&W Film Simulations - High-DR Studio Window Stress Test (ISO 500)",
-            "Demonstrates highlight shoulder protection (XP2, HP5+, Delta 3200, P3200) vs crisp linearity (T-Max, Acros, Tech Pan) vs reversal/push contrast.",
-            studio_by_slug,
-            studio_sub,
-            RENDERS_OVERVIEW / "all-22-highdr-grid.png",
-        )
-        # Sort grain ladder strictly by official datasheet RMS granularity (Tech Pan 4 -> Delta 3200 28)
-        rms_sorted = [f["slug"] for f in sorted(FILMS, key=lambda x: (x["rms_granularity"], x["overrides"]["grainAmount"]))]
-        render_overview_grid(
-            "All 22 Classic B&W Film Simulations - 100% Native 6224px Grain Ladder (Finest to Chunkiest)",
-            "1:1 native pixel crops of the same ISO 160 desert sky & ridge midtone field, ordered from Kodak Technical Pan (RMS < 4) to Ilford Delta 3200 (RMS 28).",
-            grain_crop_by_slug,
-            grain_sub,
-            RENDERS_OVERVIEW / "all-22-grain-ladder-100pct.png",
-            ordered_slugs=rms_sorted,
-            native_crop=True,
-        )
-        toner_metrics = render_darkroom_toning_sheet(
-            scene_lin,
-            scene_ev,
-            RENDERS_OVERVIEW / "darkroom-toning-sheet.png",
-        )
-        all_metrics["toners"] = toner_metrics
-        METRICS_JSON.write_text(json.dumps(all_metrics, indent=2))
-        print(f"\nSaved complete 22-film + 6-toner telemetry to {METRICS_JSON}")
-        print(f"Rendered {len(FILMS) * 3} per-film proof artifacts + 5 master overview sheets!")
+            render_overview_curves(RENDERS_OVERVIEW / "all-22-transfer-curves.png")
+            render_overview_grid(
+                "All 22 Classic B&W Film Simulations - Portrait & Window Light (Ricoh GR IV Monochrome, ISO 320)",
+                f"Identical GR IV Monochrome 14-bit DNG rendered directly via {all_metrics['render_engine']['version']} through every film's preset.",
+                portrait_by_slug,
+                portrait_sub,
+                RENDERS_OVERVIEW / "all-22-portrait-grid.png",
+            )
+            render_overview_grid(
+                "All 22 Classic B&W Film Simulations - High-DR Studio Window Stress Test (ISO 500)",
+                "Demonstrates highlight shoulder protection (XP2, HP5+, Delta 3200, P3200) vs crisp linearity (T-Max, Acros, Tech Pan) vs reversal/push contrast.",
+                studio_by_slug,
+                studio_sub,
+                RENDERS_OVERVIEW / "all-22-highdr-grid.png",
+            )
+            rms_sorted = [f["slug"] for f in sorted(FILMS, key=lambda x: (x["rms_granularity"], x["overrides"]["grainAmount"]))]
+            render_overview_grid(
+                "All 22 Classic B&W Film Simulations - 100% Native 6192px Grain Ladder (Finest to Chunkiest)",
+                "1:1 native pixel crops exported directly via RapidRAW GPU of the same ISO 160 desert sky & ridge field (Tech Pan RMS < 4 -> Delta 3200 RMS 28).",
+                grain_crop_by_slug,
+                grain_sub,
+                RENDERS_OVERVIEW / "all-22-grain-ladder-100pct.png",
+                ordered_slugs=rms_sorted,
+                native_crop=True,
+            )
+            toner_metrics = render_darkroom_toning_sheet(
+                gpu,
+                scene_lin,
+                scene_ev,
+                RENDERS_OVERVIEW / "darkroom-toning-sheet.png",
+            )
+            all_metrics["toners"] = toner_metrics
+
+            # Cross-check GPU vs Python simulator parity on Portrait DNG (ev=0.0) when running on GPU
+            if gpu is not None:
+                p_meta = catalog["01_portrait_window_iso320.dng"]
+                p_lin = load_scene_downsampled("01_portrait_window_iso320.dng", p_meta, downsample=4)
+                sim_agx_p = compute_stats(to_u8(simulate_rapidraw(p_lin, default_agx_sim, baseline_ev=0.0, downsample=4)))
+                sim_trix_p = compute_stats(
+                    to_u8(simulate_rapidraw(p_lin, make_preset_dict(FILMS_BY_SLUG["01-kodak-tri-x-400"]), baseline_ev=0.0, downsample=4))
+                )
+                gpu_agx_p = agx_stats["portrait"]
+                gpu_trix_p = all_metrics["films"]["01-kodak-tri-x-400"]["scenes"]["portrait"]
+                all_metrics["gpu_vs_sim_parity_portrait_ev0"] = {
+                    "default_agx_max_percentile_diff_255": round(
+                        max(abs(gpu_agx_p[k] - sim_agx_p[k]) for k in ("p5", "p25", "p50", "p75", "p95", "p99")), 2
+                    ),
+                    "trix400_max_percentile_diff_255": round(
+                        max(abs(gpu_trix_p[k] - sim_trix_p[k]) for k in ("p5", "p25", "p50", "p75", "p95", "p99")), 2
+                    ),
+                }
+
+            METRICS_JSON.write_text(json.dumps(all_metrics, indent=2))
+            elapsed = time.monotonic() - t0
+            print(f"\nSaved complete 22-film + 6-toner telemetry to {METRICS_JSON} in {elapsed:.1f}s")
+            print(f"Rendered {len(FILMS) * 3} per-film proof artifacts + 5 master overview sheets!")
+    finally:
+        if gpu is not None:
+            gpu.close()
 
 
 if __name__ == "__main__":
