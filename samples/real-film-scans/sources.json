@@ -2244,5 +2244,1769 @@
         }
       }
     ]
+  },
+  "13-ilford-delta-100": {
+    "name": "Ilford Delta 100",
+    "count": 8,
+    "unique_authors": 8,
+    "platforms": {
+      "flickr": 5,
+      "wikimedia": 3
+    },
+    "scans": [
+      {
+        "file": "samples/real-film-scans/13-ilford-delta-100/01_flickr_46810ac8.jpg",
+        "platform": "flickr",
+        "author": "32324938@N00",
+        "title": "London_SouthDown-3-instagram",
+        "page_url": "https://www.flickr.com/photos/arnolo/55637447555/",
+        "image_url": "https://live.staticflickr.com/65535/55637447555_f0752ae25c_b.jpg",
+        "license": "Flickr public feed (reference only)",
+        "sha256": "46810ac8abe38a7f",
+        "stats": {
+          "width": 1024,
+          "height": 677,
+          "mean_chroma_spread": 0.0,
+          "p5": 31.0,
+          "p25": 109.0,
+          "p50": 192.0,
+          "p75": 227.0,
+          "p95": 245.0,
+          "p99": 251.0,
+          "iqr": 118.0,
+          "hp_mid_rms": 9.1
+        }
+      },
+      {
+        "file": "samples/real-film-scans/13-ilford-delta-100/02_wikimedia_c78a908a.jpg",
+        "platform": "wikimedia",
+        "author": "madras91",
+        "title": "File:A celebrity (42221980034).jpg",
+        "page_url": "https://commons.wikimedia.org/wiki/File:A_celebrity_(42221980034).jpg",
+        "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/34/A_celebrity_%2842221980034%29.jpg/1920px-A_celebrity_%2842221980034%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "license": "CC BY 2.0",
+        "sha256": "c78a908a472d14c2",
+        "stats": {
+          "width": 1920,
+          "height": 2997,
+          "mean_chroma_spread": 0.0,
+          "p5": 12.0,
+          "p25": 88.0,
+          "p50": 163.0,
+          "p75": 214.0,
+          "p95": 241.0,
+          "p99": 244.0,
+          "iqr": 126.0,
+          "hp_mid_rms": 4.41
+        }
+      },
+      {
+        "file": "samples/real-film-scans/13-ilford-delta-100/03_flickr_2372b0f1.jpg",
+        "platform": "flickr",
+        "author": "33182025@N00",
+        "title": "Spotmatic F | The First Roll",
+        "page_url": "https://www.flickr.com/photos/axle81401/55592950291/",
+        "image_url": "https://live.staticflickr.com/65535/55592950291_b1b392000c_b.jpg",
+        "license": "Flickr public feed (reference only)",
+        "sha256": "2372b0f1bc84a3b7",
+        "stats": {
+          "width": 680,
+          "height": 1024,
+          "mean_chroma_spread": 0.0,
+          "p5": 31.0,
+          "p25": 79.0,
+          "p50": 121.0,
+          "p75": 166.0,
+          "p95": 218.0,
+          "p99": 240.0,
+          "iqr": 87.0,
+          "hp_mid_rms": 18.01
+        }
+      },
+      {
+        "file": "samples/real-film-scans/13-ilford-delta-100/04_wikimedia_5e3779f0.jpg",
+        "platform": "wikimedia",
+        "author": "Matthew Paul  Argall from Australia",
+        "title": "File:Shadow - Flickr - Matthew Paul Argall.jpg",
+        "page_url": "https://commons.wikimedia.org/wiki/File:Shadow_-_Flickr_-_Matthew_Paul_Argall.jpg",
+        "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b6/Shadow_-_Flickr_-_Matthew_Paul_Argall.jpg/1920px-Shadow_-_Flickr_-_Matthew_Paul_Argall.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "license": "CC BY 2.0",
+        "sha256": "5e3779f02bf8c430",
+        "stats": {
+          "width": 1920,
+          "height": 1273,
+          "mean_chroma_spread": 0.0,
+          "p5": 31.0,
+          "p25": 142.0,
+          "p50": 193.0,
+          "p75": 218.0,
+          "p95": 237.0,
+          "p99": 246.0,
+          "iqr": 76.0,
+          "hp_mid_rms": 19.85
+        }
+      },
+      {
+        "file": "samples/real-film-scans/13-ilford-delta-100/05_wikimedia_1ddff43f.jpg",
+        "platform": "wikimedia",
+        "author": "incidencematrix",
+        "title": "File:The Hour Is Late - Flickr - incidencematrix.jpg",
+        "page_url": "https://commons.wikimedia.org/wiki/File:The_Hour_Is_Late_-_Flickr_-_incidencematrix.jpg",
+        "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4c/The_Hour_Is_Late_-_Flickr_-_incidencematrix.jpg/1920px-The_Hour_Is_Late_-_Flickr_-_incidencematrix.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "license": "CC BY 2.0",
+        "sha256": "1ddff43fd9bddb94",
+        "stats": {
+          "width": 1920,
+          "height": 2806,
+          "mean_chroma_spread": 0.0,
+          "p5": 7.0,
+          "p25": 56.0,
+          "p50": 97.0,
+          "p75": 162.0,
+          "p95": 231.0,
+          "p99": 254.0,
+          "iqr": 106.0,
+          "hp_mid_rms": 12.64
+        }
+      },
+      {
+        "file": "samples/real-film-scans/13-ilford-delta-100/06_flickr_d51fe4d5.jpg",
+        "platform": "flickr",
+        "author": "14689635@N07",
+        "title": "3604_0042",
+        "page_url": "https://www.flickr.com/photos/ailk/55672175304/",
+        "image_url": "https://live.staticflickr.com/65535/55672175304_22abc1e177_b.jpg",
+        "license": "Flickr public feed (reference only)",
+        "sha256": "d51fe4d58992d483",
+        "stats": {
+          "width": 1024,
+          "height": 1024,
+          "mean_chroma_spread": 0.0,
+          "p5": 4.0,
+          "p25": 35.0,
+          "p50": 57.0,
+          "p75": 73.0,
+          "p95": 109.0,
+          "p99": 132.0,
+          "iqr": 38.0,
+          "hp_mid_rms": 5.39
+        }
+      },
+      {
+        "file": "samples/real-film-scans/13-ilford-delta-100/07_flickr_fcc20801.jpg",
+        "platform": "flickr",
+        "author": "204070023@N04",
+        "title": "The Beauty of Being Real",
+        "page_url": "https://www.flickr.com/photos/eliemoughanni/55669780227/",
+        "image_url": "https://live.staticflickr.com/65535/55669780227_cf300b5d41_b.jpg",
+        "license": "Flickr public feed (reference only)",
+        "sha256": "fcc2080168dcca3b",
+        "stats": {
+          "width": 1024,
+          "height": 1024,
+          "mean_chroma_spread": 0.0,
+          "p5": 10.0,
+          "p25": 24.0,
+          "p50": 45.0,
+          "p75": 82.0,
+          "p95": 156.0,
+          "p99": 191.0,
+          "iqr": 58.0,
+          "hp_mid_rms": 6.36
+        }
+      },
+      {
+        "file": "samples/real-film-scans/13-ilford-delta-100/08_flickr_a14ab860.jpg",
+        "platform": "flickr",
+        "author": "195797446@N03",
+        "title": "Dunes, Saugeen Beach",
+        "page_url": "https://www.flickr.com/photos/195797446@N03/55670416010/",
+        "image_url": "https://live.staticflickr.com/65535/55670416010_b56d0020ed_b.jpg",
+        "license": "Flickr public feed (reference only)",
+        "sha256": "a14ab8607bd8bb6d",
+        "stats": {
+          "width": 1024,
+          "height": 679,
+          "mean_chroma_spread": 0.0,
+          "p5": 21.0,
+          "p25": 82.0,
+          "p50": 147.0,
+          "p75": 192.0,
+          "p95": 225.0,
+          "p99": 240.0,
+          "iqr": 110.0,
+          "hp_mid_rms": 27.44
+        }
+      }
+    ]
+  },
+  "14-ilford-delta-400": {
+    "name": "Ilford Delta 400",
+    "count": 8,
+    "unique_authors": 8,
+    "platforms": {
+      "flickr": 4,
+      "wikimedia": 4
+    },
+    "scans": [
+      {
+        "file": "samples/real-film-scans/14-ilford-delta-400/01_flickr_a30080c4.jpg",
+        "platform": "flickr",
+        "author": "19109134@N00",
+        "title": "Flying Saucers",
+        "page_url": "https://www.flickr.com/photos/ozgfk/55668282750/",
+        "image_url": "https://live.staticflickr.com/65535/55668282750_7ff7827e3f_b.jpg",
+        "license": "Flickr public feed (reference only)",
+        "sha256": "a30080c41310f4ac",
+        "stats": {
+          "width": 1024,
+          "height": 684,
+          "mean_chroma_spread": 0.0,
+          "p5": 36.0,
+          "p25": 107.0,
+          "p50": 156.0,
+          "p75": 187.0,
+          "p95": 213.0,
+          "p99": 224.0,
+          "iqr": 80.0,
+          "hp_mid_rms": 11.74
+        }
+      },
+      {
+        "file": "samples/real-film-scans/14-ilford-delta-400/02_wikimedia_61459790.jpg",
+        "platform": "wikimedia",
+        "author": "biosfear",
+        "title": "File:2018-163 - Flickr - biosfear.jpg",
+        "page_url": "https://commons.wikimedia.org/wiki/File:2018-163_-_Flickr_-_biosfear.jpg",
+        "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/79/2018-163_-_Flickr_-_biosfear.jpg/1920px-2018-163_-_Flickr_-_biosfear.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "license": "CC BY 2.0",
+        "sha256": "61459790d4d3cc81",
+        "stats": {
+          "width": 1920,
+          "height": 1269,
+          "mean_chroma_spread": 0.0,
+          "p5": 46.0,
+          "p25": 86.0,
+          "p50": 107.0,
+          "p75": 131.0,
+          "p95": 251.0,
+          "p99": 254.0,
+          "iqr": 45.0,
+          "hp_mid_rms": 7.64
+        }
+      },
+      {
+        "file": "samples/real-film-scans/14-ilford-delta-400/03_flickr_797a2b85.jpg",
+        "platform": "flickr",
+        "author": "142702910@N03",
+        "title": "Bajen. \u00c5rstaberg",
+        "page_url": "https://www.flickr.com/photos/svennds/55663379004/",
+        "image_url": "https://live.staticflickr.com/65535/55663379004_9cd60e5a5d_b.jpg",
+        "license": "Flickr public feed (reference only)",
+        "sha256": "797a2b85bee4cb3e",
+        "stats": {
+          "width": 1024,
+          "height": 683,
+          "mean_chroma_spread": 0.0,
+          "p5": 25.0,
+          "p25": 67.0,
+          "p50": 233.0,
+          "p75": 242.0,
+          "p95": 247.0,
+          "p99": 254.0,
+          "iqr": 175.0,
+          "hp_mid_rms": 26.47
+        }
+      },
+      {
+        "file": "samples/real-film-scans/14-ilford-delta-400/04_wikimedia_07cfb1cf.jpg",
+        "platform": "wikimedia",
+        "author": "Baly Wu from Taipei",
+        "title": "File:2018 \u53f0\u5317\u541b\u6085 - Flickr - BALY WU.jpg",
+        "page_url": "https://commons.wikimedia.org/wiki/File:2018_%E5%8F%B0%E5%8C%97%E5%90%9B%E6%82%85_-_Flickr_-_BALY_WU.jpg",
+        "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b9/2018_%E5%8F%B0%E5%8C%97%E5%90%9B%E6%82%85_-_Flickr_-_BALY_WU.jpg/1920px-2018_%E5%8F%B0%E5%8C%97%E5%90%9B%E6%82%85_-_Flickr_-_BALY_WU.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "license": "CC BY 2.0",
+        "sha256": "07cfb1cf8f2decfb",
+        "stats": {
+          "width": 1920,
+          "height": 1338,
+          "mean_chroma_spread": 0.0,
+          "p5": 32.0,
+          "p25": 67.0,
+          "p50": 112.0,
+          "p75": 169.0,
+          "p95": 225.0,
+          "p99": 245.0,
+          "iqr": 102.0,
+          "hp_mid_rms": 20.19
+        }
+      },
+      {
+        "file": "samples/real-film-scans/14-ilford-delta-400/05_wikimedia_e49a91b3.jpg",
+        "platform": "wikimedia",
+        "author": "Andrew Basterfield",
+        "title": "File:Alley (explored) - Flickr - andrewbasterfield.jpg",
+        "page_url": "https://commons.wikimedia.org/wiki/File:Alley_(explored)_-_Flickr_-_andrewbasterfield.jpg",
+        "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ec/Alley_%28explored%29_-_Flickr_-_andrewbasterfield.jpg/1920px-Alley_%28explored%29_-_Flickr_-_andrewbasterfield.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "license": "CC BY-SA 2.0",
+        "sha256": "e49a91b31effa453",
+        "stats": {
+          "width": 1920,
+          "height": 3061,
+          "mean_chroma_spread": 0.0,
+          "p5": 15.0,
+          "p25": 35.0,
+          "p50": 62.0,
+          "p75": 104.0,
+          "p95": 170.0,
+          "p99": 227.0,
+          "iqr": 69.0,
+          "hp_mid_rms": 5.66
+        }
+      },
+      {
+        "file": "samples/real-film-scans/14-ilford-delta-400/06_wikimedia_b276d3f3.jpg",
+        "platform": "wikimedia",
+        "author": "Robin F\u00e9rand",
+        "title": "File:Awaken Stream (212265065).jpeg",
+        "page_url": "https://commons.wikimedia.org/wiki/File:Awaken_Stream_(212265065).jpeg",
+        "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4a/Awaken_Stream_%28212265065%29.jpeg/1920px-Awaken_Stream_%28212265065%29.jpeg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "license": "CC BY 3.0",
+        "sha256": "b276d3f3ede243cf",
+        "stats": {
+          "width": 1920,
+          "height": 1280,
+          "mean_chroma_spread": 3.09,
+          "p5": 35.5,
+          "p25": 91.1,
+          "p50": 154.0,
+          "p75": 205.1,
+          "p95": 225.6,
+          "p99": 232.6,
+          "iqr": 114.1,
+          "hp_mid_rms": 12.51
+        }
+      },
+      {
+        "file": "samples/real-film-scans/14-ilford-delta-400/07_flickr_6bcd9485.jpg",
+        "platform": "flickr",
+        "author": "33182025@N00",
+        "title": "Morrison Valley | November 2026",
+        "page_url": "https://www.flickr.com/photos/axle81401/55671958982/",
+        "image_url": "https://live.staticflickr.com/65535/55671958982_ea226bb62f_b.jpg",
+        "license": "Flickr public feed (reference only)",
+        "sha256": "6bcd9485df027494",
+        "stats": {
+          "width": 1024,
+          "height": 1024,
+          "mean_chroma_spread": 0.0,
+          "p5": 34.0,
+          "p25": 73.0,
+          "p50": 99.0,
+          "p75": 130.0,
+          "p95": 201.0,
+          "p99": 241.0,
+          "iqr": 57.0,
+          "hp_mid_rms": 13.22
+        }
+      },
+      {
+        "file": "samples/real-film-scans/14-ilford-delta-400/08_flickr_9466a778.jpg",
+        "platform": "flickr",
+        "author": "39410773@N05",
+        "title": "ellevf100delta40008 copy",
+        "page_url": "https://www.flickr.com/photos/javfutura/55664816437/",
+        "image_url": "https://live.staticflickr.com/65535/55664816437_83d4254b70_b.jpg",
+        "license": "Flickr public feed (reference only)",
+        "sha256": "9466a778ccbeea5e",
+        "stats": {
+          "width": 960,
+          "height": 944,
+          "mean_chroma_spread": 0.0,
+          "p5": 44.0,
+          "p25": 72.0,
+          "p50": 118.0,
+          "p75": 159.0,
+          "p95": 219.0,
+          "p99": 240.0,
+          "iqr": 87.0,
+          "hp_mid_rms": 3.58
+        }
+      }
+    ]
+  },
+  "15-kodak-tmax-p3200": {
+    "name": "Kodak T-Max P3200",
+    "count": 8,
+    "unique_authors": 8,
+    "platforms": {
+      "wikimedia": 5,
+      "flickr": 3
+    },
+    "scans": [
+      {
+        "file": "samples/real-film-scans/15-kodak-tmax-p3200/01_wikimedia_503ecc99.jpg",
+        "platform": "wikimedia",
+        "author": "Cadwaladr",
+        "title": "File:Ben Gallaty.jpg",
+        "page_url": "https://commons.wikimedia.org/wiki/File:Ben_Gallaty.jpg",
+        "image_url": "https://upload.wikimedia.org/wikipedia/commons/3/35/Ben_Gallaty.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+        "license": "CC BY-SA 3.0",
+        "sha256": "503ecc9903d5f4ac",
+        "stats": {
+          "width": 1818,
+          "height": 1228,
+          "mean_chroma_spread": 4.54,
+          "p5": 28.8,
+          "p25": 34.8,
+          "p50": 42.8,
+          "p75": 128.1,
+          "p95": 248.0,
+          "p99": 248.0,
+          "iqr": 93.3,
+          "hp_mid_rms": 11.66
+        }
+      },
+      {
+        "file": "samples/real-film-scans/15-kodak-tmax-p3200/02_wikimedia_b993848c.jpg",
+        "platform": "wikimedia",
+        "author": "Acabashi",
+        "title": "File:City of London Cemetery All Hallows Bread Street + St John the Evangelist Watling Street reburials monument 4 DXO F",
+        "page_url": "https://commons.wikimedia.org/wiki/File:City_of_London_Cemetery_All_Hallows_Bread_Street_%2B_St_John_the_Evangelist_Watling_Street_reburials_monument_4_DXO_FilmPack_Kodak_T-Max_3200_Photo_1900_preset.jpg",
+        "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fa/City_of_London_Cemetery_All_Hallows_Bread_Street_%2B_St_John_the_Evangelist_Watling_Street_reburials_monument_4_DXO_FilmPack_Kodak_T-Max_3200_Photo_1900_preset.jpg/1920px-thumbnail.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "license": "CC BY-SA 4.0",
+        "sha256": "b993848cddc09aee",
+        "stats": {
+          "width": 1920,
+          "height": 2880,
+          "mean_chroma_spread": 13.03,
+          "p5": 5.3,
+          "p25": 34.0,
+          "p50": 81.4,
+          "p75": 160.2,
+          "p95": 249.6,
+          "p99": 254.1,
+          "iqr": 126.2,
+          "hp_mid_rms": 22.26
+        }
+      },
+      {
+        "file": "samples/real-film-scans/15-kodak-tmax-p3200/03_flickr_dfadb1b0.jpg",
+        "platform": "flickr",
+        "author": "77844989@N07",
+        "title": "Long Island Sound",
+        "page_url": "https://www.flickr.com/photos/77844989@N07/55514884431/",
+        "image_url": "https://live.staticflickr.com/65535/55514884431_4829c7c1d2_b.jpg",
+        "license": "Flickr public feed (reference only)",
+        "sha256": "dfadb1b069b7e8af",
+        "stats": {
+          "width": 1024,
+          "height": 683,
+          "mean_chroma_spread": 0.0,
+          "p5": 17.0,
+          "p25": 48.0,
+          "p50": 124.0,
+          "p75": 209.0,
+          "p95": 235.0,
+          "p99": 247.0,
+          "iqr": 161.0,
+          "hp_mid_rms": 24.88
+        }
+      },
+      {
+        "file": "samples/real-film-scans/15-kodak-tmax-p3200/04_flickr_69cf4410.jpg",
+        "platform": "flickr",
+        "author": "47298894@N02",
+        "title": "No Calls",
+        "page_url": "https://www.flickr.com/photos/lxg_photos/55507760056/",
+        "image_url": "https://live.staticflickr.com/65535/55507760056_abcea1c866_b.jpg",
+        "license": "Flickr public feed (reference only)",
+        "sha256": "69cf4410bff3ddc9",
+        "stats": {
+          "width": 1024,
+          "height": 1024,
+          "mean_chroma_spread": 0.0,
+          "p5": 20.0,
+          "p25": 61.0,
+          "p50": 106.0,
+          "p75": 184.0,
+          "p95": 227.0,
+          "p99": 245.0,
+          "iqr": 123.0,
+          "hp_mid_rms": 30.16
+        }
+      },
+      {
+        "file": "samples/real-film-scans/15-kodak-tmax-p3200/05_flickr_ef35e05c.jpg",
+        "platform": "flickr",
+        "author": "155440323@N02",
+        "title": "Wakulla Springs State Park, Wakulla Springs, FL",
+        "page_url": "https://www.flickr.com/photos/jmcguirephotography/55455107692/",
+        "image_url": "https://live.staticflickr.com/65535/55455107692_f8bb731dfb_b.jpg",
+        "license": "Flickr public feed (reference only)",
+        "sha256": "ef35e05c07d7d92d",
+        "stats": {
+          "width": 1024,
+          "height": 692,
+          "mean_chroma_spread": 0.0,
+          "p5": 12.0,
+          "p25": 26.0,
+          "p50": 100.0,
+          "p75": 188.0,
+          "p95": 231.0,
+          "p99": 237.0,
+          "iqr": 162.0,
+          "hp_mid_rms": 11.72
+        }
+      },
+      {
+        "file": "samples/real-film-scans/15-kodak-tmax-p3200/06_wikimedia_fef69961.jpg",
+        "platform": "wikimedia",
+        "author": "incidencematrix",
+        "title": "File:Tracked - Flickr - incidencematrix.jpg",
+        "page_url": "https://commons.wikimedia.org/wiki/File:Tracked_-_Flickr_-_incidencematrix.jpg",
+        "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/eb/Tracked_-_Flickr_-_incidencematrix.jpg/1920px-Tracked_-_Flickr_-_incidencematrix.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "license": "CC BY 2.0",
+        "sha256": "fef69961f9aac4b5",
+        "stats": {
+          "width": 1920,
+          "height": 2886,
+          "mean_chroma_spread": 0.0,
+          "p5": 37.0,
+          "p25": 93.0,
+          "p50": 142.0,
+          "p75": 183.0,
+          "p95": 238.0,
+          "p99": 255.0,
+          "iqr": 90.0,
+          "hp_mid_rms": 17.65
+        }
+      },
+      {
+        "file": "samples/real-film-scans/15-kodak-tmax-p3200/07_wikimedia_f619949d.jpg",
+        "platform": "wikimedia",
+        "author": "scorpius73 from Washington, DC, USA",
+        "title": "File:Hugh Masekela (1389962687).jpg",
+        "page_url": "https://commons.wikimedia.org/wiki/File:Hugh_Masekela_(1389962687).jpg",
+        "image_url": "https://upload.wikimedia.org/wikipedia/commons/b/b5/Hugh_Masekela_%281389962687%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+        "license": "CC BY-SA 2.0",
+        "sha256": "f619949d48e538e3",
+        "stats": {
+          "width": 800,
+          "height": 528,
+          "mean_chroma_spread": 0.0,
+          "p5": 7.0,
+          "p25": 10.0,
+          "p50": 13.0,
+          "p75": 17.0,
+          "p95": 157.0,
+          "p99": 236.0,
+          "iqr": 7.0,
+          "hp_mid_rms": 9.61
+        }
+      },
+      {
+        "file": "samples/real-film-scans/15-kodak-tmax-p3200/08_wikimedia_ef4fff70.jpg",
+        "platform": "wikimedia",
+        "author": "Thomas Halfmann",
+        "title": "File:Johnny Guitar Watson-1996.jpg",
+        "page_url": "https://commons.wikimedia.org/wiki/File:Johnny_Guitar_Watson-1996.jpg",
+        "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e5/Johnny_Guitar_Watson-1996.jpg/1920px-Johnny_Guitar_Watson-1996.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "license": "CC BY-SA 2.0",
+        "sha256": "ef4fff7075cb79c7",
+        "stats": {
+          "width": 1920,
+          "height": 1270,
+          "mean_chroma_spread": 0.0,
+          "p5": 0.0,
+          "p25": 2.0,
+          "p50": 25.0,
+          "p75": 90.0,
+          "p95": 217.0,
+          "p99": 253.0,
+          "iqr": 88.0,
+          "hp_mid_rms": 6.08
+        }
+      }
+    ]
+  },
+  "16-fuji-neopan-400": {
+    "name": "Fujifilm Neopan 400 Presto",
+    "count": 8,
+    "unique_authors": 8,
+    "platforms": {
+      "flickr": 4,
+      "wikimedia": 4
+    },
+    "scans": [
+      {
+        "file": "samples/real-film-scans/16-fuji-neopan-400/01_flickr_7c67d9e9.jpg",
+        "platform": "flickr",
+        "author": "8239887@N03",
+        "title": "Slut Fest 2026",
+        "page_url": "https://www.flickr.com/photos/mattbell/55548144062/",
+        "image_url": "https://live.staticflickr.com/65535/55548144062_4f7f5f879e_b.jpg",
+        "license": "Flickr public feed (reference only)",
+        "sha256": "7c67d9e96efa58c6",
+        "stats": {
+          "width": 1024,
+          "height": 685,
+          "mean_chroma_spread": 0.0,
+          "p5": 11.0,
+          "p25": 70.0,
+          "p50": 147.0,
+          "p75": 215.0,
+          "p95": 253.0,
+          "p99": 254.0,
+          "iqr": 145.0,
+          "hp_mid_rms": 4.96
+        }
+      },
+      {
+        "file": "samples/real-film-scans/16-fuji-neopan-400/02_wikimedia_4a395f5f.jpg",
+        "platform": "wikimedia",
+        "author": "Marco Pasqualotto",
+        "title": "File:Banner (28954481).jpeg",
+        "page_url": "https://commons.wikimedia.org/wiki/File:Banner_(28954481).jpeg",
+        "image_url": "https://upload.wikimedia.org/wikipedia/commons/f/ff/Banner_%2828954481%29.jpeg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+        "license": "CC BY 3.0",
+        "sha256": "4a395f5fdd056339",
+        "stats": {
+          "width": 1500,
+          "height": 1000,
+          "mean_chroma_spread": 0.0,
+          "p5": 5.0,
+          "p25": 57.0,
+          "p50": 119.0,
+          "p75": 162.0,
+          "p95": 235.0,
+          "p99": 255.0,
+          "iqr": 105.0,
+          "hp_mid_rms": 11.9
+        }
+      },
+      {
+        "file": "samples/real-film-scans/16-fuji-neopan-400/03_wikimedia_50c9bbf8.jpg",
+        "platform": "wikimedia",
+        "author": "Markus Winkler (markuswinkler.de)",
+        "title": "File:Belsener Kapelle auf Neopan.jpg",
+        "page_url": "https://commons.wikimedia.org/wiki/File:Belsener_Kapelle_auf_Neopan.jpg",
+        "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/88/Belsener_Kapelle_auf_Neopan.jpg/1920px-Belsener_Kapelle_auf_Neopan.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "license": "CC BY 4.0",
+        "sha256": "50c9bbf8832e9d36",
+        "stats": {
+          "width": 1920,
+          "height": 1280,
+          "mean_chroma_spread": 0.0,
+          "p5": 9.0,
+          "p25": 68.0,
+          "p50": 206.0,
+          "p75": 239.0,
+          "p95": 247.0,
+          "p99": 249.0,
+          "iqr": 171.0,
+          "hp_mid_rms": 5.37
+        }
+      },
+      {
+        "file": "samples/real-film-scans/16-fuji-neopan-400/04_wikimedia_d96ce059.jpg",
+        "platform": "wikimedia",
+        "author": "Jim Fischer from Portland, Oregon, USA",
+        "title": "File:Empty Bus in LA.jpg",
+        "page_url": "https://commons.wikimedia.org/wiki/File:Empty_Bus_in_LA.jpg",
+        "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b2/Empty_Bus_in_LA.jpg/1920px-Empty_Bus_in_LA.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "license": "CC BY 2.0",
+        "sha256": "d96ce0591a335088",
+        "stats": {
+          "width": 1920,
+          "height": 1289,
+          "mean_chroma_spread": 0.0,
+          "p5": 25.0,
+          "p25": 57.0,
+          "p50": 78.0,
+          "p75": 125.0,
+          "p95": 186.0,
+          "p99": 237.0,
+          "iqr": 68.0,
+          "hp_mid_rms": 3.71
+        }
+      },
+      {
+        "file": "samples/real-film-scans/16-fuji-neopan-400/05_wikimedia_0ae30802.jpg",
+        "platform": "wikimedia",
+        "author": "Dolly Salazar",
+        "title": "File:Lime Kiln Lighthouse (2).jpg",
+        "page_url": "https://commons.wikimedia.org/wiki/File:Lime_Kiln_Lighthouse_(2).jpg",
+        "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/19/Lime_Kiln_Lighthouse_%282%29.jpg/1920px-Lime_Kiln_Lighthouse_%282%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "license": "CC BY-SA 4.0",
+        "sha256": "0ae308025ec0f2bd",
+        "stats": {
+          "width": 1920,
+          "height": 2880,
+          "mean_chroma_spread": 0.0,
+          "p5": 13.0,
+          "p25": 44.0,
+          "p50": 131.0,
+          "p75": 232.0,
+          "p95": 244.0,
+          "p99": 247.0,
+          "iqr": 188.0,
+          "hp_mid_rms": 10.49
+        }
+      },
+      {
+        "file": "samples/real-film-scans/16-fuji-neopan-400/06_flickr_321623dc.jpg",
+        "platform": "flickr",
+        "author": "200787716@N02",
+        "title": "Adorable boy with Akira Uno",
+        "page_url": "https://www.flickr.com/photos/200787716@N02/55071705871/",
+        "image_url": "https://live.staticflickr.com/65535/55071705871_3922015d5e_b.jpg",
+        "license": "Flickr public feed (reference only)",
+        "sha256": "321623dcc9385e75",
+        "stats": {
+          "width": 677,
+          "height": 1024,
+          "mean_chroma_spread": 0.0,
+          "p5": 14.0,
+          "p25": 31.0,
+          "p50": 66.0,
+          "p75": 152.0,
+          "p95": 201.0,
+          "p99": 234.0,
+          "iqr": 121.0,
+          "hp_mid_rms": 6.58
+        }
+      },
+      {
+        "file": "samples/real-film-scans/16-fuji-neopan-400/07_flickr_07a8a4ac.jpg",
+        "platform": "flickr",
+        "author": "64073503@N05",
+        "title": "Fruit and vegetable shop",
+        "page_url": "https://www.flickr.com/photos/ne_pas_toucher/51751901608/",
+        "image_url": "https://live.staticflickr.com/65535/51751901608_ceffba1974_b.jpg",
+        "license": "Flickr public feed (reference only)",
+        "sha256": "07a8a4ac55f42bba",
+        "stats": {
+          "width": 1023,
+          "height": 668,
+          "mean_chroma_spread": 0.0,
+          "p5": 15.0,
+          "p25": 39.0,
+          "p50": 97.0,
+          "p75": 173.0,
+          "p95": 241.0,
+          "p99": 255.0,
+          "iqr": 134.0,
+          "hp_mid_rms": 20.38
+        }
+      },
+      {
+        "file": "samples/real-film-scans/16-fuji-neopan-400/08_flickr_1294dee2.jpg",
+        "platform": "flickr",
+        "author": "146574773@N08",
+        "title": "B003568-R1-05-72",
+        "page_url": "https://www.flickr.com/photos/146574773@N08/31874505944/",
+        "image_url": "https://live.staticflickr.com/503/31874505944_e90a18e042_b.jpg",
+        "license": "Flickr public feed (reference only)",
+        "sha256": "1294dee2bdd3a113",
+        "stats": {
+          "width": 900,
+          "height": 608,
+          "mean_chroma_spread": 0.0,
+          "p5": 4.0,
+          "p25": 11.0,
+          "p50": 40.0,
+          "p75": 204.0,
+          "p95": 251.0,
+          "p99": 255.0,
+          "iqr": 193.0,
+          "hp_mid_rms": 18.97
+        }
+      }
+    ]
+  },
+  "17-fuji-neopan-1600": {
+    "name": "Fujifilm Neopan 1600 Super Presto",
+    "count": 8,
+    "unique_authors": 8,
+    "platforms": {
+      "flickr": 4,
+      "wikimedia": 4
+    },
+    "scans": [
+      {
+        "file": "samples/real-film-scans/17-fuji-neopan-1600/01_flickr_d003be96.jpg",
+        "platform": "flickr",
+        "author": "44880182@N07",
+        "title": "000011900005.jpg",
+        "page_url": "https://www.flickr.com/photos/scottadolan/55666944442/",
+        "image_url": "https://live.staticflickr.com/65535/55666944442_bcdbc7edc7_b.jpg",
+        "license": "Flickr public feed (reference only)",
+        "sha256": "d003be96479b608b",
+        "stats": {
+          "width": 1024,
+          "height": 679,
+          "mean_chroma_spread": 0.0,
+          "p5": 149.0,
+          "p25": 210.0,
+          "p50": 222.0,
+          "p75": 231.0,
+          "p95": 242.0,
+          "p99": 248.0,
+          "iqr": 21.0,
+          "hp_mid_rms": 18.45
+        }
+      },
+      {
+        "file": "samples/real-film-scans/17-fuji-neopan-1600/02_wikimedia_20da1404.jpg",
+        "platform": "wikimedia",
+        "author": "Rama",
+        "title": "File:Colt-armee-1860-Negative0-03-03(1).jpg",
+        "page_url": "https://commons.wikimedia.org/wiki/File:Colt-armee-1860-Negative0-03-03(1).jpg",
+        "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c1/Colt-armee-1860-Negative0-03-03%281%29.jpg/1920px-Colt-armee-1860-Negative0-03-03%281%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "license": "CC BY-SA 2.0 fr",
+        "sha256": "20da1404d11ec80b",
+        "stats": {
+          "width": 1920,
+          "height": 1280,
+          "mean_chroma_spread": 0.0,
+          "p5": 1.0,
+          "p25": 9.0,
+          "p50": 18.0,
+          "p75": 57.0,
+          "p95": 249.0,
+          "p99": 255.0,
+          "iqr": 48.0,
+          "hp_mid_rms": 20.99
+        }
+      },
+      {
+        "file": "samples/real-film-scans/17-fuji-neopan-1600/03_wikimedia_3160163a.jpg",
+        "platform": "wikimedia",
+        "author": "Markus Winkler (markuswinkler.de)",
+        "title": "File:Friedrichtstra\u00dfe T\u00fcbingen bei Nacht 2012 (Neopan 1600 + Nikon EM).jpg",
+        "page_url": "https://commons.wikimedia.org/wiki/File:Friedrichtstra%C3%9Fe_T%C3%BCbingen_bei_Nacht_2012_(Neopan_1600_%2B_Nikon_EM).jpg",
+        "image_url": "https://upload.wikimedia.org/wikipedia/commons/5/5f/Friedrichtstra%C3%9Fe_T%C3%BCbingen_bei_Nacht_2012_%28Neopan_1600_%2B_Nikon_EM%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+        "license": "CC BY 4.0",
+        "sha256": "3160163a89ca73b6",
+        "stats": {
+          "width": 1365,
+          "height": 2048,
+          "mean_chroma_spread": 8.15,
+          "p5": 7.6,
+          "p25": 12.8,
+          "p50": 37.6,
+          "p75": 90.1,
+          "p95": 214.4,
+          "p99": 242.9,
+          "iqr": 77.3,
+          "hp_mid_rms": 3.84
+        }
+      },
+      {
+        "file": "samples/real-film-scans/17-fuji-neopan-1600/04_wikimedia_0d8bb247.jpg",
+        "platform": "wikimedia",
+        "author": "Acabashi",
+        "title": "File:Fuji Neopan 1600 - DXO PhotoLab.jpg",
+        "page_url": "https://commons.wikimedia.org/wiki/File:Fuji_Neopan_1600_-_DXO_PhotoLab.jpg",
+        "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4a/Fuji_Neopan_1600_-_DXO_PhotoLab.jpg/1920px-Fuji_Neopan_1600_-_DXO_PhotoLab.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "license": "CC BY-SA 4.0",
+        "sha256": "0d8bb24770775fa4",
+        "stats": {
+          "width": 1920,
+          "height": 1280,
+          "mean_chroma_spread": 0.0,
+          "p5": 0.0,
+          "p25": 13.0,
+          "p50": 87.0,
+          "p75": 169.0,
+          "p95": 231.0,
+          "p99": 248.0,
+          "iqr": 156.0,
+          "hp_mid_rms": 8.93
+        }
+      },
+      {
+        "file": "samples/real-film-scans/17-fuji-neopan-1600/05_wikimedia_05743dbc.jpg",
+        "platform": "wikimedia",
+        "author": "boklm",
+        "title": "File:Gare d'Austerlitz bw 2009 08.jpg",
+        "page_url": "https://commons.wikimedia.org/wiki/File:Gare_d%27Austerlitz_bw_2009_08.jpg",
+        "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cd/Gare_d%27Austerlitz_bw_2009_08.jpg/1920px-Gare_d%27Austerlitz_bw_2009_08.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "license": "CC0",
+        "sha256": "05743dbc88091eb6",
+        "stats": {
+          "width": 1920,
+          "height": 1271,
+          "mean_chroma_spread": 0.0,
+          "p5": 0.0,
+          "p25": 1.0,
+          "p50": 10.0,
+          "p75": 33.0,
+          "p95": 173.0,
+          "p99": 255.0,
+          "iqr": 32.0,
+          "hp_mid_rms": 17.91
+        }
+      },
+      {
+        "file": "samples/real-film-scans/17-fuji-neopan-1600/06_flickr_65297e2e.jpg",
+        "platform": "flickr",
+        "author": "91030041@N04",
+        "title": "Trombone",
+        "page_url": "https://www.flickr.com/photos/thierrymezenge/55665813524/",
+        "image_url": "https://live.staticflickr.com/65535/55665813524_af09cf9bd4_b.jpg",
+        "license": "Flickr public feed (reference only)",
+        "sha256": "65297e2e5fe77f9a",
+        "stats": {
+          "width": 1024,
+          "height": 683,
+          "mean_chroma_spread": 0.08,
+          "p5": 0.0,
+          "p25": 0.0,
+          "p50": 0.0,
+          "p75": 22.0,
+          "p95": 164.0,
+          "p99": 206.0,
+          "iqr": 22.0,
+          "hp_mid_rms": 7.84
+        }
+      },
+      {
+        "file": "samples/real-film-scans/17-fuji-neopan-1600/07_flickr_97d54381.jpg",
+        "platform": "flickr",
+        "author": "42539973@N00",
+        "title": "Cheryl",
+        "page_url": "https://www.flickr.com/photos/gazkinz/55586769588/",
+        "image_url": "https://live.staticflickr.com/65535/55586769588_2c5ccf5332_b.jpg",
+        "license": "Flickr public feed (reference only)",
+        "sha256": "97d54381aa267b64",
+        "stats": {
+          "width": 1024,
+          "height": 679,
+          "mean_chroma_spread": 0.0,
+          "p5": 28.0,
+          "p25": 47.0,
+          "p50": 99.0,
+          "p75": 148.0,
+          "p95": 203.0,
+          "p99": 213.0,
+          "iqr": 101.0,
+          "hp_mid_rms": 8.93
+        }
+      },
+      {
+        "file": "samples/real-film-scans/17-fuji-neopan-1600/08_flickr_a4a019c9.jpg",
+        "platform": "flickr",
+        "author": "11954252@N00",
+        "title": "Moulin",
+        "page_url": "https://www.flickr.com/photos/11954252@N00/55542490084/",
+        "image_url": "https://live.staticflickr.com/65535/55542490084_1c981044ca_b.jpg",
+        "license": "Flickr public feed (reference only)",
+        "sha256": "a4a019c927467b27",
+        "stats": {
+          "width": 813,
+          "height": 1024,
+          "mean_chroma_spread": 1.84,
+          "p5": 5.0,
+          "p25": 217.5,
+          "p50": 229.0,
+          "p75": 234.0,
+          "p95": 238.0,
+          "p99": 244.3,
+          "iqr": 16.5,
+          "hp_mid_rms": 26.41
+        }
+      }
+    ]
+  },
+  "18-agfa-apx-25": {
+    "name": "Agfa APX 25",
+    "count": 8,
+    "unique_authors": 8,
+    "platforms": {
+      "wikimedia": 5,
+      "flickr": 3
+    },
+    "scans": [
+      {
+        "file": "samples/real-film-scans/18-agfa-apx-25/01_wikimedia_54d180a1.jpg",
+        "platform": "wikimedia",
+        "author": "Ralf Roletschek",
+        "title": "File:16-01-11-Wien-Schwarzwei\u00dffilm-25.jpg",
+        "page_url": "https://commons.wikimedia.org/wiki/File:16-01-11-Wien-Schwarzwei%C3%9Ffilm-25.jpg",
+        "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e3/16-01-11-Wien-Schwarzwei%C3%9Ffilm-25.jpg/1920px-16-01-11-Wien-Schwarzwei%C3%9Ffilm-25.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "license": "GFDL 1.2",
+        "sha256": "54d180a16c3c7c1a",
+        "stats": {
+          "width": 1920,
+          "height": 1261,
+          "mean_chroma_spread": 6.23,
+          "p5": 22.1,
+          "p25": 93.9,
+          "p50": 198.3,
+          "p75": 232.3,
+          "p95": 245.3,
+          "p99": 247.3,
+          "iqr": 138.4,
+          "hp_mid_rms": 9.53
+        }
+      },
+      {
+        "file": "samples/real-film-scans/18-agfa-apx-25/02_flickr_0975cba9.jpg",
+        "platform": "flickr",
+        "author": "87544529@N00",
+        "title": "2026-07-13-0037",
+        "page_url": "https://www.flickr.com/photos/pdb206/55392361509/",
+        "image_url": "https://live.staticflickr.com/65535/55392361509_f281e07861_b.jpg",
+        "license": "Flickr public feed (reference only)",
+        "sha256": "0975cba9362ec1d5",
+        "stats": {
+          "width": 1024,
+          "height": 672,
+          "mean_chroma_spread": 0.0,
+          "p5": 49.0,
+          "p25": 112.0,
+          "p50": 158.0,
+          "p75": 206.0,
+          "p95": 239.0,
+          "p99": 245.0,
+          "iqr": 94.0,
+          "hp_mid_rms": 4.27
+        }
+      },
+      {
+        "file": "samples/real-film-scans/18-agfa-apx-25/03_wikimedia_8fe4b329.jpg",
+        "platform": "wikimedia",
+        "author": "Banffy",
+        "title": "File:AGFA APX 25 Kleinbildfilm.jpg",
+        "page_url": "https://commons.wikimedia.org/wiki/File:AGFA_APX_25_Kleinbildfilm.jpg",
+        "image_url": "https://upload.wikimedia.org/wikipedia/commons/3/37/AGFA_APX_25_Kleinbildfilm.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+        "license": "CC BY-SA 4.0",
+        "sha256": "8fe4b329f89674b8",
+        "stats": {
+          "width": 1024,
+          "height": 768,
+          "mean_chroma_spread": 7.89,
+          "p5": 25.5,
+          "p25": 36.1,
+          "p50": 40.5,
+          "p75": 82.6,
+          "p95": 150.9,
+          "p99": 218.6,
+          "iqr": 46.6,
+          "hp_mid_rms": 7.39
+        }
+      },
+      {
+        "file": "samples/real-film-scans/18-agfa-apx-25/04_wikimedia_b56bf343.jpg",
+        "platform": "wikimedia",
+        "author": "Acabashi",
+        "title": "File:Agfa APX 25 - DXO PhotoLab.jpg",
+        "page_url": "https://commons.wikimedia.org/wiki/File:Agfa_APX_25_-_DXO_PhotoLab.jpg",
+        "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/77/Agfa_APX_25_-_DXO_PhotoLab.jpg/1920px-Agfa_APX_25_-_DXO_PhotoLab.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "license": "CC BY-SA 4.0",
+        "sha256": "b56bf343e1e49f34",
+        "stats": {
+          "width": 1920,
+          "height": 1280,
+          "mean_chroma_spread": 0.0,
+          "p5": 1.0,
+          "p25": 23.0,
+          "p50": 108.0,
+          "p75": 184.0,
+          "p95": 238.0,
+          "p99": 251.0,
+          "iqr": 161.0,
+          "hp_mid_rms": 8.85
+        }
+      },
+      {
+        "file": "samples/real-film-scans/18-agfa-apx-25/05_wikimedia_e14ccef6.jpg",
+        "platform": "wikimedia",
+        "author": "VSchagow",
+        "title": "File:Augustusbruecke sanierung agfa-apx-400 2019.jpg",
+        "page_url": "https://commons.wikimedia.org/wiki/File:Augustusbruecke_sanierung_agfa-apx-400_2019.jpg",
+        "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2f/Augustusbruecke_sanierung_agfa-apx-400_2019.jpg/1920px-Augustusbruecke_sanierung_agfa-apx-400_2019.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "license": "CC BY-SA 4.0",
+        "sha256": "e14ccef6de4f5d6e",
+        "stats": {
+          "width": 1920,
+          "height": 767,
+          "mean_chroma_spread": 0.0,
+          "p5": 34.0,
+          "p25": 102.0,
+          "p50": 148.0,
+          "p75": 210.0,
+          "p95": 243.0,
+          "p99": 249.0,
+          "iqr": 108.0,
+          "hp_mid_rms": 8.38
+        }
+      },
+      {
+        "file": "samples/real-film-scans/18-agfa-apx-25/06_flickr_22703e1f.jpg",
+        "platform": "flickr",
+        "author": "65149948@N06",
+        "title": "A tree in the early evening",
+        "page_url": "https://www.flickr.com/photos/sigalrm/55622331437/",
+        "image_url": "https://live.staticflickr.com/65535/55622331437_e2bc6c07b9_b.jpg",
+        "license": "Flickr public feed (reference only)",
+        "sha256": "22703e1fa22e7695",
+        "stats": {
+          "width": 1024,
+          "height": 683,
+          "mean_chroma_spread": 14.35,
+          "p5": 0.6,
+          "p25": 35.5,
+          "p50": 101.3,
+          "p75": 156.9,
+          "p95": 203.9,
+          "p99": 216.4,
+          "iqr": 121.4,
+          "hp_mid_rms": 16.8
+        }
+      },
+      {
+        "file": "samples/real-film-scans/18-agfa-apx-25/07_flickr_ff970c25.jpg",
+        "platform": "flickr",
+        "author": "100109191@N06",
+        "title": "Shades and Shadows | Bayonne | France",
+        "page_url": "https://www.flickr.com/photos/100109191@N06/55489933992/",
+        "image_url": "https://live.staticflickr.com/65535/55489933992_355f184ae7_b.jpg",
+        "license": "Flickr public feed (reference only)",
+        "sha256": "ff970c25dded1ae0",
+        "stats": {
+          "width": 685,
+          "height": 1024,
+          "mean_chroma_spread": 2.27,
+          "p5": 2.1,
+          "p25": 23.5,
+          "p50": 97.1,
+          "p75": 187.5,
+          "p95": 240.6,
+          "p99": 254.3,
+          "iqr": 164.0,
+          "hp_mid_rms": 24.24
+        }
+      },
+      {
+        "file": "samples/real-film-scans/18-agfa-apx-25/08_wikimedia_18563257.jpg",
+        "platform": "wikimedia",
+        "author": "Santeri Viinam\u00e4ki",
+        "title": "File:Ideapark Sein\u00e4joki 20220125.jpg",
+        "page_url": "https://commons.wikimedia.org/wiki/File:Ideapark_Sein%C3%A4joki_20220125.jpg",
+        "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b9/Ideapark_Sein%C3%A4joki_20220125.jpg/1920px-Ideapark_Sein%C3%A4joki_20220125.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "license": "CC BY-SA 4.0",
+        "sha256": "18563257d6f4dcb1",
+        "stats": {
+          "width": 1920,
+          "height": 1266,
+          "mean_chroma_spread": 0.0,
+          "p5": 27.0,
+          "p25": 136.0,
+          "p50": 165.0,
+          "p75": 197.0,
+          "p95": 225.0,
+          "p99": 240.0,
+          "iqr": 61.0,
+          "hp_mid_rms": 20.66
+        }
+      }
+    ]
+  },
+  "19-agfa-apx-100": {
+    "name": "Agfa APX 100",
+    "count": 4,
+    "unique_authors": 4,
+    "platforms": {
+      "flickr": 4
+    },
+    "scans": [
+      {
+        "file": "samples/real-film-scans/19-agfa-apx-100/01_flickr_e486331c.jpg",
+        "platform": "flickr",
+        "author": "46344429@N02",
+        "title": "vide grenier \u00e0 Lamure",
+        "page_url": "https://www.flickr.com/photos/bokey_shutter/55526158288/",
+        "image_url": "https://live.staticflickr.com/65535/55526158288_928500e1b7_b.jpg",
+        "license": "Flickr public feed (reference only)",
+        "sha256": "e486331c5664d0d9",
+        "stats": {
+          "width": 1024,
+          "height": 678,
+          "mean_chroma_spread": 0.98,
+          "p5": 10.0,
+          "p25": 83.0,
+          "p50": 174.0,
+          "p75": 210.0,
+          "p95": 246.0,
+          "p99": 255.0,
+          "iqr": 127.0,
+          "hp_mid_rms": 19.09
+        }
+      },
+      {
+        "file": "samples/real-film-scans/19-agfa-apx-100/02_flickr_aebb65a5.jpg",
+        "platform": "flickr",
+        "author": "199836353@N02",
+        "title": "St. Stephan",
+        "page_url": "https://www.flickr.com/photos/199836353@N02/55479345383/",
+        "image_url": "https://live.staticflickr.com/65535/55479345383_1f5ab978f5_b.jpg",
+        "license": "Flickr public feed (reference only)",
+        "sha256": "aebb65a5fc2cfa9a",
+        "stats": {
+          "width": 1024,
+          "height": 682,
+          "mean_chroma_spread": 0.0,
+          "p5": 16.0,
+          "p25": 39.0,
+          "p50": 70.0,
+          "p75": 210.0,
+          "p95": 229.0,
+          "p99": 237.0,
+          "iqr": 171.0,
+          "hp_mid_rms": 18.67
+        }
+      },
+      {
+        "file": "samples/real-film-scans/19-agfa-apx-100/03_flickr_60d7fc7b.jpg",
+        "platform": "flickr",
+        "author": "204624423@N05",
+        "title": "AGFA APX 100 Canon F-1 35mm film",
+        "page_url": "https://www.flickr.com/photos/204624423@N05/55431720927/",
+        "image_url": "https://live.staticflickr.com/65535/55431720927_86f5e0469b_b.jpg",
+        "license": "Flickr public feed (reference only)",
+        "sha256": "60d7fc7b0dcf1d7a",
+        "stats": {
+          "width": 1024,
+          "height": 679,
+          "mean_chroma_spread": 0.0,
+          "p5": 3.0,
+          "p25": 29.0,
+          "p50": 97.0,
+          "p75": 164.0,
+          "p95": 237.0,
+          "p99": 251.0,
+          "iqr": 135.0,
+          "hp_mid_rms": 12.38
+        }
+      },
+      {
+        "file": "samples/real-film-scans/19-agfa-apx-100/04_flickr_e7ead2d9.jpg",
+        "platform": "flickr",
+        "author": "205119945@N05",
+        "title": "Haggate Baptists",
+        "page_url": "https://www.flickr.com/photos/kameraostalgie/55658787538/",
+        "image_url": "https://live.staticflickr.com/65535/55658787538_7be59c5d42_b.jpg",
+        "license": "Flickr public feed (reference only)",
+        "sha256": "e7ead2d944e19cf2",
+        "stats": {
+          "width": 685,
+          "height": 1024,
+          "mean_chroma_spread": 0.0,
+          "p5": 21.0,
+          "p25": 47.0,
+          "p50": 113.0,
+          "p75": 213.0,
+          "p95": 250.0,
+          "p99": 253.0,
+          "iqr": 166.0,
+          "hp_mid_rms": 20.55
+        }
+      }
+    ]
+  },
+  "20-agfa-scala-200x": {
+    "name": "Agfa Scala 200x",
+    "count": 8,
+    "unique_authors": 8,
+    "platforms": {
+      "flickr": 4,
+      "wikimedia": 4
+    },
+    "scans": [
+      {
+        "file": "samples/real-film-scans/20-agfa-scala-200x/01_flickr_63ec04ff.jpg",
+        "platform": "flickr",
+        "author": "84693156@N03",
+        "title": "An Binnean S\u00ectheil o Meikle Bin",
+        "page_url": "https://www.flickr.com/photos/pointfivepastlightspeed/55504693291/",
+        "image_url": "https://live.staticflickr.com/65535/55504693291_8c5798d06a_b.jpg",
+        "license": "Flickr public feed (reference only)",
+        "sha256": "63ec04ff2f0408c0",
+        "stats": {
+          "width": 683,
+          "height": 1024,
+          "mean_chroma_spread": 0.0,
+          "p5": 22.0,
+          "p25": 62.0,
+          "p50": 109.0,
+          "p75": 150.0,
+          "p95": 180.0,
+          "p99": 196.0,
+          "iqr": 88.0,
+          "hp_mid_rms": 13.44
+        }
+      },
+      {
+        "file": "samples/real-film-scans/20-agfa-scala-200x/02_flickr_d6a96ed4.jpg",
+        "platform": "flickr",
+        "author": "41364129@N04",
+        "title": "Perspectives Parall\u00e8les",
+        "page_url": "https://www.flickr.com/photos/41364129@N04/55457837153/",
+        "image_url": "https://live.staticflickr.com/65535/55457837153_9c1a1bae73_b.jpg",
+        "license": "Flickr public feed (reference only)",
+        "sha256": "d6a96ed47195af85",
+        "stats": {
+          "width": 683,
+          "height": 1024,
+          "mean_chroma_spread": 3.51,
+          "p5": 25.1,
+          "p25": 75.1,
+          "p50": 142.6,
+          "p75": 178.8,
+          "p95": 243.1,
+          "p99": 254.3,
+          "iqr": 103.7,
+          "hp_mid_rms": 7.68
+        }
+      },
+      {
+        "file": "samples/real-film-scans/20-agfa-scala-200x/03_wikimedia_af2bab02.jpg",
+        "platform": "wikimedia",
+        "author": "Acabashi",
+        "title": "File:Agfa Scala 200x - DXO PhotoLab.jpg",
+        "page_url": "https://commons.wikimedia.org/wiki/File:Agfa_Scala_200x_-_DXO_PhotoLab.jpg",
+        "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2d/Agfa_Scala_200x_-_DXO_PhotoLab.jpg/1920px-Agfa_Scala_200x_-_DXO_PhotoLab.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "license": "CC BY-SA 4.0",
+        "sha256": "af2bab028a906323",
+        "stats": {
+          "width": 1920,
+          "height": 1280,
+          "mean_chroma_spread": 0.0,
+          "p5": 0.0,
+          "p25": 22.0,
+          "p50": 88.0,
+          "p75": 153.0,
+          "p95": 214.0,
+          "p99": 239.0,
+          "iqr": 131.0,
+          "hp_mid_rms": 7.3
+        }
+      },
+      {
+        "file": "samples/real-film-scans/20-agfa-scala-200x/04_flickr_3fc2e371.jpg",
+        "platform": "flickr",
+        "author": "73141084@N08",
+        "title": "A Collection of Rattan Mats",
+        "page_url": "https://www.flickr.com/photos/tphazard/55259286910/",
+        "image_url": "https://live.staticflickr.com/65535/55259286910_610e3864de_b.jpg",
+        "license": "Flickr public feed (reference only)",
+        "sha256": "3fc2e371a0778923",
+        "stats": {
+          "width": 1024,
+          "height": 683,
+          "mean_chroma_spread": 0.0,
+          "p5": 11.0,
+          "p25": 41.0,
+          "p50": 84.0,
+          "p75": 129.0,
+          "p95": 173.0,
+          "p99": 180.0,
+          "iqr": 88.0,
+          "hp_mid_rms": 12.32
+        }
+      },
+      {
+        "file": "samples/real-film-scans/20-agfa-scala-200x/05_wikimedia_3d726e04.jpg",
+        "platform": "wikimedia",
+        "author": "brando from TX",
+        "title": "File:Chair - Flickr - BPPrice.jpg",
+        "page_url": "https://commons.wikimedia.org/wiki/File:Chair_-_Flickr_-_BPPrice.jpg",
+        "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/96/Chair_-_Flickr_-_BPPrice.jpg/1920px-Chair_-_Flickr_-_BPPrice.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "license": "CC BY 2.0",
+        "sha256": "3d726e04476862de",
+        "stats": {
+          "width": 1920,
+          "height": 1440,
+          "mean_chroma_spread": 0.0,
+          "p5": 1.0,
+          "p25": 57.0,
+          "p50": 185.0,
+          "p75": 239.0,
+          "p95": 254.0,
+          "p99": 255.0,
+          "iqr": 182.0,
+          "hp_mid_rms": 21.52
+        }
+      },
+      {
+        "file": "samples/real-film-scans/20-agfa-scala-200x/06_wikimedia_713b2ac4.jpg",
+        "platform": "wikimedia",
+        "author": "Godot13",
+        "title": "File:Mountain Peak, Alaska (1999).jpg",
+        "page_url": "https://commons.wikimedia.org/wiki/File:Mountain_Peak,_Alaska_(1999).jpg",
+        "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e8/Mountain_Peak%2C_Alaska_%281999%29.jpg/1920px-Mountain_Peak%2C_Alaska_%281999%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "license": "CC BY-SA 4.0",
+        "sha256": "713b2ac4b8bcdbd9",
+        "stats": {
+          "width": 1920,
+          "height": 1235,
+          "mean_chroma_spread": 0.0,
+          "p5": 12.0,
+          "p25": 58.0,
+          "p50": 136.0,
+          "p75": 178.0,
+          "p95": 236.0,
+          "p99": 248.0,
+          "iqr": 120.0,
+          "hp_mid_rms": 6.69
+        }
+      },
+      {
+        "file": "samples/real-film-scans/20-agfa-scala-200x/07_flickr_50e3dda1.jpg",
+        "platform": "flickr",
+        "author": "8360124@N06",
+        "title": "Setting Off",
+        "page_url": "https://www.flickr.com/photos/gwpics/55066885086/",
+        "image_url": "https://live.staticflickr.com/65535/55066885086_494bd8f069_b.jpg",
+        "license": "Flickr public feed (reference only)",
+        "sha256": "50e3dda1dbf74d71",
+        "stats": {
+          "width": 1024,
+          "height": 683,
+          "mean_chroma_spread": 0.0,
+          "p5": 14.0,
+          "p25": 109.0,
+          "p50": 183.0,
+          "p75": 211.0,
+          "p95": 227.0,
+          "p99": 236.0,
+          "iqr": 102.0,
+          "hp_mid_rms": 13.46
+        }
+      },
+      {
+        "file": "samples/real-film-scans/20-agfa-scala-200x/08_wikimedia_01d2a589.jpg",
+        "platform": "wikimedia",
+        "author": "Northernviber",
+        "title": "File:Northern Viber.jpg",
+        "page_url": "https://commons.wikimedia.org/wiki/File:Northern_Viber.jpg",
+        "image_url": "https://upload.wikimedia.org/wikipedia/commons/3/35/Northern_Viber.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+        "license": "CC BY-SA 4.0",
+        "sha256": "01d2a5896da13081",
+        "stats": {
+          "width": 960,
+          "height": 1280,
+          "mean_chroma_spread": 0.0,
+          "p5": 27.0,
+          "p25": 34.0,
+          "p50": 54.0,
+          "p75": 157.0,
+          "p95": 254.0,
+          "p99": 254.0,
+          "iqr": 123.0,
+          "hp_mid_rms": 4.72
+        }
+      }
+    ]
+  },
+  "21-kodak-technical-pan": {
+    "name": "Kodak Technical Pan 2415",
+    "count": 8,
+    "unique_authors": 8,
+    "platforms": {
+      "wikimedia": 4,
+      "flickr": 4
+    },
+    "scans": [
+      {
+        "file": "samples/real-film-scans/21-kodak-technical-pan/01_wikimedia_3ca44a06.jpg",
+        "platform": "wikimedia",
+        "author": "Alexandar Vujadinovic",
+        "title": "File:2012 Stockholm Citybanan construction at Riddarfj\u00e4rden.jpg",
+        "page_url": "https://commons.wikimedia.org/wiki/File:2012_Stockholm_Citybanan_construction_at_Riddarfj%C3%A4rden.jpg",
+        "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/48/2012_Stockholm_Citybanan_construction_at_Riddarfj%C3%A4rden.jpg/1920px-2012_Stockholm_Citybanan_construction_at_Riddarfj%C3%A4rden.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "license": "CC BY-SA 4.0",
+        "sha256": "3ca44a06e9195f9a",
+        "stats": {
+          "width": 1920,
+          "height": 1920,
+          "mean_chroma_spread": 0.0,
+          "p5": 62.0,
+          "p25": 114.0,
+          "p50": 182.0,
+          "p75": 221.0,
+          "p95": 245.0,
+          "p99": 252.0,
+          "iqr": 107.0,
+          "hp_mid_rms": 8.58
+        }
+      },
+      {
+        "file": "samples/real-film-scans/21-kodak-technical-pan/02_flickr_60c20397.jpg",
+        "platform": "flickr",
+        "author": "143732196@N02",
+        "title": "The Fisherman",
+        "page_url": "https://www.flickr.com/photos/jaime_lebre/54960311087/",
+        "image_url": "https://live.staticflickr.com/65535/54960311087_1689a086e3_b.jpg",
+        "license": "Flickr public feed (reference only)",
+        "sha256": "60c2039725dee891",
+        "stats": {
+          "width": 1024,
+          "height": 768,
+          "mean_chroma_spread": 0.0,
+          "p5": 30.0,
+          "p25": 48.0,
+          "p50": 80.0,
+          "p75": 140.0,
+          "p95": 214.0,
+          "p99": 226.0,
+          "iqr": 92.0,
+          "hp_mid_rms": 12.27
+        }
+      },
+      {
+        "file": "samples/real-film-scans/21-kodak-technical-pan/03_wikimedia_3373e645.jpg",
+        "platform": "wikimedia",
+        "author": "Alberto Korda",
+        "title": "File:Che Guevara - Guerrillero Heroico by Alberto Korda - Original.jpg",
+        "page_url": "https://commons.wikimedia.org/wiki/File:Che_Guevara_-_Guerrillero_Heroico_by_Alberto_Korda_-_Original.jpg",
+        "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f2/Che_Guevara_-_Guerrillero_Heroico_by_Alberto_Korda_-_Original.jpg/1920px-Che_Guevara_-_Guerrillero_Heroico_by_Alberto_Korda_-_Original.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "license": "Public domain",
+        "sha256": "3373e645b2a527df",
+        "stats": {
+          "width": 1920,
+          "height": 2730,
+          "mean_chroma_spread": 0.0,
+          "p5": 22.0,
+          "p25": 41.0,
+          "p50": 113.0,
+          "p75": 231.0,
+          "p95": 240.0,
+          "p99": 243.0,
+          "iqr": 190.0,
+          "hp_mid_rms": 7.09
+        }
+      },
+      {
+        "file": "samples/real-film-scans/21-kodak-technical-pan/04_flickr_7cb6afdf.jpg",
+        "platform": "flickr",
+        "author": "33182025@N00",
+        "title": "Technical Pan | Diafine",
+        "page_url": "https://www.flickr.com/photos/axle81401/54888063330/",
+        "image_url": "https://live.staticflickr.com/65535/54888063330_3be07c6993_b.jpg",
+        "license": "Flickr public feed (reference only)",
+        "sha256": "7cb6afdf0f0154df",
+        "stats": {
+          "width": 1024,
+          "height": 663,
+          "mean_chroma_spread": 0.0,
+          "p5": 20.0,
+          "p25": 51.0,
+          "p50": 97.0,
+          "p75": 176.0,
+          "p95": 215.0,
+          "p99": 239.0,
+          "iqr": 125.0,
+          "hp_mid_rms": 13.58
+        }
+      },
+      {
+        "file": "samples/real-film-scans/21-kodak-technical-pan/05_wikimedia_11dadecf.jpg",
+        "platform": "wikimedia",
+        "author": "E. Kolmhofer, H. Raab; Johannes-Kepler-Observatory, Linz, Au",
+        "title": "File:Hyakutake.jpg",
+        "page_url": "https://commons.wikimedia.org/wiki/File:Hyakutake.jpg",
+        "image_url": "https://upload.wikimedia.org/wikipedia/commons/e/eb/Hyakutake.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+        "license": "CC BY-SA 3.0",
+        "sha256": "11dadecf7935ef5d",
+        "stats": {
+          "width": 1500,
+          "height": 1115,
+          "mean_chroma_spread": 0.0,
+          "p5": 5.0,
+          "p25": 14.0,
+          "p50": 26.0,
+          "p75": 75.0,
+          "p95": 241.0,
+          "p99": 247.0,
+          "iqr": 61.0,
+          "hp_mid_rms": 10.29
+        }
+      },
+      {
+        "file": "samples/real-film-scans/21-kodak-technical-pan/06_wikimedia_f35ae153.jpg",
+        "platform": "wikimedia",
+        "author": "gianni from Asti, Italy",
+        "title": "File:La luna - Flickr - xamad.jpg",
+        "page_url": "https://commons.wikimedia.org/wiki/File:La_luna_-_Flickr_-_xamad.jpg",
+        "image_url": "https://upload.wikimedia.org/wikipedia/commons/b/b4/La_luna_-_Flickr_-_xamad.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+        "license": "CC BY-SA 2.0",
+        "sha256": "f35ae1536d18483a",
+        "stats": {
+          "width": 857,
+          "height": 1280,
+          "mean_chroma_spread": 5.19,
+          "p5": 0.0,
+          "p25": 0.0,
+          "p50": 12.7,
+          "p75": 119.9,
+          "p95": 187.4,
+          "p99": 213.9,
+          "iqr": 119.9,
+          "hp_mid_rms": 3.72
+        }
+      },
+      {
+        "file": "samples/real-film-scans/21-kodak-technical-pan/07_flickr_66e37141.jpg",
+        "platform": "flickr",
+        "author": "18387848@N00",
+        "title": "Trisha Marie",
+        "page_url": "https://www.flickr.com/photos/thereisnocat/54837455447/",
+        "image_url": "https://live.staticflickr.com/65535/54837455447_a6495da80a_b.jpg",
+        "license": "Flickr public feed (reference only)",
+        "sha256": "66e37141af9793ab",
+        "stats": {
+          "width": 1024,
+          "height": 810,
+          "mean_chroma_spread": 0.0,
+          "p5": 53.0,
+          "p25": 108.0,
+          "p50": 133.0,
+          "p75": 168.0,
+          "p95": 203.0,
+          "p99": 254.0,
+          "iqr": 60.0,
+          "hp_mid_rms": 4.66
+        }
+      },
+      {
+        "file": "samples/real-film-scans/21-kodak-technical-pan/08_flickr_c233282d.jpg",
+        "platform": "flickr",
+        "author": "196874367@N02",
+        "title": "the sentinel",
+        "page_url": "https://www.flickr.com/photos/196874367@N02/53256654769/",
+        "image_url": "https://live.staticflickr.com/65535/53256654769_b7914edc30_b.jpg",
+        "license": "Flickr public feed (reference only)",
+        "sha256": "c233282d3a33b88f",
+        "stats": {
+          "width": 1023,
+          "height": 1023,
+          "mean_chroma_spread": 0.0,
+          "p5": 26.0,
+          "p25": 112.0,
+          "p50": 197.0,
+          "p75": 224.0,
+          "p95": 244.0,
+          "p99": 255.0,
+          "iqr": 112.0,
+          "hp_mid_rms": 6.19
+        }
+      }
+    ]
+  },
+  "22-fomapan-400-action": {
+    "name": "Fomapan 400 Action",
+    "count": 4,
+    "unique_authors": 4,
+    "platforms": {
+      "flickr": 4
+    },
+    "scans": [
+      {
+        "file": "samples/real-film-scans/22-fomapan-400-action/01_flickr_da96c67b.jpg",
+        "platform": "flickr",
+        "author": "91906228@N05",
+        "title": "sally wants out",
+        "page_url": "https://www.flickr.com/photos/3flyte/55668670490/",
+        "image_url": "https://live.staticflickr.com/65535/55668670490_535084e652_b.jpg",
+        "license": "Flickr public feed (reference only)",
+        "sha256": "da96c67baff637b5",
+        "stats": {
+          "width": 1024,
+          "height": 682,
+          "mean_chroma_spread": 0.01,
+          "p5": 44.0,
+          "p25": 78.0,
+          "p50": 117.0,
+          "p75": 175.0,
+          "p95": 241.0,
+          "p99": 253.0,
+          "iqr": 97.0,
+          "hp_mid_rms": 23.39
+        }
+      },
+      {
+        "file": "samples/real-film-scans/22-fomapan-400-action/02_flickr_8ea79e7e.jpg",
+        "platform": "flickr",
+        "author": "194457331@N05",
+        "title": "",
+        "page_url": "https://www.flickr.com/photos/194457331@N05/55665986862/",
+        "image_url": "https://live.staticflickr.com/65535/55665986862_a15d3f2a48_b.jpg",
+        "license": "Flickr public feed (reference only)",
+        "sha256": "8ea79e7ea752cbb4",
+        "stats": {
+          "width": 679,
+          "height": 1024,
+          "mean_chroma_spread": 0.0,
+          "p5": 15.0,
+          "p25": 18.0,
+          "p50": 20.0,
+          "p75": 26.0,
+          "p95": 152.0,
+          "p99": 232.0,
+          "iqr": 8.0,
+          "hp_mid_rms": 24.15
+        }
+      },
+      {
+        "file": "samples/real-film-scans/22-fomapan-400-action/03_flickr_5b61921f.jpg",
+        "platform": "flickr",
+        "author": "204859197@N02",
+        "title": "Wa\u0142brzych Szczawienko train station - former pedestrian underpass (tunnel)",
+        "page_url": "https://www.flickr.com/photos/204859197@N02/55667039563/",
+        "image_url": "https://live.staticflickr.com/65535/55667039563_9d01842e2b_b.jpg",
+        "license": "Flickr public feed (reference only)",
+        "sha256": "5b61921ffd78920e",
+        "stats": {
+          "width": 1024,
+          "height": 663,
+          "mean_chroma_spread": 0.0,
+          "p5": 19.0,
+          "p25": 28.0,
+          "p50": 69.0,
+          "p75": 126.0,
+          "p95": 193.0,
+          "p99": 243.0,
+          "iqr": 98.0,
+          "hp_mid_rms": 14.61
+        }
+      },
+      {
+        "file": "samples/real-film-scans/22-fomapan-400-action/04_flickr_e21e019c.jpg",
+        "platform": "flickr",
+        "author": "204919706@N04",
+        "title": "Dance away the sadness.",
+        "page_url": "https://www.flickr.com/photos/204919706@N04/55664064511/",
+        "image_url": "https://live.staticflickr.com/65535/55664064511_e0c3b2dc47_b.jpg",
+        "license": "Flickr public feed (reference only)",
+        "sha256": "e21e019cd6cf06a8",
+        "stats": {
+          "width": 1024,
+          "height": 679,
+          "mean_chroma_spread": 0.0,
+          "p5": 6.0,
+          "p25": 21.0,
+          "p50": 60.0,
+          "p75": 146.0,
+          "p95": 238.0,
+          "p99": 247.0,
+          "iqr": 125.0,
+          "hp_mid_rms": 13.81
+        }
+      }
+    ]
   }
 }

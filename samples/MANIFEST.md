@@ -1,6 +1,6 @@
 # Validation Sample Corpus & Provenance Manifest
 
-Raw DNG camera files and third-party real-film scans are excluded from git (`.gitignore`) to keep the repository lightweight and strictly respect photographer copyrights. Every file used to calibrate and validate these 12 presets is fully documented below so anyone can reproduce the corpus independently.
+Raw DNG camera files and third-party real-film scans are excluded from git (`.gitignore`) to keep the repository lightweight and strictly respect photographer copyrights. Every file used to calibrate and validate these 22 film presets and 6 stackable darkroom toners is fully documented below so anyone can reproduce the corpus independently.
 
 ---
 
@@ -32,7 +32,7 @@ Raw DNG camera files and third-party real-film scans are excluded from git (`.gi
 
 ---
 
-## 2. Multi-Source Real 35mm Film Scan Archive (92 Scans · 84 Unique Photographers)
+## 2. Multi-Source Real 35mm Film Scan Archive (164 Scans · 143 Unique Photographers)
 
 Harvested via [`scripts/fetch_multisource_scans.py`](../scripts/fetch_multisource_scans.py) from Creative Commons / public-domain sources across **Flickr** and **Wikimedia Commons** with automated monochrome neutrality verification, resolution filtering (`>= 800 px`), non-product-shot screening, and a strict **maximum of 1 scan per photographer per stock**.
 
@@ -130,3 +130,75 @@ Harvested via [`scripts/fetch_multisource_scans.py`](../scripts/fetch_multisourc
 | Kodak Eastman Double-X 5222 | `flickr` | 96241185@N03 | `Flickr public feed (reference only)` | `1024x679` | `e50396ed2458` | [Link](https://www.flickr.com/photos/pavellarkin/55523624878/) |
 | Kodak Eastman Double-X 5222 | `wikimedia` | Earth Science and Remote Sensing Unit, Lyndon B. Johnson Spa | `Public domain` | `1920x1272` | `f498232e0b8f` | [Link](https://commons.wikimedia.org/wiki/File:ISS015-E-5222_-_View_of_Tajikistan.jpg) |
 | Kodak Eastman Double-X 5222 | `wikimedia` | Petra Gall | `CC0` | `1920x1523` | `7c74ed0df3e2` | [Link](https://commons.wikimedia.org/wiki/File:Petra_Gall_-_Self-portrait,_1985_-_01.jpg) |
+| Ilford Delta 100 Professional | `flickr` | 32324938@N00 | `Flickr public feed (reference only)` | `1024x677` | `46810ac8abe3` | [Link](https://www.flickr.com/photos/arnolo/55637447555/) |
+| Ilford Delta 100 Professional | `wikimedia` | madras91 | `CC BY 2.0` | `1920x2997` | `c78a908a472d` | [Link](https://commons.wikimedia.org/wiki/File:A_celebrity_(42221980034).jpg) |
+| Ilford Delta 100 Professional | `flickr` | 33182025@N00 | `Flickr public feed (reference only)` | `680x1024` | `2372b0f1bc84` | [Link](https://www.flickr.com/photos/axle81401/55592950291/) |
+| Ilford Delta 100 Professional | `wikimedia` | Matthew Paul  Argall from Australia | `CC BY 2.0` | `1920x1273` | `5e3779f02bf8` | [Link](https://commons.wikimedia.org/wiki/File:Shadow_-_Flickr_-_Matthew_Paul_Argall.jpg) |
+| Ilford Delta 100 Professional | `wikimedia` | incidencematrix | `CC BY 2.0` | `1920x2806` | `1ddff43fd9bd` | [Link](https://commons.wikimedia.org/wiki/File:The_Hour_Is_Late_-_Flickr_-_incidencematrix.jpg) |
+| Ilford Delta 100 Professional | `flickr` | 14689635@N07 | `Flickr public feed (reference only)` | `1024x1024` | `d51fe4d58992` | [Link](https://www.flickr.com/photos/ailk/55672175304/) |
+| Ilford Delta 100 Professional | `flickr` | 204070023@N04 | `Flickr public feed (reference only)` | `1024x1024` | `fcc2080168dc` | [Link](https://www.flickr.com/photos/eliemoughanni/55669780227/) |
+| Ilford Delta 100 Professional | `flickr` | 195797446@N03 | `Flickr public feed (reference only)` | `1024x679` | `a14ab8607bd8` | [Link](https://www.flickr.com/photos/195797446@N03/55670416010/) |
+| Ilford Delta 400 Professional | `flickr` | 19109134@N00 | `Flickr public feed (reference only)` | `1024x684` | `a30080c41310` | [Link](https://www.flickr.com/photos/ozgfk/55668282750/) |
+| Ilford Delta 400 Professional | `wikimedia` | biosfear | `CC BY 2.0` | `1920x1269` | `61459790d4d3` | [Link](https://commons.wikimedia.org/wiki/File:2018-163_-_Flickr_-_biosfear.jpg) |
+| Ilford Delta 400 Professional | `flickr` | 142702910@N03 | `Flickr public feed (reference only)` | `1024x683` | `797a2b85bee4` | [Link](https://www.flickr.com/photos/svennds/55663379004/) |
+| Ilford Delta 400 Professional | `wikimedia` | Baly Wu from Taipei | `CC BY 2.0` | `1920x1338` | `07cfb1cf8f2d` | [Link](https://commons.wikimedia.org/wiki/File:2018_%E5%8F%B0%E5%8C%97%E5%90%9B%E6%82%85_-_Flickr_-_BALY_WU.jpg) |
+| Ilford Delta 400 Professional | `wikimedia` | Andrew Basterfield | `CC BY-SA 2.0` | `1920x3061` | `e49a91b31eff` | [Link](https://commons.wikimedia.org/wiki/File:Alley_(explored)_-_Flickr_-_andrewbasterfield.jpg) |
+| Ilford Delta 400 Professional | `wikimedia` | Robin Férand | `CC BY 3.0` | `1920x1280` | `b276d3f3ede2` | [Link](https://commons.wikimedia.org/wiki/File:Awaken_Stream_(212265065).jpeg) |
+| Ilford Delta 400 Professional | `flickr` | 33182025@N00 | `Flickr public feed (reference only)` | `1024x1024` | `6bcd9485df02` | [Link](https://www.flickr.com/photos/axle81401/55671958982/) |
+| Ilford Delta 400 Professional | `flickr` | 39410773@N05 | `Flickr public feed (reference only)` | `960x944` | `9466a778ccbe` | [Link](https://www.flickr.com/photos/javfutura/55664816437/) |
+| Kodak T-Max P3200 | `wikimedia` | Cadwaladr | `CC BY-SA 3.0` | `1818x1228` | `503ecc9903d5` | [Link](https://commons.wikimedia.org/wiki/File:Ben_Gallaty.jpg) |
+| Kodak T-Max P3200 | `wikimedia` | Acabashi | `CC BY-SA 4.0` | `1920x2880` | `b993848cddc0` | [Link](https://commons.wikimedia.org/wiki/File:City_of_London_Cemetery_All_Hallows_Bread_Street_%2B_St_John_the_Evangelist_Watling_Street_reburials_monument_4_DXO_FilmPack_Kodak_T-Max_3200_Photo_1900_preset.jpg) |
+| Kodak T-Max P3200 | `flickr` | 77844989@N07 | `Flickr public feed (reference only)` | `1024x683` | `dfadb1b069b7` | [Link](https://www.flickr.com/photos/77844989@N07/55514884431/) |
+| Kodak T-Max P3200 | `flickr` | 47298894@N02 | `Flickr public feed (reference only)` | `1024x1024` | `69cf4410bff3` | [Link](https://www.flickr.com/photos/lxg_photos/55507760056/) |
+| Kodak T-Max P3200 | `flickr` | 155440323@N02 | `Flickr public feed (reference only)` | `1024x692` | `ef35e05c07d7` | [Link](https://www.flickr.com/photos/jmcguirephotography/55455107692/) |
+| Kodak T-Max P3200 | `wikimedia` | incidencematrix | `CC BY 2.0` | `1920x2886` | `fef69961f9aa` | [Link](https://commons.wikimedia.org/wiki/File:Tracked_-_Flickr_-_incidencematrix.jpg) |
+| Kodak T-Max P3200 | `wikimedia` | scorpius73 from Washington, DC, USA | `CC BY-SA 2.0` | `800x528` | `f619949d48e5` | [Link](https://commons.wikimedia.org/wiki/File:Hugh_Masekela_(1389962687).jpg) |
+| Kodak T-Max P3200 | `wikimedia` | Thomas Halfmann | `CC BY-SA 2.0` | `1920x1270` | `ef4fff7075cb` | [Link](https://commons.wikimedia.org/wiki/File:Johnny_Guitar_Watson-1996.jpg) |
+| Fujifilm Neopan 400 Presto | `flickr` | 8239887@N03 | `Flickr public feed (reference only)` | `1024x685` | `7c67d9e96efa` | [Link](https://www.flickr.com/photos/mattbell/55548144062/) |
+| Fujifilm Neopan 400 Presto | `wikimedia` | Marco Pasqualotto | `CC BY 3.0` | `1500x1000` | `4a395f5fdd05` | [Link](https://commons.wikimedia.org/wiki/File:Banner_(28954481).jpeg) |
+| Fujifilm Neopan 400 Presto | `wikimedia` | Markus Winkler (markuswinkler.de) | `CC BY 4.0` | `1920x1280` | `50c9bbf8832e` | [Link](https://commons.wikimedia.org/wiki/File:Belsener_Kapelle_auf_Neopan.jpg) |
+| Fujifilm Neopan 400 Presto | `wikimedia` | Jim Fischer from Portland, Oregon, USA | `CC BY 2.0` | `1920x1289` | `d96ce0591a33` | [Link](https://commons.wikimedia.org/wiki/File:Empty_Bus_in_LA.jpg) |
+| Fujifilm Neopan 400 Presto | `wikimedia` | Dolly Salazar | `CC BY-SA 4.0` | `1920x2880` | `0ae308025ec0` | [Link](https://commons.wikimedia.org/wiki/File:Lime_Kiln_Lighthouse_(2).jpg) |
+| Fujifilm Neopan 400 Presto | `flickr` | 200787716@N02 | `Flickr public feed (reference only)` | `677x1024` | `321623dcc938` | [Link](https://www.flickr.com/photos/200787716@N02/55071705871/) |
+| Fujifilm Neopan 400 Presto | `flickr` | 64073503@N05 | `Flickr public feed (reference only)` | `1023x668` | `07a8a4ac55f4` | [Link](https://www.flickr.com/photos/ne_pas_toucher/51751901608/) |
+| Fujifilm Neopan 400 Presto | `flickr` | 146574773@N08 | `Flickr public feed (reference only)` | `900x608` | `1294dee2bdd3` | [Link](https://www.flickr.com/photos/146574773@N08/31874505944/) |
+| Fujifilm Neopan 1600 Super Presto | `flickr` | 44880182@N07 | `Flickr public feed (reference only)` | `1024x679` | `d003be96479b` | [Link](https://www.flickr.com/photos/scottadolan/55666944442/) |
+| Fujifilm Neopan 1600 Super Presto | `wikimedia` | Rama | `CC BY-SA 2.0 fr` | `1920x1280` | `20da1404d11e` | [Link](https://commons.wikimedia.org/wiki/File:Colt-armee-1860-Negative0-03-03(1).jpg) |
+| Fujifilm Neopan 1600 Super Presto | `wikimedia` | Markus Winkler (markuswinkler.de) | `CC BY 4.0` | `1365x2048` | `3160163a89ca` | [Link](https://commons.wikimedia.org/wiki/File:Friedrichtstra%C3%9Fe_T%C3%BCbingen_bei_Nacht_2012_(Neopan_1600_%2B_Nikon_EM).jpg) |
+| Fujifilm Neopan 1600 Super Presto | `wikimedia` | Acabashi | `CC BY-SA 4.0` | `1920x1280` | `0d8bb2477077` | [Link](https://commons.wikimedia.org/wiki/File:Fuji_Neopan_1600_-_DXO_PhotoLab.jpg) |
+| Fujifilm Neopan 1600 Super Presto | `wikimedia` | boklm | `CC0` | `1920x1271` | `05743dbc8809` | [Link](https://commons.wikimedia.org/wiki/File:Gare_d%27Austerlitz_bw_2009_08.jpg) |
+| Fujifilm Neopan 1600 Super Presto | `flickr` | 91030041@N04 | `Flickr public feed (reference only)` | `1024x683` | `65297e2e5fe7` | [Link](https://www.flickr.com/photos/thierrymezenge/55665813524/) |
+| Fujifilm Neopan 1600 Super Presto | `flickr` | 42539973@N00 | `Flickr public feed (reference only)` | `1024x679` | `97d54381aa26` | [Link](https://www.flickr.com/photos/gazkinz/55586769588/) |
+| Fujifilm Neopan 1600 Super Presto | `flickr` | 11954252@N00 | `Flickr public feed (reference only)` | `813x1024` | `a4a019c92746` | [Link](https://www.flickr.com/photos/11954252@N00/55542490084/) |
+| Agfa APX 25 | `wikimedia` | Ralf Roletschek | `GFDL 1.2` | `1920x1261` | `54d180a16c3c` | [Link](https://commons.wikimedia.org/wiki/File:16-01-11-Wien-Schwarzwei%C3%9Ffilm-25.jpg) |
+| Agfa APX 25 | `flickr` | 87544529@N00 | `Flickr public feed (reference only)` | `1024x672` | `0975cba9362e` | [Link](https://www.flickr.com/photos/pdb206/55392361509/) |
+| Agfa APX 25 | `wikimedia` | Banffy | `CC BY-SA 4.0` | `1024x768` | `8fe4b329f896` | [Link](https://commons.wikimedia.org/wiki/File:AGFA_APX_25_Kleinbildfilm.jpg) |
+| Agfa APX 25 | `wikimedia` | Acabashi | `CC BY-SA 4.0` | `1920x1280` | `b56bf343e1e4` | [Link](https://commons.wikimedia.org/wiki/File:Agfa_APX_25_-_DXO_PhotoLab.jpg) |
+| Agfa APX 25 | `wikimedia` | VSchagow | `CC BY-SA 4.0` | `1920x767` | `e14ccef6de4f` | [Link](https://commons.wikimedia.org/wiki/File:Augustusbruecke_sanierung_agfa-apx-400_2019.jpg) |
+| Agfa APX 25 | `flickr` | 65149948@N06 | `Flickr public feed (reference only)` | `1024x683` | `22703e1fa22e` | [Link](https://www.flickr.com/photos/sigalrm/55622331437/) |
+| Agfa APX 25 | `flickr` | 100109191@N06 | `Flickr public feed (reference only)` | `685x1024` | `ff970c25dded` | [Link](https://www.flickr.com/photos/100109191@N06/55489933992/) |
+| Agfa APX 25 | `wikimedia` | Santeri Viinamäki | `CC BY-SA 4.0` | `1920x1266` | `18563257d6f4` | [Link](https://commons.wikimedia.org/wiki/File:Ideapark_Sein%C3%A4joki_20220125.jpg) |
+| Agfa APX 100 | `flickr` | 46344429@N02 | `Flickr public feed (reference only)` | `1024x678` | `e486331c5664` | [Link](https://www.flickr.com/photos/bokey_shutter/55526158288/) |
+| Agfa APX 100 | `flickr` | 199836353@N02 | `Flickr public feed (reference only)` | `1024x682` | `aebb65a5fc2c` | [Link](https://www.flickr.com/photos/199836353@N02/55479345383/) |
+| Agfa APX 100 | `flickr` | 204624423@N05 | `Flickr public feed (reference only)` | `1024x679` | `60d7fc7b0dcf` | [Link](https://www.flickr.com/photos/204624423@N05/55431720927/) |
+| Agfa APX 100 | `flickr` | 205119945@N05 | `Flickr public feed (reference only)` | `685x1024` | `e7ead2d944e1` | [Link](https://www.flickr.com/photos/kameraostalgie/55658787538/) |
+| Agfa Scala 200x | `flickr` | 84693156@N03 | `Flickr public feed (reference only)` | `683x1024` | `63ec04ff2f04` | [Link](https://www.flickr.com/photos/pointfivepastlightspeed/55504693291/) |
+| Agfa Scala 200x | `flickr` | 41364129@N04 | `Flickr public feed (reference only)` | `683x1024` | `d6a96ed47195` | [Link](https://www.flickr.com/photos/41364129@N04/55457837153/) |
+| Agfa Scala 200x | `wikimedia` | Acabashi | `CC BY-SA 4.0` | `1920x1280` | `af2bab028a90` | [Link](https://commons.wikimedia.org/wiki/File:Agfa_Scala_200x_-_DXO_PhotoLab.jpg) |
+| Agfa Scala 200x | `flickr` | 73141084@N08 | `Flickr public feed (reference only)` | `1024x683` | `3fc2e371a077` | [Link](https://www.flickr.com/photos/tphazard/55259286910/) |
+| Agfa Scala 200x | `wikimedia` | brando from TX | `CC BY 2.0` | `1920x1440` | `3d726e044768` | [Link](https://commons.wikimedia.org/wiki/File:Chair_-_Flickr_-_BPPrice.jpg) |
+| Agfa Scala 200x | `wikimedia` | Godot13 | `CC BY-SA 4.0` | `1920x1235` | `713b2ac4b8bc` | [Link](https://commons.wikimedia.org/wiki/File:Mountain_Peak,_Alaska_(1999).jpg) |
+| Agfa Scala 200x | `flickr` | 8360124@N06 | `Flickr public feed (reference only)` | `1024x683` | `50e3dda1dbf7` | [Link](https://www.flickr.com/photos/gwpics/55066885086/) |
+| Agfa Scala 200x | `wikimedia` | Northernviber | `CC BY-SA 4.0` | `960x1280` | `01d2a5896da1` | [Link](https://commons.wikimedia.org/wiki/File:Northern_Viber.jpg) |
+| Kodak Technical Pan 2415 | `wikimedia` | Alexandar Vujadinovic | `CC BY-SA 4.0` | `1920x1920` | `3ca44a06e919` | [Link](https://commons.wikimedia.org/wiki/File:2012_Stockholm_Citybanan_construction_at_Riddarfj%C3%A4rden.jpg) |
+| Kodak Technical Pan 2415 | `flickr` | 143732196@N02 | `Flickr public feed (reference only)` | `1024x768` | `60c2039725de` | [Link](https://www.flickr.com/photos/jaime_lebre/54960311087/) |
+| Kodak Technical Pan 2415 | `wikimedia` | Alberto Korda | `Public domain` | `1920x2730` | `3373e645b2a5` | [Link](https://commons.wikimedia.org/wiki/File:Che_Guevara_-_Guerrillero_Heroico_by_Alberto_Korda_-_Original.jpg) |
+| Kodak Technical Pan 2415 | `flickr` | 33182025@N00 | `Flickr public feed (reference only)` | `1024x663` | `7cb6afdf0f01` | [Link](https://www.flickr.com/photos/axle81401/54888063330/) |
+| Kodak Technical Pan 2415 | `wikimedia` | E. Kolmhofer, H. Raab; Johannes-Kepler-Observatory, Linz, Au | `CC BY-SA 3.0` | `1500x1115` | `11dadecf7935` | [Link](https://commons.wikimedia.org/wiki/File:Hyakutake.jpg) |
+| Kodak Technical Pan 2415 | `wikimedia` | gianni from Asti, Italy | `CC BY-SA 2.0` | `857x1280` | `f35ae1536d18` | [Link](https://commons.wikimedia.org/wiki/File:La_luna_-_Flickr_-_xamad.jpg) |
+| Kodak Technical Pan 2415 | `flickr` | 18387848@N00 | `Flickr public feed (reference only)` | `1024x810` | `66e37141af97` | [Link](https://www.flickr.com/photos/thereisnocat/54837455447/) |
+| Kodak Technical Pan 2415 | `flickr` | 196874367@N02 | `Flickr public feed (reference only)` | `1023x1023` | `c233282d3a33` | [Link](https://www.flickr.com/photos/196874367@N02/53256654769/) |
+| Fomapan 400 Action | `flickr` | 91906228@N05 | `Flickr public feed (reference only)` | `1024x682` | `da96c67baff6` | [Link](https://www.flickr.com/photos/3flyte/55668670490/) |
+| Fomapan 400 Action | `flickr` | 194457331@N05 | `Flickr public feed (reference only)` | `679x1024` | `8ea79e7ea752` | [Link](https://www.flickr.com/photos/194457331@N05/55665986862/) |
+| Fomapan 400 Action | `flickr` | 204859197@N02 | `Flickr public feed (reference only)` | `1024x663` | `5b61921ffd78` | [Link](https://www.flickr.com/photos/204859197@N02/55667039563/) |
+| Fomapan 400 Action | `flickr` | 204919706@N04 | `Flickr public feed (reference only)` | `1024x679` | `e21e019cd6cf` | [Link](https://www.flickr.com/photos/204919706@N04/55664064511/) |

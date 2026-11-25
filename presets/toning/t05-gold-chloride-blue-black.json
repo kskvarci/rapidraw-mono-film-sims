@@ -1,0 +1,23 @@
+{
+  "presets": [
+    {
+      "preset": {
+        "id": "807dca5d-1102-50e7-866f-e53c054a6247",
+        "name": "Toner: Gold Chloride Blue-Black",
+        "adjustments": {
+          "monochromeEnabled": true,
+          "monochromeToning": {
+            "shadowHue": 218,
+            "shadowSaturation": 18,
+            "highlightHue": 212,
+            "highlightSaturation": 10,
+            "balance": -15
+          }
+        },
+        "includeMasks": false,
+        "includeCropTransform": false,
+        "presetType": "tool"
+      }
+    }
+  ]
+}

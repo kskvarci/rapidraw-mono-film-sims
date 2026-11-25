@@ -1264,6 +1264,1158 @@
           "pct_white": 1.38
         }
       }
+    },
+    "13-ilford-delta-100": {
+      "name": "Ilford Delta 100 Professional",
+      "rms_granularity_datasheet": 8,
+      "shoulder_slopes": [
+        1.35,
+        0.695,
+        0.186,
+        0.068
+      ],
+      "grain_z5": {
+        "z5_rms_255": 4.73,
+        "px_per_cycle_6k": 4.0
+      },
+      "real_scans_count": 8,
+      "real_scans_unique_authors": 8,
+      "real_scans_platforms": {
+        "flickr": 5,
+        "wikimedia": 3
+      },
+      "scenes": {
+        "portrait": {
+          "p5": 3.0,
+          "p25": 10.0,
+          "p50": 60.0,
+          "p75": 135.0,
+          "p95": 241.0,
+          "p99": 251.0,
+          "iqr": 125.0,
+          "pct_black": 0.28,
+          "pct_white": 0.43
+        },
+        "desert": {
+          "p5": 5.0,
+          "p25": 25.0,
+          "p50": 54.0,
+          "p75": 87.0,
+          "p95": 137.0,
+          "p99": 163.0,
+          "iqr": 62.0,
+          "pct_black": 0.06,
+          "pct_white": 0.0
+        },
+        "river": {
+          "p5": 4.0,
+          "p25": 15.0,
+          "p50": 68.0,
+          "p75": 152.0,
+          "p95": 182.0,
+          "p99": 188.0,
+          "iqr": 137.0,
+          "pct_black": 0.01,
+          "pct_white": 0.0
+        },
+        "street": {
+          "p5": 2.0,
+          "p25": 3.0,
+          "p50": 20.0,
+          "p75": 108.0,
+          "p95": 196.0,
+          "p99": 212.0,
+          "iqr": 105.0,
+          "pct_black": 5.35,
+          "pct_white": 0.0
+        },
+        "studio": {
+          "p5": 3.0,
+          "p25": 10.0,
+          "p50": 61.0,
+          "p75": 143.0,
+          "p95": 253.0,
+          "p99": 254.0,
+          "iqr": 133.0,
+          "pct_black": 0.48,
+          "pct_white": 5.59
+        },
+        "subway": {
+          "p5": 3.0,
+          "p25": 7.0,
+          "p50": 22.0,
+          "p75": 48.0,
+          "p95": 130.0,
+          "p99": 249.0,
+          "iqr": 41.0,
+          "pct_black": 0.22,
+          "pct_white": 0.66
+        },
+        "night": {
+          "p5": 2.0,
+          "p25": 3.0,
+          "p50": 3.0,
+          "p75": 10.0,
+          "p95": 100.0,
+          "p99": 254.0,
+          "iqr": 7.0,
+          "pct_black": 11.75,
+          "pct_white": 1.51
+        }
+      }
+    },
+    "14-ilford-delta-400": {
+      "name": "Ilford Delta 400 Professional",
+      "rms_granularity_datasheet": 11,
+      "shoulder_slopes": [
+        1.2,
+        0.825,
+        0.364,
+        0.121
+      ],
+      "grain_z5": {
+        "z5_rms_255": 7.53,
+        "px_per_cycle_6k": 4.47
+      },
+      "real_scans_count": 8,
+      "real_scans_unique_authors": 8,
+      "real_scans_platforms": {
+        "flickr": 4,
+        "wikimedia": 4
+      },
+      "scenes": {
+        "portrait": {
+          "p5": 5.0,
+          "p25": 11.0,
+          "p50": 61.0,
+          "p75": 135.0,
+          "p95": 232.0,
+          "p99": 246.0,
+          "iqr": 124.0,
+          "pct_black": 0.0,
+          "pct_white": 0.27
+        },
+        "desert": {
+          "p5": 6.0,
+          "p25": 26.0,
+          "p50": 55.0,
+          "p75": 87.0,
+          "p95": 137.0,
+          "p99": 162.0,
+          "iqr": 61.0,
+          "pct_black": 0.0,
+          "pct_white": 0.0
+        },
+        "river": {
+          "p5": 5.0,
+          "p25": 16.0,
+          "p50": 68.0,
+          "p75": 151.0,
+          "p95": 179.0,
+          "p99": 186.0,
+          "iqr": 135.0,
+          "pct_black": 0.0,
+          "pct_white": 0.0
+        },
+        "street": {
+          "p5": 4.0,
+          "p25": 5.0,
+          "p50": 21.0,
+          "p75": 107.0,
+          "p95": 191.0,
+          "p99": 206.0,
+          "iqr": 102.0,
+          "pct_black": 0.0,
+          "pct_white": 0.0
+        },
+        "studio": {
+          "p5": 5.0,
+          "p25": 11.0,
+          "p50": 62.0,
+          "p75": 143.0,
+          "p95": 252.0,
+          "p99": 253.0,
+          "iqr": 132.0,
+          "pct_black": 0.0,
+          "pct_white": 4.68
+        },
+        "subway": {
+          "p5": 5.0,
+          "p25": 8.0,
+          "p50": 23.0,
+          "p75": 48.0,
+          "p95": 130.0,
+          "p99": 243.0,
+          "iqr": 40.0,
+          "pct_black": 0.0,
+          "pct_white": 0.44
+        },
+        "night": {
+          "p5": 4.0,
+          "p25": 4.0,
+          "p50": 5.0,
+          "p75": 11.0,
+          "p95": 100.0,
+          "p99": 252.0,
+          "iqr": 7.0,
+          "pct_black": 0.0,
+          "pct_white": 0.27
+        }
+      }
+    },
+    "15-kodak-tmax-p3200": {
+      "name": "Kodak T-Max P3200",
+      "rms_granularity_datasheet": 18,
+      "shoulder_slopes": [
+        1.104,
+        0.885,
+        0.577,
+        0.216
+      ],
+      "grain_z5": {
+        "z5_rms_255": 13.48,
+        "px_per_cycle_6k": 5.17
+      },
+      "real_scans_count": 8,
+      "real_scans_unique_authors": 8,
+      "real_scans_platforms": {
+        "wikimedia": 5,
+        "flickr": 3
+      },
+      "scenes": {
+        "portrait": {
+          "p5": 7.0,
+          "p25": 13.0,
+          "p50": 60.0,
+          "p75": 136.0,
+          "p95": 223.0,
+          "p99": 240.0,
+          "iqr": 123.0,
+          "pct_black": 0.0,
+          "pct_white": 0.0
+        },
+        "desert": {
+          "p5": 9.0,
+          "p25": 24.0,
+          "p50": 54.0,
+          "p75": 89.0,
+          "p95": 139.0,
+          "p99": 161.0,
+          "iqr": 65.0,
+          "pct_black": 0.0,
+          "pct_white": 0.0
+        },
+        "river": {
+          "p5": 8.0,
+          "p25": 16.0,
+          "p50": 69.0,
+          "p75": 150.0,
+          "p95": 175.0,
+          "p99": 184.0,
+          "iqr": 134.0,
+          "pct_black": 0.0,
+          "pct_white": 0.0
+        },
+        "street": {
+          "p5": 6.0,
+          "p25": 8.0,
+          "p50": 20.0,
+          "p75": 110.0,
+          "p95": 184.0,
+          "p99": 201.0,
+          "iqr": 102.0,
+          "pct_black": 0.0,
+          "pct_white": 0.0
+        },
+        "studio": {
+          "p5": 7.0,
+          "p25": 13.0,
+          "p50": 62.0,
+          "p75": 143.0,
+          "p95": 249.0,
+          "p99": 251.0,
+          "iqr": 130.0,
+          "pct_black": 0.0,
+          "pct_white": 0.0
+        },
+        "subway": {
+          "p5": 7.0,
+          "p25": 11.0,
+          "p50": 22.0,
+          "p75": 47.0,
+          "p95": 132.0,
+          "p99": 235.0,
+          "iqr": 36.0,
+          "pct_black": 0.0,
+          "pct_white": 0.0
+        },
+        "night": {
+          "p5": 6.0,
+          "p25": 7.0,
+          "p50": 8.0,
+          "p75": 13.0,
+          "p95": 103.0,
+          "p99": 249.0,
+          "iqr": 6.0,
+          "pct_black": 0.0,
+          "pct_white": 0.0
+        }
+      }
+    },
+    "16-fuji-neopan-400": {
+      "name": "Fujifilm Neopan 400 Presto",
+      "rms_granularity_datasheet": 12,
+      "shoulder_slopes": [
+        1.182,
+        0.74,
+        0.341,
+        0.126
+      ],
+      "grain_z5": {
+        "z5_rms_255": 8.52,
+        "px_per_cycle_6k": 4.63
+      },
+      "real_scans_count": 8,
+      "real_scans_unique_authors": 8,
+      "real_scans_platforms": {
+        "flickr": 4,
+        "wikimedia": 4
+      },
+      "scenes": {
+        "portrait": {
+          "p5": 3.0,
+          "p25": 7.0,
+          "p50": 52.0,
+          "p75": 137.0,
+          "p95": 235.0,
+          "p99": 247.0,
+          "iqr": 130.0,
+          "pct_black": 0.01,
+          "pct_white": 0.32
+        },
+        "desert": {
+          "p5": 4.0,
+          "p25": 16.0,
+          "p50": 45.0,
+          "p75": 84.0,
+          "p95": 140.0,
+          "p99": 165.0,
+          "iqr": 68.0,
+          "pct_black": 0.0,
+          "pct_white": 0.0
+        },
+        "river": {
+          "p5": 4.0,
+          "p25": 10.0,
+          "p50": 61.0,
+          "p75": 154.0,
+          "p95": 182.0,
+          "p99": 189.0,
+          "iqr": 144.0,
+          "pct_black": 0.0,
+          "pct_white": 0.0
+        },
+        "street": {
+          "p5": 3.0,
+          "p25": 3.0,
+          "p50": 13.0,
+          "p75": 107.0,
+          "p95": 195.0,
+          "p99": 210.0,
+          "iqr": 104.0,
+          "pct_black": 0.08,
+          "pct_white": 0.0
+        },
+        "studio": {
+          "p5": 3.0,
+          "p25": 7.0,
+          "p50": 53.0,
+          "p75": 145.0,
+          "p95": 252.0,
+          "p99": 254.0,
+          "iqr": 138.0,
+          "pct_black": 0.01,
+          "pct_white": 4.98
+        },
+        "subway": {
+          "p5": 3.0,
+          "p25": 5.0,
+          "p50": 14.0,
+          "p75": 37.0,
+          "p95": 132.0,
+          "p99": 244.0,
+          "iqr": 32.0,
+          "pct_black": 0.01,
+          "pct_white": 0.5
+        },
+        "night": {
+          "p5": 3.0,
+          "p25": 3.0,
+          "p50": 3.0,
+          "p75": 7.0,
+          "p95": 99.0,
+          "p99": 253.0,
+          "iqr": 4.0,
+          "pct_black": 0.17,
+          "pct_white": 1.31
+        }
+      }
+    },
+    "17-fuji-neopan-1600": {
+      "name": "Fujifilm Neopan 1600 Super Presto",
+      "rms_granularity_datasheet": 16,
+      "shoulder_slopes": [
+        1.15,
+        0.81,
+        0.473,
+        0.221
+      ],
+      "grain_z5": {
+        "z5_rms_255": 11.02,
+        "px_per_cycle_6k": 4.98
+      },
+      "real_scans_count": 8,
+      "real_scans_unique_authors": 8,
+      "real_scans_platforms": {
+        "flickr": 4,
+        "wikimedia": 4
+      },
+      "scenes": {
+        "portrait": {
+          "p5": 4.0,
+          "p25": 6.0,
+          "p50": 53.0,
+          "p75": 137.0,
+          "p95": 227.0,
+          "p99": 242.0,
+          "iqr": 131.0,
+          "pct_black": 0.0,
+          "pct_white": 0.0
+        },
+        "desert": {
+          "p5": 5.0,
+          "p25": 13.0,
+          "p50": 45.0,
+          "p75": 87.0,
+          "p95": 140.0,
+          "p99": 162.0,
+          "iqr": 74.0,
+          "pct_black": 0.0,
+          "pct_white": 0.0
+        },
+        "river": {
+          "p5": 5.0,
+          "p25": 8.0,
+          "p50": 62.0,
+          "p75": 152.0,
+          "p95": 177.0,
+          "p99": 185.0,
+          "iqr": 144.0,
+          "pct_black": 0.0,
+          "pct_white": 0.0
+        },
+        "street": {
+          "p5": 4.0,
+          "p25": 5.0,
+          "p50": 11.0,
+          "p75": 110.0,
+          "p95": 187.0,
+          "p99": 203.0,
+          "iqr": 105.0,
+          "pct_black": 0.0,
+          "pct_white": 0.0
+        },
+        "studio": {
+          "p5": 4.0,
+          "p25": 6.0,
+          "p50": 54.0,
+          "p75": 144.0,
+          "p95": 250.0,
+          "p99": 252.0,
+          "iqr": 138.0,
+          "pct_black": 0.0,
+          "pct_white": 0.01
+        },
+        "subway": {
+          "p5": 4.0,
+          "p25": 6.0,
+          "p50": 12.0,
+          "p75": 37.0,
+          "p95": 133.0,
+          "p99": 238.0,
+          "iqr": 31.0,
+          "pct_black": 0.0,
+          "pct_white": 0.0
+        },
+        "night": {
+          "p5": 4.0,
+          "p25": 4.0,
+          "p50": 5.0,
+          "p75": 6.0,
+          "p95": 102.0,
+          "p99": 250.0,
+          "iqr": 2.0,
+          "pct_black": 0.0,
+          "pct_white": 0.0
+        }
+      }
+    },
+    "18-agfa-apx-25": {
+      "name": "Agfa APX 25",
+      "rms_granularity_datasheet": 7,
+      "shoulder_slopes": [
+        1.307,
+        0.485,
+        0.141,
+        0.047
+      ],
+      "grain_z5": {
+        "z5_rms_255": 3.47,
+        "px_per_cycle_6k": 3.77
+      },
+      "real_scans_count": 8,
+      "real_scans_unique_authors": 8,
+      "real_scans_platforms": {
+        "wikimedia": 5,
+        "flickr": 3
+      },
+      "scenes": {
+        "portrait": {
+          "p5": 3.0,
+          "p25": 9.0,
+          "p50": 53.0,
+          "p75": 136.0,
+          "p95": 246.0,
+          "p99": 252.0,
+          "iqr": 127.0,
+          "pct_black": 2.21,
+          "pct_white": 0.62
+        },
+        "desert": {
+          "p5": 6.0,
+          "p25": 21.0,
+          "p50": 47.0,
+          "p75": 81.0,
+          "p95": 138.0,
+          "p99": 167.0,
+          "iqr": 60.0,
+          "pct_black": 0.53,
+          "pct_white": 0.0
+        },
+        "river": {
+          "p5": 4.0,
+          "p25": 13.0,
+          "p50": 61.0,
+          "p75": 154.0,
+          "p95": 188.0,
+          "p99": 195.0,
+          "iqr": 141.0,
+          "pct_black": 0.33,
+          "pct_white": 0.0
+        },
+        "street": {
+          "p5": 2.0,
+          "p25": 3.0,
+          "p50": 17.0,
+          "p75": 105.0,
+          "p95": 204.0,
+          "p99": 220.0,
+          "iqr": 102.0,
+          "pct_black": 20.59,
+          "pct_white": 0.01
+        },
+        "studio": {
+          "p5": 3.0,
+          "p25": 10.0,
+          "p50": 54.0,
+          "p75": 144.0,
+          "p95": 254.0,
+          "p99": 255.0,
+          "iqr": 134.0,
+          "pct_black": 3.36,
+          "pct_white": 6.1
+        },
+        "subway": {
+          "p5": 3.0,
+          "p25": 8.0,
+          "p50": 19.0,
+          "p75": 41.0,
+          "p95": 130.0,
+          "p99": 251.0,
+          "iqr": 33.0,
+          "pct_black": 2.44,
+          "pct_white": 0.85
+        },
+        "night": {
+          "p5": 2.0,
+          "p25": 2.0,
+          "p50": 3.0,
+          "p75": 10.0,
+          "p95": 96.0,
+          "p99": 254.0,
+          "iqr": 8.0,
+          "pct_black": 39.64,
+          "pct_white": 1.66
+        }
+      }
+    },
+    "19-agfa-apx-100": {
+      "name": "Agfa APX 100",
+      "rms_granularity_datasheet": 9,
+      "shoulder_slopes": [
+        1.311,
+        0.815,
+        0.268,
+        0.089
+      ],
+      "grain_z5": {
+        "z5_rms_255": 6.28,
+        "px_per_cycle_6k": 4.35
+      },
+      "real_scans_count": 4,
+      "real_scans_unique_authors": 4,
+      "real_scans_platforms": {
+        "flickr": 4
+      },
+      "scenes": {
+        "portrait": {
+          "p5": 5.0,
+          "p25": 13.0,
+          "p50": 56.0,
+          "p75": 132.0,
+          "p95": 236.0,
+          "p99": 249.0,
+          "iqr": 119.0,
+          "pct_black": 0.0,
+          "pct_white": 0.36
+        },
+        "desert": {
+          "p5": 8.0,
+          "p25": 26.0,
+          "p50": 50.0,
+          "p75": 82.0,
+          "p95": 134.0,
+          "p99": 160.0,
+          "iqr": 56.0,
+          "pct_black": 0.0,
+          "pct_white": 0.0
+        },
+        "river": {
+          "p5": 7.0,
+          "p25": 18.0,
+          "p50": 63.0,
+          "p75": 149.0,
+          "p95": 178.0,
+          "p99": 185.0,
+          "iqr": 131.0,
+          "pct_black": 0.0,
+          "pct_white": 0.0
+        },
+        "street": {
+          "p5": 3.0,
+          "p25": 5.0,
+          "p50": 22.0,
+          "p75": 103.0,
+          "p95": 192.0,
+          "p99": 207.0,
+          "iqr": 98.0,
+          "pct_black": 0.0,
+          "pct_white": 0.0
+        },
+        "studio": {
+          "p5": 5.0,
+          "p25": 13.0,
+          "p50": 57.0,
+          "p75": 140.0,
+          "p95": 253.0,
+          "p99": 254.0,
+          "iqr": 127.0,
+          "pct_black": 0.0,
+          "pct_white": 5.22
+        },
+        "subway": {
+          "p5": 5.0,
+          "p25": 11.0,
+          "p50": 24.0,
+          "p75": 45.0,
+          "p95": 127.0,
+          "p99": 246.0,
+          "iqr": 34.0,
+          "pct_black": 0.0,
+          "pct_white": 0.56
+        },
+        "night": {
+          "p5": 3.0,
+          "p25": 4.0,
+          "p50": 5.0,
+          "p75": 14.0,
+          "p95": 95.0,
+          "p99": 253.0,
+          "iqr": 10.0,
+          "pct_black": 0.0,
+          "pct_white": 1.41
+        }
+      }
+    },
+    "20-agfa-scala-200x": {
+      "name": "Agfa Scala 200x",
+      "rms_granularity_datasheet": 11,
+      "shoulder_slopes": [
+        1.229,
+        0.585,
+        0.359,
+        0.237
+      ],
+      "grain_z5": {
+        "z5_rms_255": 7.24,
+        "px_per_cycle_6k": 4.41
+      },
+      "real_scans_count": 8,
+      "real_scans_unique_authors": 8,
+      "real_scans_platforms": {
+        "flickr": 4,
+        "wikimedia": 4
+      },
+      "scenes": {
+        "portrait": {
+          "p5": 1.0,
+          "p25": 2.0,
+          "p50": 44.0,
+          "p75": 139.0,
+          "p95": 236.0,
+          "p99": 246.0,
+          "iqr": 137.0,
+          "pct_black": 27.11,
+          "pct_white": 0.34
+        },
+        "desert": {
+          "p5": 1.0,
+          "p25": 10.0,
+          "p50": 37.0,
+          "p75": 80.0,
+          "p95": 141.0,
+          "p99": 167.0,
+          "iqr": 70.0,
+          "pct_black": 12.93,
+          "pct_white": 0.0
+        },
+        "river": {
+          "p5": 1.0,
+          "p25": 4.0,
+          "p50": 54.0,
+          "p75": 156.0,
+          "p95": 183.0,
+          "p99": 189.0,
+          "iqr": 152.0,
+          "pct_black": 20.27,
+          "pct_white": 0.0
+        },
+        "street": {
+          "p5": 1.0,
+          "p25": 1.0,
+          "p50": 7.0,
+          "p75": 107.0,
+          "p95": 196.0,
+          "p99": 211.0,
+          "iqr": 106.0,
+          "pct_black": 43.9,
+          "pct_white": 0.0
+        },
+        "studio": {
+          "p5": 1.0,
+          "p25": 2.0,
+          "p50": 46.0,
+          "p75": 147.0,
+          "p95": 253.0,
+          "p99": 255.0,
+          "iqr": 145.0,
+          "pct_black": 26.44,
+          "pct_white": 5.06
+        },
+        "subway": {
+          "p5": 1.0,
+          "p25": 2.0,
+          "p50": 8.0,
+          "p75": 30.0,
+          "p95": 133.0,
+          "p99": 243.0,
+          "iqr": 28.0,
+          "pct_black": 34.17,
+          "pct_white": 0.52
+        },
+        "night": {
+          "p5": 1.0,
+          "p25": 1.0,
+          "p50": 1.0,
+          "p75": 2.0,
+          "p95": 97.0,
+          "p99": 253.0,
+          "iqr": 1.0,
+          "pct_black": 76.18,
+          "pct_white": 1.38
+        }
+      }
+    },
+    "21-kodak-technical-pan": {
+      "name": "Kodak Technical Pan 2415",
+      "rms_granularity_datasheet": 4,
+      "shoulder_slopes": [
+        1.239,
+        0.785,
+        0.368,
+        0.142
+      ],
+      "grain_z5": {
+        "z5_rms_255": 0.98,
+        "px_per_cycle_6k": 3.46
+      },
+      "real_scans_count": 8,
+      "real_scans_unique_authors": 8,
+      "real_scans_platforms": {
+        "wikimedia": 4,
+        "flickr": 4
+      },
+      "scenes": {
+        "portrait": {
+          "p5": 3.0,
+          "p25": 7.0,
+          "p50": 59.0,
+          "p75": 140.0,
+          "p95": 235.0,
+          "p99": 247.0,
+          "iqr": 133.0,
+          "pct_black": 4.03,
+          "pct_white": 0.39
+        },
+        "desert": {
+          "p5": 4.0,
+          "p25": 19.0,
+          "p50": 52.0,
+          "p75": 93.0,
+          "p95": 142.0,
+          "p99": 165.0,
+          "iqr": 74.0,
+          "pct_black": 0.98,
+          "pct_white": 0.0
+        },
+        "river": {
+          "p5": 3.0,
+          "p25": 11.0,
+          "p50": 69.0,
+          "p75": 155.0,
+          "p95": 180.0,
+          "p99": 186.0,
+          "iqr": 144.0,
+          "pct_black": 1.05,
+          "pct_white": 0.0
+        },
+        "street": {
+          "p5": 2.0,
+          "p25": 3.0,
+          "p50": 15.0,
+          "p75": 115.0,
+          "p95": 193.0,
+          "p99": 207.0,
+          "iqr": 112.0,
+          "pct_black": 24.5,
+          "pct_white": 0.0
+        },
+        "studio": {
+          "p5": 2.0,
+          "p25": 7.0,
+          "p50": 61.0,
+          "p75": 147.0,
+          "p95": 253.0,
+          "p99": 255.0,
+          "iqr": 140.0,
+          "pct_black": 5.45,
+          "pct_white": 5.35
+        },
+        "subway": {
+          "p5": 3.0,
+          "p25": 5.0,
+          "p50": 17.0,
+          "p75": 44.0,
+          "p95": 136.0,
+          "p99": 245.0,
+          "iqr": 39.0,
+          "pct_black": 4.38,
+          "pct_white": 0.6
+        },
+        "night": {
+          "p5": 2.0,
+          "p25": 2.0,
+          "p50": 3.0,
+          "p75": 8.0,
+          "p95": 107.0,
+          "p99": 254.0,
+          "iqr": 6.0,
+          "pct_black": 46.08,
+          "pct_white": 1.46
+        }
+      }
+    },
+    "22-fomapan-400-action": {
+      "name": "Fomapan 400 Action",
+      "rms_granularity_datasheet": 17.5,
+      "shoulder_slopes": [
+        1.0,
+        0.67,
+        0.405,
+        0.216
+      ],
+      "grain_z5": {
+        "z5_rms_255": 11.95,
+        "px_per_cycle_6k": 5.2
+      },
+      "real_scans_count": 4,
+      "real_scans_unique_authors": 4,
+      "real_scans_platforms": {
+        "flickr": 4
+      },
+      "scenes": {
+        "portrait": {
+          "p5": 4.0,
+          "p25": 5.0,
+          "p50": 53.0,
+          "p75": 139.0,
+          "p95": 230.0,
+          "p99": 242.0,
+          "iqr": 134.0,
+          "pct_black": 0.0,
+          "pct_white": 0.0
+        },
+        "desert": {
+          "p5": 5.0,
+          "p25": 9.0,
+          "p50": 44.0,
+          "p75": 85.0,
+          "p95": 143.0,
+          "p99": 168.0,
+          "iqr": 76.0,
+          "pct_black": 0.0,
+          "pct_white": 0.0
+        },
+        "river": {
+          "p5": 4.0,
+          "p25": 6.0,
+          "p50": 63.0,
+          "p75": 156.0,
+          "p95": 185.0,
+          "p99": 193.0,
+          "iqr": 150.0,
+          "pct_black": 0.0,
+          "pct_white": 0.0
+        },
+        "street": {
+          "p5": 4.0,
+          "p25": 5.0,
+          "p50": 7.0,
+          "p75": 109.0,
+          "p95": 195.0,
+          "p99": 210.0,
+          "iqr": 104.0,
+          "pct_black": 0.0,
+          "pct_white": 0.0
+        },
+        "studio": {
+          "p5": 4.0,
+          "p25": 5.0,
+          "p50": 55.0,
+          "p75": 148.0,
+          "p95": 249.0,
+          "p99": 251.0,
+          "iqr": 143.0,
+          "pct_black": 0.0,
+          "pct_white": 0.0
+        },
+        "subway": {
+          "p5": 4.0,
+          "p25": 5.0,
+          "p50": 8.0,
+          "p75": 34.0,
+          "p95": 135.0,
+          "p99": 239.0,
+          "iqr": 29.0,
+          "pct_black": 0.0,
+          "pct_white": 0.0
+        },
+        "night": {
+          "p5": 4.0,
+          "p25": 4.0,
+          "p50": 5.0,
+          "p75": 6.0,
+          "p95": 101.0,
+          "p99": 249.0,
+          "iqr": 2.0,
+          "pct_black": 0.0,
+          "pct_white": 0.0
+        }
+      }
+    }
+  },
+  "toners": {
+    "t01-selenium-fiber": {
+      "name": "Toner: Selenium Fiber",
+      "toning": {
+        "shadowHue": 305,
+        "shadowSaturation": 14,
+        "highlightHue": 42,
+        "highlightSaturation": 4,
+        "balance": -20
+      },
+      "oklab_rgb_L20_L50_L80": [
+        [
+          57,
+          48,
+          55
+        ],
+        [
+          132,
+          126,
+          128
+        ],
+        [
+          206,
+          204,
+          201
+        ]
+      ]
+    },
+    "t02-warmtone-chlorobromide": {
+      "name": "Toner: Warmtone Chlorobromide Fiber",
+      "toning": {
+        "shadowHue": 34,
+        "shadowSaturation": 16,
+        "highlightHue": 44,
+        "highlightSaturation": 18,
+        "balance": 10
+      },
+      "oklab_rgb_L20_L50_L80": [
+        [
+          59,
+          49,
+          40
+        ],
+        [
+          135,
+          126,
+          113
+        ],
+        [
+          211,
+          203,
+          189
+        ]
+      ]
+    },
+    "t03-classic-archival-sepia": {
+      "name": "Toner: Classic Archival Sepia",
+      "toning": {
+        "shadowHue": 30,
+        "shadowSaturation": 30,
+        "highlightHue": 40,
+        "highlightSaturation": 34,
+        "balance": 5
+      },
+      "oklab_rgb_L20_L50_L80": [
+        [
+          66,
+          46,
+          32
+        ],
+        [
+          144,
+          124,
+          102
+        ],
+        [
+          220,
+          201,
+          177
+        ]
+      ]
+    },
+    "t04-split-selenium-warmtone": {
+      "name": "Toner: Split-Tone Selenium + Warm Fiber",
+      "toning": {
+        "shadowHue": 295,
+        "shadowSaturation": 20,
+        "highlightHue": 42,
+        "highlightSaturation": 20,
+        "balance": 0
+      },
+      "oklab_rgb_L20_L50_L80": [
+        [
+          58,
+          47,
+          56
+        ],
+        [
+          136,
+          125,
+          118
+        ],
+        [
+          213,
+          203,
+          188
+        ]
+      ]
+    },
+    "t05-gold-chloride-blue-black": {
+      "name": "Toner: Gold Chloride Blue-Black",
+      "toning": {
+        "shadowHue": 218,
+        "shadowSaturation": 18,
+        "highlightHue": 212,
+        "highlightSaturation": 10,
+        "balance": -15
+      },
+      "oklab_rgb_L20_L50_L80": [
+        [
+          45,
+          51,
+          63
+        ],
+        [
+          122,
+          128,
+          138
+        ],
+        [
+          200,
+          205,
+          212
+        ]
+      ]
+    },
+    "t06-cyanotype-prussian-blue": {
+      "name": "Toner: Cyanotype Prussian Blue",
+      "toning": {
+        "shadowHue": 214,
+        "shadowSaturation": 68,
+        "highlightHue": 206,
+        "highlightSaturation": 28,
+        "balance": -12
+      },
+      "oklab_rgb_L20_L50_L80": [
+        [
+          23,
+          50,
+          93
+        ],
+        [
+          107,
+          129,
+          160
+        ],
+        [
+          189,
+          206,
+          225
+        ]
+      ]
     }
   }
 }

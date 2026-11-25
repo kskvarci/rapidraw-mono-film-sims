@@ -37,7 +37,90 @@ SCALES = {
     "vignetteMidpoint": 100.0,
     "vignetteRoundness": 100.0,
     "vignetteFeather": 100.0,
+    "monochromeToningSaturation": 800.0,
 }
+
+
+def _hsv_hue_to_linear_srgb(hue_deg: float) -> np.ndarray:
+    """Exact RapidRAW hue_to_linear_srgb() from src-tauri/src/render/color_space.rs."""
+    h = (float(hue_deg) % 360.0) / 60.0
+    c = 1.0
+    x = 1.0 - abs((h % 2.0) - 1.0)
+    if h < 1.0:
+        r, g, b = c, x, 0.0
+    elif h < 2.0:
+        r, g, b = x, c, 0.0
+    elif h < 3.0:
+        r, g, b = 0.0, c, x
+    elif h < 4.0:
+        r, g, b = 0.0, x, c
+    elif h < 5.0:
+        r, g, b = x, 0.0, c
+    else:
+        r, g, b = c, 0.0, x
+
+    def srgb_dec(v: float) -> float:
+        return v / 12.92 if v <= 0.04045 else ((v + 0.055) / 1.055) ** 2.4
+
+    return np.array([srgb_dec(r), srgb_dec(g), srgb_dec(b)], dtype=np.float64)
+
+
+def _oklab_hue_direction(hue_deg: float) -> tuple[float, float]:
+    """Exact RapidRAW oklab_hue_direction() from src-tauri/src/render/color_space.rs."""
+    r, g, b = _hsv_hue_to_linear_srgb(hue_deg)
+    l = math.copysign(abs(0.41222147 * r + 0.53633255 * g + 0.051445995 * b) ** (1.0 / 3.0), 1.0)
+    m = math.copysign(abs(0.2119035 * r + 0.6806995 * g + 0.10739696 * b) ** (1.0 / 3.0), 1.0)
+    s = math.copysign(abs(0.08830246 * r + 0.28171885 * g + 0.6299787 * b) ** (1.0 / 3.0), 1.0)
+    a = 1.9779985 * l - 2.4285922 * m + 0.4505937 * s
+    b_val = 0.025904037 * l + 0.78277177 * m - 0.80867577 * s
+    norm = math.hypot(a, b_val)
+    if norm < 1e-9:
+        return (0.0, 0.0)
+    return (a / norm, b_val / norm)
+
+
+def apply_monochrome_toning(srgb_gray: np.ndarray, toning: dict) -> np.ndarray:
+    """Exact RapidRAW v1.7.0 OKLab apply_monochrome_toning() from shader.wgsl + uniforms.rs.
+
+    Takes 2D sRGB grayscale array in [0, 1] and returns (H, W, 3) sRGB float32 array in [0, 1].
+    """
+    sh_sat = float(np.clip(toning.get("shadowSaturation", 0.0), 0.0, 100.0))
+    hl_sat = float(np.clip(toning.get("highlightSaturation", 0.0), 0.0, 100.0))
+    if sh_sat <= 1e-6 and hl_sat <= 1e-6:
+        return np.stack([srgb_gray, srgb_gray, srgb_gray], axis=-1).astype(np.float32)
+
+    sh_dir = _oklab_hue_direction(float(toning.get("shadowHue", 220.0)))
+    hl_dir = _oklab_hue_direction(float(toning.get("highlightHue", 40.0)))
+    scale = SCALES["monochromeToningSaturation"]
+    sh_a, sh_b = sh_dir[0] * (sh_sat / scale), sh_dir[1] * (sh_sat / scale)
+    hl_a, hl_b = hl_dir[0] * (hl_sat / scale), hl_dir[1] * (hl_sat / scale)
+    balance = float(np.clip(toning.get("balance", 0.0), -100.0, 100.0)) / 100.0
+
+    # srgb_to_linear on gray
+    g = np.clip(srgb_gray.astype(np.float64), 0.0, 1.0)
+    lin = np.where(g <= 0.04045, g / 12.92, np.power((g + 0.055) / 1.055, 2.4))
+    L = np.cbrt(np.maximum(lin, 0.0))
+
+    hl_w = smoothstep(0.2, 0.8, L + 0.4 * balance)
+    envelope = smoothstep(0.0, 0.3, L) * (1.0 - 0.6 * smoothstep(0.8, 1.0, L))
+    a = (sh_a * (1.0 - hl_w) + hl_a * hl_w) * envelope
+    b = (sh_b * (1.0 - hl_w) + hl_b * hl_w) * envelope
+
+    l_ = L + 0.3963377774 * a + 0.2158037573 * b
+    m_ = L - 0.1055613458 * a - 0.0638541728 * b
+    s_ = L - 0.0894841775 * a - 1.2914855480 * b
+
+    l3 = l_ * l_ * l_
+    m3 = m_ * m_ * m_
+    s3 = s_ * s_ * s_
+
+    # Standard Bjorn Ottosson OKLab LMS -> linear sRGB matrix (matches RapidRAW WORKING_TO_SRGB * OKLAB_LMS_TO_WORKING)
+    r_lin = np.clip(+4.0767416621 * l3 - 3.3077115913 * m3 + 0.2309699292 * s3, 0.0, 1.0)
+    g_lin = np.clip(-1.2684380046 * l3 + 2.6097574011 * m3 - 0.3413193965 * s3, 0.0, 1.0)
+    b_lin = np.clip(-0.0041960863 * l3 - 0.7034186147 * m3 + 1.7076147010 * s3, 0.0, 1.0)
+
+    rgb = np.stack([linear_to_srgb(r_lin), linear_to_srgb(g_lin), linear_to_srgb(b_lin)], axis=-1)
+    return np.clip(rgb, 0.0, 1.0).astype(np.float32)
 
 # GR IV Monochrome DNG metadata (measured via exiftool / unprocessed_raw)
 GR4M_BLACK = 128.0
@@ -433,12 +516,23 @@ def simulate_rapidraw(
         grained = luma / (luma + (1.0 - luma) * np.exp(-g * grain_amount))
         srgb = np.clip(srgb + (grained - luma), 0.0, 1.0)
 
+    # 11. Exact RapidRAW OKLab monochromeToning (runs at end of shader.wgsl when active)
+    toning = adj.get("monochromeToning")
+    if adj.get("monochromeEnabled", False) and toning:
+        sh_s = float(toning.get("shadowSaturation", 0.0))
+        hl_s = float(toning.get("highlightSaturation", 0.0))
+        if sh_s > 1e-5 or hl_s > 1e-5:
+            return apply_monochrome_toning(np.clip(srgb, 0.0, 1.0), toning)
+
     return np.clip(srgb, 0.0, 1.0)
 
 
 def save_png(arr, path):
     u8 = np.clip(np.round(arr * 255.0), 0, 255).astype(np.uint8)
-    Image.fromarray(u8, mode="L").save(path)
+    if u8.ndim == 3:
+        Image.fromarray(u8, mode="RGB").save(path)
+    else:
+        Image.fromarray(u8, mode="L").save(path)
 
 
 def make_comparison_sheet(panels, out_path, cols=2):
@@ -446,7 +540,7 @@ def make_comparison_sheet(panels, out_path, cols=2):
     imgs = []
     for label, arr in panels:
         u8 = np.clip(np.round(arr * 255.0), 0, 255).astype(np.uint8)
-        im = Image.fromarray(u8, mode="L").convert("RGB")
+        im = Image.fromarray(u8, mode="RGB") if u8.ndim == 3 else Image.fromarray(u8, mode="L").convert("RGB")
         draw = ImageDraw.Draw(im)
         # Label bar at top-left
         bar_h = max(28, im.height // 28)

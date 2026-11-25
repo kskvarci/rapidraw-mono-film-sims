@@ -1,0 +1,23 @@
+{
+  "presets": [
+    {
+      "preset": {
+        "id": "282a75ac-326f-5138-a4ce-ce7556c9a0e8",
+        "name": "Toner: Warmtone Chlorobromide Fiber",
+        "adjustments": {
+          "monochromeEnabled": true,
+          "monochromeToning": {
+            "shadowHue": 34,
+            "shadowSaturation": 16,
+            "highlightHue": 44,
+            "highlightSaturation": 18,
+            "balance": 10
+          }
+        },
+        "includeMasks": false,
+        "includeCropTransform": false,
+        "presetType": "tool"
+      }
+    }
+  ]
+}

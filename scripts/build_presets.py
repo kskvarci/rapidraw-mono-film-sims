@@ -1,5 +1,7 @@
 #!/usr/bin/env python3
-"""Builds, validates, and optionally installs all 12 RapidRAW v1.7.0 classic B&W film presets.
+"""Builds, validates, and optionally installs all 22 RapidRAW v1.7.0 classic B&W film
+presets (`B&W Film`, presetType: "style") and 6 stackable darkroom paper toners
+(`B&W Darkroom Toning`, presetType: "tool").
 
 Single source of truth: scripts/film_catalog.py.
 
@@ -9,6 +11,8 @@ Verifies for every stock:
   - Exact RapidRAW v1.7.0 PresetItem / PresetFolder / Preset serde schema
   - Preserves frame-level Exposure, White Balance, Crop/Transform, Masks, Lens Profile, AI Denoise
   - Resets creative/tonal/grain/curve/monochrome keys cleanly when switching between film stocks
+  - Verifies every stackable toner writes ONLY monochromeEnabled + monochromeToning so applying
+    a toner over any active film stock preserves curves, clarity, structure, glow, and 35mm grain
 
 Usage:
   python3 scripts/build_presets.py            # Build & validate presets/ in repository
@@ -30,10 +34,11 @@ import numpy as np
 REPO = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(REPO / "scripts"))
 
-from film_catalog import FILMS
+from film_catalog import DARKROOM_TONERS, FILMS
 from rapidraw_sim import apply_curve_hermite
 
 PRESETS_OUT = REPO / "presets"
+TONING_OUT = PRESETS_OUT / "toning"
 LIVE_PRESETS_PATH = Path(
     os.path.expanduser("~/.local/share/io.github.CyberTimon.RapidRAW/presets/presets.json")
 )
@@ -182,9 +187,32 @@ def build_preset(film: dict) -> dict:
     }
 
 
-def validate_folder_schema(folder_item: dict, expected_count: int) -> None:
+def build_toner_preset(toner: dict) -> dict:
+    t = toner["toning"]
+    for k in ("shadowHue", "highlightHue"):
+        assert 0 <= t[k] <= 360, f"{toner['name']}: {k} out of range"
+    for k in ("shadowSaturation", "highlightSaturation"):
+        assert 0 <= t[k] <= 100, f"{toner['name']}: {k} out of range"
+    assert -100 <= t["balance"] <= 100, f"{toner['name']}: balance out of range"
+    # Stackable tool preset: ONLY touches monochromeEnabled + monochromeToning so
+    # curves, micro-contrast, glow, and 35mm film grain from any active film stock survive.
+    adj = {
+        "monochromeEnabled": True,
+        "monochromeToning": copy.deepcopy(t),
+    }
+    return {
+        "id": str(uuid.uuid5(NS, f"toner:{toner['slug']}")),
+        "name": toner["name"],
+        "adjustments": adj,
+        "includeMasks": False,
+        "includeCropTransform": False,
+        "presetType": "tool",
+    }
+
+
+def validate_folder_schema(folder_item: dict, expected_name: str, expected_count: int, expected_type: str) -> None:
     fld = folder_item["folder"]
-    assert fld["name"] == "B&W Film"
+    assert fld["name"] == expected_name
     assert len(fld["children"]) == expected_count
     seen_ids = set()
     for ch in fld["children"]:
@@ -192,63 +220,100 @@ def validate_folder_schema(folder_item: dict, expected_count: int) -> None:
             assert req in ch
         assert ch["id"] not in seen_ids, f"Duplicate UUID {ch['id']}"
         seen_ids.add(ch["id"])
-        assert ch["adjustments"]["curves"]["luma"] == ch["adjustments"]["pointCurves"]["luma"]
-        assert ch["adjustments"]["toneMapper"] == "agx"
+        assert ch["presetType"] == expected_type
         assert ch["adjustments"]["monochromeEnabled"] is True
         assert "exposure" not in ch["adjustments"]
+        if expected_type == "style":
+            assert ch["adjustments"]["curves"]["luma"] == ch["adjustments"]["pointCurves"]["luma"]
+            assert ch["adjustments"]["toneMapper"] == "agx"
+        else:
+            assert set(ch["adjustments"].keys()) == {"monochromeEnabled", "monochromeToning"}, (
+                f"Tool toner {ch['name']} must only write monochromeEnabled + monochromeToning"
+            )
 
 
 def main() -> None:
-    ap = argparse.ArgumentParser(description="Build & validate all 12 RapidRAW classic B&W film presets")
+    ap = argparse.ArgumentParser(
+        description="Build & validate all 22 RapidRAW classic B&W film presets + 6 stackable darkroom toners"
+    )
     ap.add_argument("--install", action="store_true", help="Also merge-install into live RapidRAW presets.json")
     args = ap.parse_args()
 
     PRESETS_OUT.mkdir(parents=True, exist_ok=True)
-    children = []
+    TONING_OUT.mkdir(parents=True, exist_ok=True)
+
+    film_children = []
     for film in FILMS:
         verify_curve(film["name"], film["luma"])
         preset_obj = build_preset(film)
-        children.append(preset_obj)
+        film_children.append(preset_obj)
 
-        # Standalone single-preset RapidRAW import file (PresetFile schema)
         standalone = {"presets": [{"preset": preset_obj}]}
         out_file = PRESETS_OUT / f"{film['slug']}.json"
         out_file.write_text(json.dumps(standalone, indent=2) + "\n")
 
-    folder_item = {
+    toner_children = []
+    for toner in DARKROOM_TONERS:
+        toner_obj = build_toner_preset(toner)
+        toner_children.append(toner_obj)
+
+        standalone = {"presets": [{"preset": toner_obj}]}
+        out_file = TONING_OUT / f"{toner['slug']}.json"
+        out_file.write_text(json.dumps(standalone, indent=2) + "\n")
+        print(f"[OK] {toner['name']:36s} | stackable tool toner (OKLab)")
+
+    film_folder = {
         "folder": {
             "id": str(uuid.uuid5(NS, "folder:bw-film")),
             "name": "B&W Film",
-            "children": children,
+            "children": film_children,
         }
     }
-    validate_folder_schema(folder_item, len(FILMS))
+    toning_folder = {
+        "folder": {
+            "id": str(uuid.uuid5(NS, "folder:bw-darkroom-toning")),
+            "name": "B&W Darkroom Toning",
+            "children": toner_children,
+        }
+    }
+    validate_folder_schema(film_folder, "B&W Film", len(FILMS), "style")
+    validate_folder_schema(toning_folder, "B&W Darkroom Toning", len(DARKROOM_TONERS), "tool")
 
     # 1. Clean repository bundle: importable directly via RapidRAW Import Presets button
     bundle_file = PRESETS_OUT / "bw-film-collection-import.json"
-    bundle_file.write_text(json.dumps({"presets": [folder_item]}, indent=2) + "\n")
+    bundle_file.write_text(json.dumps({"presets": [film_folder, toning_folder]}, indent=2) + "\n")
 
-    # 2. Clean repository presets.json (Vec<PresetItem>) containing only B&W Film folder
+    # 2. Clean repository presets.json (Vec<PresetItem>) containing both folders
     repo_presets = PRESETS_OUT / "presets.json"
-    repo_presets.write_text(json.dumps([folder_item], indent=2) + "\n")
-    print(f"\n[BUILT] {len(FILMS)} standalone presets + {bundle_file.name} + {repo_presets.name} in {PRESETS_OUT}")
+    repo_presets.write_text(json.dumps([film_folder, toning_folder], indent=2) + "\n")
+    print(
+        f"\n[BUILT] {len(FILMS)} standalone film presets + {len(DARKROOM_TONERS)} stackable darkroom toners "
+        f"+ {bundle_file.name} + {repo_presets.name} in {PRESETS_OUT}"
+    )
 
     if args.install:
         LIVE_PRESETS_PATH.parent.mkdir(parents=True, exist_ok=True)
+        managed_ids = {film_folder["folder"]["id"], toning_folder["folder"]["id"]}
         live_items = []
         if LIVE_PRESETS_PATH.exists():
             live_items = json.loads(LIVE_PRESETS_PATH.read_text())
             live_items = [
                 it for it in live_items
-                if not (isinstance(it, dict) and "folder" in it and it["folder"].get("id") == folder_item["folder"]["id"])
+                if not (isinstance(it, dict) and "folder" in it and it["folder"].get("id") in managed_ids)
             ]
-        live_items.insert(0, folder_item)
+        live_items.insert(0, toning_folder)
+        live_items.insert(0, film_folder)
         LIVE_PRESETS_PATH.write_text(json.dumps(live_items, indent=2) + "\n")
         parsed = json.loads(LIVE_PRESETS_PATH.read_text())
-        validate_folder_schema(parsed[0], len(FILMS))
-        print(f"[INSTALLED LIVE] {LIVE_PRESETS_PATH} ({len(FILMS)} presets in 'B&W Film' folder)")
+        validate_folder_schema(parsed[0], "B&W Film", len(FILMS), "style")
+        validate_folder_schema(parsed[1], "B&W Darkroom Toning", len(DARKROOM_TONERS), "tool")
+        print(
+            f"[INSTALLED LIVE] {LIVE_PRESETS_PATH} "
+            f"({len(FILMS)} presets in 'B&W Film' + {len(DARKROOM_TONERS)} toners in 'B&W Darkroom Toning')"
+        )
 
-    print(f"\nALL {len(FILMS)} PRESETS PASSED STRICT SENSITOMETRIC & RAPIDRAW v1.7.0 SCHEMA VALIDATION!")
+    total = len(FILMS) + len(DARKROOM_TONERS)
+    print(f"\nALL {total} PRESETS ({len(FILMS)} FILMS + {len(DARKROOM_TONERS)} TONERS) PASSED STRICT VALIDATION!")
 
 
 if __name__ == "__main__":

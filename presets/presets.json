@@ -4203,6 +4203,3616 @@
           "includeMasks": false,
           "includeCropTransform": false,
           "presetType": "style"
+        },
+        {
+          "id": "2429c26c-29e5-53b6-ba67-64c3ba89ff2a",
+          "name": "Ilford Delta 100 Professional",
+          "adjustments": {
+            "toneMapper": "agx",
+            "contrast": 0,
+            "highlights": 0,
+            "shadows": 0,
+            "whites": 0,
+            "blacks": 0,
+            "brightness": 0,
+            "curveMode": "point",
+            "curves": {
+              "luma": [
+                {
+                  "x": 0.0,
+                  "y": 2.5
+                },
+                {
+                  "x": 12.0,
+                  "y": 5.6
+                },
+                {
+                  "x": 26.0,
+                  "y": 14.5
+                },
+                {
+                  "x": 46.0,
+                  "y": 32.8
+                },
+                {
+                  "x": 72.0,
+                  "y": 59.5
+                },
+                {
+                  "x": 102.0,
+                  "y": 95.2
+                },
+                {
+                  "x": 134.0,
+                  "y": 141.5
+                },
+                {
+                  "x": 166.0,
+                  "y": 196.9
+                },
+                {
+                  "x": 194.0,
+                  "y": 234.7
+                },
+                {
+                  "x": 214.0,
+                  "y": 248.6
+                },
+                {
+                  "x": 236.0,
+                  "y": 252.7
+                },
+                {
+                  "x": 255.0,
+                  "y": 254.0
+                }
+              ],
+              "red": [
+                {
+                  "x": 0,
+                  "y": 0
+                },
+                {
+                  "x": 255,
+                  "y": 255
+                }
+              ],
+              "green": [
+                {
+                  "x": 0,
+                  "y": 0
+                },
+                {
+                  "x": 255,
+                  "y": 255
+                }
+              ],
+              "blue": [
+                {
+                  "x": 0,
+                  "y": 0
+                },
+                {
+                  "x": 255,
+                  "y": 255
+                }
+              ]
+            },
+            "pointCurves": {
+              "luma": [
+                {
+                  "x": 0.0,
+                  "y": 2.5
+                },
+                {
+                  "x": 12.0,
+                  "y": 5.6
+                },
+                {
+                  "x": 26.0,
+                  "y": 14.5
+                },
+                {
+                  "x": 46.0,
+                  "y": 32.8
+                },
+                {
+                  "x": 72.0,
+                  "y": 59.5
+                },
+                {
+                  "x": 102.0,
+                  "y": 95.2
+                },
+                {
+                  "x": 134.0,
+                  "y": 141.5
+                },
+                {
+                  "x": 166.0,
+                  "y": 196.9
+                },
+                {
+                  "x": 194.0,
+                  "y": 234.7
+                },
+                {
+                  "x": 214.0,
+                  "y": 248.6
+                },
+                {
+                  "x": 236.0,
+                  "y": 252.7
+                },
+                {
+                  "x": 255.0,
+                  "y": 254.0
+                }
+              ],
+              "red": [
+                {
+                  "x": 0,
+                  "y": 0
+                },
+                {
+                  "x": 255,
+                  "y": 255
+                }
+              ],
+              "green": [
+                {
+                  "x": 0,
+                  "y": 0
+                },
+                {
+                  "x": 255,
+                  "y": 255
+                }
+              ],
+              "blue": [
+                {
+                  "x": 0,
+                  "y": 0
+                },
+                {
+                  "x": 255,
+                  "y": 255
+                }
+              ]
+            },
+            "parametricCurve": {
+              "luma": {
+                "darks": 0,
+                "shadows": 0,
+                "highlights": 0,
+                "lights": 0,
+                "whiteLevel": 0,
+                "blackLevel": 0,
+                "split1": 25,
+                "split2": 50,
+                "split3": 75
+              },
+              "red": {
+                "darks": 0,
+                "shadows": 0,
+                "highlights": 0,
+                "lights": 0,
+                "whiteLevel": 0,
+                "blackLevel": 0,
+                "split1": 25,
+                "split2": 50,
+                "split3": 75
+              },
+              "green": {
+                "darks": 0,
+                "shadows": 0,
+                "highlights": 0,
+                "lights": 0,
+                "whiteLevel": 0,
+                "blackLevel": 0,
+                "split1": 25,
+                "split2": 50,
+                "split3": 75
+              },
+              "blue": {
+                "darks": 0,
+                "shadows": 0,
+                "highlights": 0,
+                "lights": 0,
+                "whiteLevel": 0,
+                "blackLevel": 0,
+                "split1": 25,
+                "split2": 50,
+                "split3": 75
+              }
+            },
+            "saturation": 0,
+            "vibrance": 0,
+            "hue": 0,
+            "colorGrading": {
+              "balance": 0,
+              "blending": 50,
+              "global": {
+                "hue": 0,
+                "saturation": 0,
+                "luminance": 0
+              },
+              "highlights": {
+                "hue": 0,
+                "saturation": 0,
+                "luminance": 0
+              },
+              "midtones": {
+                "hue": 0,
+                "saturation": 0,
+                "luminance": 0
+              },
+              "shadows": {
+                "hue": 0,
+                "saturation": 0,
+                "luminance": 0
+              }
+            },
+            "hsl": {
+              "reds": {
+                "hue": 0,
+                "saturation": 0,
+                "luminance": 0
+              },
+              "oranges": {
+                "hue": 0,
+                "saturation": 0,
+                "luminance": 0
+              },
+              "yellows": {
+                "hue": 0,
+                "saturation": 0,
+                "luminance": 0
+              },
+              "greens": {
+                "hue": 0,
+                "saturation": 0,
+                "luminance": 0
+              },
+              "aquas": {
+                "hue": 0,
+                "saturation": 0,
+                "luminance": 0
+              },
+              "blues": {
+                "hue": 0,
+                "saturation": 0,
+                "luminance": 0
+              },
+              "purples": {
+                "hue": 0,
+                "saturation": 0,
+                "luminance": 0
+              },
+              "magentas": {
+                "hue": 0,
+                "saturation": 0,
+                "luminance": 0
+              }
+            },
+            "colorCalibration": {
+              "shadowsTint": 0,
+              "redHue": 0,
+              "redSaturation": 0,
+              "greenHue": 0,
+              "greenSaturation": 0,
+              "blueHue": 0,
+              "blueSaturation": 0
+            },
+            "monochromeEnabled": true,
+            "monochromeFilm": "neutral",
+            "monochromeFilterHue": 0,
+            "monochromeFilterStrength": 0,
+            "monochromeMix": {
+              "reds": 0,
+              "oranges": 0,
+              "yellows": 0,
+              "greens": 0,
+              "aquas": 0,
+              "blues": 0,
+              "purples": 0,
+              "magentas": 0
+            },
+            "monochromeToning": {
+              "balance": 0,
+              "highlightHue": 40,
+              "highlightSaturation": 0,
+              "shadowHue": 220,
+              "shadowSaturation": 0
+            },
+            "clarity": 5,
+            "structure": 9,
+            "dehaze": 0,
+            "sharpness": 0,
+            "sharpnessThreshold": 20,
+            "lumaNoiseReduction": 0,
+            "colorNoiseReduction": 0,
+            "glowAmount": 2,
+            "halationAmount": 0,
+            "flareAmount": 0,
+            "grainAmount": 19,
+            "grainSize": 31,
+            "grainRoughness": 30,
+            "vignetteAmount": 0,
+            "vignetteFeather": 50,
+            "vignetteMidpoint": 50,
+            "vignetteRoundness": 0,
+            "vignetteCenterX": 0.5,
+            "vignetteCenterY": 0.5,
+            "lutIntensity": 100,
+            "lutName": null,
+            "lutPath": null,
+            "lutSize": 0,
+            "lutIsSceneReferred": false
+          },
+          "includeMasks": false,
+          "includeCropTransform": false,
+          "presetType": "style"
+        },
+        {
+          "id": "c54562b9-675c-5b6f-b0dc-8e4cc0195a03",
+          "name": "Ilford Delta 400 Professional",
+          "adjustments": {
+            "toneMapper": "agx",
+            "contrast": 0,
+            "highlights": 0,
+            "shadows": 0,
+            "whites": 0,
+            "blacks": 0,
+            "brightness": 0,
+            "curveMode": "point",
+            "curves": {
+              "luma": [
+                {
+                  "x": 0.0,
+                  "y": 4.0
+                },
+                {
+                  "x": 12.0,
+                  "y": 6.9
+                },
+                {
+                  "x": 26.0,
+                  "y": 15.3
+                },
+                {
+                  "x": 46.0,
+                  "y": 34.0
+                },
+                {
+                  "x": 72.0,
+                  "y": 59.8
+                },
+                {
+                  "x": 102.0,
+                  "y": 94.6
+                },
+                {
+                  "x": 134.0,
+                  "y": 141.4
+                },
+                {
+                  "x": 166.0,
+                  "y": 192.6
+                },
+                {
+                  "x": 194.0,
+                  "y": 226.2
+                },
+                {
+                  "x": 214.0,
+                  "y": 242.7
+                },
+                {
+                  "x": 236.0,
+                  "y": 250.7
+                },
+                {
+                  "x": 255.0,
+                  "y": 253.0
+                }
+              ],
+              "red": [
+                {
+                  "x": 0,
+                  "y": 0
+                },
+                {
+                  "x": 255,
+                  "y": 255
+                }
+              ],
+              "green": [
+                {
+                  "x": 0,
+                  "y": 0
+                },
+                {
+                  "x": 255,
+                  "y": 255
+                }
+              ],
+              "blue": [
+                {
+                  "x": 0,
+                  "y": 0
+                },
+                {
+                  "x": 255,
+                  "y": 255
+                }
+              ]
+            },
+            "pointCurves": {
+              "luma": [
+                {
+                  "x": 0.0,
+                  "y": 4.0
+                },
+                {
+                  "x": 12.0,
+                  "y": 6.9
+                },
+                {
+                  "x": 26.0,
+                  "y": 15.3
+                },
+                {
+                  "x": 46.0,
+                  "y": 34.0
+                },
+                {
+                  "x": 72.0,
+                  "y": 59.8
+                },
+                {
+                  "x": 102.0,
+                  "y": 94.6
+                },
+                {
+                  "x": 134.0,
+                  "y": 141.4
+                },
+                {
+                  "x": 166.0,
+                  "y": 192.6
+                },
+                {
+                  "x": 194.0,
+                  "y": 226.2
+                },
+                {
+                  "x": 214.0,
+                  "y": 242.7
+                },
+                {
+                  "x": 236.0,
+                  "y": 250.7
+                },
+                {
+                  "x": 255.0,
+                  "y": 253.0
+                }
+              ],
+              "red": [
+                {
+                  "x": 0,
+                  "y": 0
+                },
+                {
+                  "x": 255,
+                  "y": 255
+                }
+              ],
+              "green": [
+                {
+                  "x": 0,
+                  "y": 0
+                },
+                {
+                  "x": 255,
+                  "y": 255
+                }
+              ],
+              "blue": [
+                {
+                  "x": 0,
+                  "y": 0
+                },
+                {
+                  "x": 255,
+                  "y": 255
+                }
+              ]
+            },
+            "parametricCurve": {
+              "luma": {
+                "darks": 0,
+                "shadows": 0,
+                "highlights": 0,
+                "lights": 0,
+                "whiteLevel": 0,
+                "blackLevel": 0,
+                "split1": 25,
+                "split2": 50,
+                "split3": 75
+              },
+              "red": {
+                "darks": 0,
+                "shadows": 0,
+                "highlights": 0,
+                "lights": 0,
+                "whiteLevel": 0,
+                "blackLevel": 0,
+                "split1": 25,
+                "split2": 50,
+                "split3": 75
+              },
+              "green": {
+                "darks": 0,
+                "shadows": 0,
+                "highlights": 0,
+                "lights": 0,
+                "whiteLevel": 0,
+                "blackLevel": 0,
+                "split1": 25,
+                "split2": 50,
+                "split3": 75
+              },
+              "blue": {
+                "darks": 0,
+                "shadows": 0,
+                "highlights": 0,
+                "lights": 0,
+                "whiteLevel": 0,
+                "blackLevel": 0,
+                "split1": 25,
+                "split2": 50,
+                "split3": 75
+              }
+            },
+            "saturation": 0,
+            "vibrance": 0,
+            "hue": 0,
+            "colorGrading": {
+              "balance": 0,
+              "blending": 50,
+              "global": {
+                "hue": 0,
+                "saturation": 0,
+                "luminance": 0
+              },
+              "highlights": {
+                "hue": 0,
+                "saturation": 0,
+                "luminance": 0
+              },
+              "midtones": {
+                "hue": 0,
+                "saturation": 0,
+                "luminance": 0
+              },
+              "shadows": {
+                "hue": 0,
+                "saturation": 0,
+                "luminance": 0
+              }
+            },
+            "hsl": {
+              "reds": {
+                "hue": 0,
+                "saturation": 0,
+                "luminance": 0
+              },
+              "oranges": {
+                "hue": 0,
+                "saturation": 0,
+                "luminance": 0
+              },
+              "yellows": {
+                "hue": 0,
+                "saturation": 0,
+                "luminance": 0
+              },
+              "greens": {
+                "hue": 0,
+                "saturation": 0,
+                "luminance": 0
+              },
+              "aquas": {
+                "hue": 0,
+                "saturation": 0,
+                "luminance": 0
+              },
+              "blues": {
+                "hue": 0,
+                "saturation": 0,
+                "luminance": 0
+              },
+              "purples": {
+                "hue": 0,
+                "saturation": 0,
+                "luminance": 0
+              },
+              "magentas": {
+                "hue": 0,
+                "saturation": 0,
+                "luminance": 0
+              }
+            },
+            "colorCalibration": {
+              "shadowsTint": 0,
+              "redHue": 0,
+              "redSaturation": 0,
+              "greenHue": 0,
+              "greenSaturation": 0,
+              "blueHue": 0,
+              "blueSaturation": 0
+            },
+            "monochromeEnabled": true,
+            "monochromeFilm": "neutral",
+            "monochromeFilterHue": 0,
+            "monochromeFilterStrength": 0,
+            "monochromeMix": {
+              "reds": 0,
+              "oranges": 0,
+              "yellows": 0,
+              "greens": 0,
+              "aquas": 0,
+              "blues": 0,
+              "purples": 0,
+              "magentas": 0
+            },
+            "monochromeToning": {
+              "balance": 0,
+              "highlightHue": 40,
+              "highlightSaturation": 0,
+              "shadowHue": 220,
+              "shadowSaturation": 0
+            },
+            "clarity": 4,
+            "structure": 7,
+            "dehaze": 0,
+            "sharpness": 0,
+            "sharpnessThreshold": 20,
+            "lumaNoiseReduction": 0,
+            "colorNoiseReduction": 0,
+            "glowAmount": 3,
+            "halationAmount": 0,
+            "flareAmount": 0,
+            "grainAmount": 30,
+            "grainSize": 39,
+            "grainRoughness": 44,
+            "vignetteAmount": 0,
+            "vignetteFeather": 50,
+            "vignetteMidpoint": 50,
+            "vignetteRoundness": 0,
+            "vignetteCenterX": 0.5,
+            "vignetteCenterY": 0.5,
+            "lutIntensity": 100,
+            "lutName": null,
+            "lutPath": null,
+            "lutSize": 0,
+            "lutIsSceneReferred": false
+          },
+          "includeMasks": false,
+          "includeCropTransform": false,
+          "presetType": "style"
+        },
+        {
+          "id": "c8493725-fb42-5f9c-ac1c-f1a8601910de",
+          "name": "Kodak T-Max P3200",
+          "adjustments": {
+            "toneMapper": "agx",
+            "contrast": 0,
+            "highlights": 0,
+            "shadows": 0,
+            "whites": 0,
+            "blacks": 0,
+            "brightness": 0,
+            "curveMode": "point",
+            "curves": {
+              "luma": [
+                {
+                  "x": 0.0,
+                  "y": 6.5
+                },
+                {
+                  "x": 12.0,
+                  "y": 9.8
+                },
+                {
+                  "x": 26.0,
+                  "y": 15.8
+                },
+                {
+                  "x": 46.0,
+                  "y": 30.5
+                },
+                {
+                  "x": 72.0,
+                  "y": 59.7
+                },
+                {
+                  "x": 102.0,
+                  "y": 96.8
+                },
+                {
+                  "x": 134.0,
+                  "y": 141.6
+                },
+                {
+                  "x": 166.0,
+                  "y": 185.6
+                },
+                {
+                  "x": 194.0,
+                  "y": 216.5
+                },
+                {
+                  "x": 214.0,
+                  "y": 234.2
+                },
+                {
+                  "x": 236.0,
+                  "y": 246.9
+                },
+                {
+                  "x": 255.0,
+                  "y": 251.0
+                }
+              ],
+              "red": [
+                {
+                  "x": 0,
+                  "y": 0
+                },
+                {
+                  "x": 255,
+                  "y": 255
+                }
+              ],
+              "green": [
+                {
+                  "x": 0,
+                  "y": 0
+                },
+                {
+                  "x": 255,
+                  "y": 255
+                }
+              ],
+              "blue": [
+                {
+                  "x": 0,
+                  "y": 0
+                },
+                {
+                  "x": 255,
+                  "y": 255
+                }
+              ]
+            },
+            "pointCurves": {
+              "luma": [
+                {
+                  "x": 0.0,
+                  "y": 6.5
+                },
+                {
+                  "x": 12.0,
+                  "y": 9.8
+                },
+                {
+                  "x": 26.0,
+                  "y": 15.8
+                },
+                {
+                  "x": 46.0,
+                  "y": 30.5
+                },
+                {
+                  "x": 72.0,
+                  "y": 59.7
+                },
+                {
+                  "x": 102.0,
+                  "y": 96.8
+                },
+                {
+                  "x": 134.0,
+                  "y": 141.6
+                },
+                {
+                  "x": 166.0,
+                  "y": 185.6
+                },
+                {
+                  "x": 194.0,
+                  "y": 216.5
+                },
+                {
+                  "x": 214.0,
+                  "y": 234.2
+                },
+                {
+                  "x": 236.0,
+                  "y": 246.9
+                },
+                {
+                  "x": 255.0,
+                  "y": 251.0
+                }
+              ],
+              "red": [
+                {
+                  "x": 0,
+                  "y": 0
+                },
+                {
+                  "x": 255,
+                  "y": 255
+                }
+              ],
+              "green": [
+                {
+                  "x": 0,
+                  "y": 0
+                },
+                {
+                  "x": 255,
+                  "y": 255
+                }
+              ],
+              "blue": [
+                {
+                  "x": 0,
+                  "y": 0
+                },
+                {
+                  "x": 255,
+                  "y": 255
+                }
+              ]
+            },
+            "parametricCurve": {
+              "luma": {
+                "darks": 0,
+                "shadows": 0,
+                "highlights": 0,
+                "lights": 0,
+                "whiteLevel": 0,
+                "blackLevel": 0,
+                "split1": 25,
+                "split2": 50,
+                "split3": 75
+              },
+              "red": {
+                "darks": 0,
+                "shadows": 0,
+                "highlights": 0,
+                "lights": 0,
+                "whiteLevel": 0,
+                "blackLevel": 0,
+                "split1": 25,
+                "split2": 50,
+                "split3": 75
+              },
+              "green": {
+                "darks": 0,
+                "shadows": 0,
+                "highlights": 0,
+                "lights": 0,
+                "whiteLevel": 0,
+                "blackLevel": 0,
+                "split1": 25,
+                "split2": 50,
+                "split3": 75
+              },
+              "blue": {
+                "darks": 0,
+                "shadows": 0,
+                "highlights": 0,
+                "lights": 0,
+                "whiteLevel": 0,
+                "blackLevel": 0,
+                "split1": 25,
+                "split2": 50,
+                "split3": 75
+              }
+            },
+            "saturation": 0,
+            "vibrance": 0,
+            "hue": 0,
+            "colorGrading": {
+              "balance": 0,
+              "blending": 50,
+              "global": {
+                "hue": 0,
+                "saturation": 0,
+                "luminance": 0
+              },
+              "highlights": {
+                "hue": 0,
+                "saturation": 0,
+                "luminance": 0
+              },
+              "midtones": {
+                "hue": 0,
+                "saturation": 0,
+                "luminance": 0
+              },
+              "shadows": {
+                "hue": 0,
+                "saturation": 0,
+                "luminance": 0
+              }
+            },
+            "hsl": {
+              "reds": {
+                "hue": 0,
+                "saturation": 0,
+                "luminance": 0
+              },
+              "oranges": {
+                "hue": 0,
+                "saturation": 0,
+                "luminance": 0
+              },
+              "yellows": {
+                "hue": 0,
+                "saturation": 0,
+                "luminance": 0
+              },
+              "greens": {
+                "hue": 0,
+                "saturation": 0,
+                "luminance": 0
+              },
+              "aquas": {
+                "hue": 0,
+                "saturation": 0,
+                "luminance": 0
+              },
+              "blues": {
+                "hue": 0,
+                "saturation": 0,
+                "luminance": 0
+              },
+              "purples": {
+                "hue": 0,
+                "saturation": 0,
+                "luminance": 0
+              },
+              "magentas": {
+                "hue": 0,
+                "saturation": 0,
+                "luminance": 0
+              }
+            },
+            "colorCalibration": {
+              "shadowsTint": 0,
+              "redHue": 0,
+              "redSaturation": 0,
+              "greenHue": 0,
+              "greenSaturation": 0,
+              "blueHue": 0,
+              "blueSaturation": 0
+            },
+            "monochromeEnabled": true,
+            "monochromeFilm": "neutral",
+            "monochromeFilterHue": 0,
+            "monochromeFilterStrength": 0,
+            "monochromeMix": {
+              "reds": 0,
+              "oranges": 0,
+              "yellows": 0,
+              "greens": 0,
+              "aquas": 0,
+              "blues": 0,
+              "purples": 0,
+              "magentas": 0
+            },
+            "monochromeToning": {
+              "balance": 0,
+              "highlightHue": 40,
+              "highlightSaturation": 0,
+              "shadowHue": 220,
+              "shadowSaturation": 0
+            },
+            "clarity": 4,
+            "structure": 8,
+            "dehaze": 0,
+            "sharpness": 0,
+            "sharpnessThreshold": 20,
+            "lumaNoiseReduction": 0,
+            "colorNoiseReduction": 0,
+            "glowAmount": 6,
+            "halationAmount": 0,
+            "flareAmount": 0,
+            "grainAmount": 54,
+            "grainSize": 54,
+            "grainRoughness": 68,
+            "vignetteAmount": 0,
+            "vignetteFeather": 50,
+            "vignetteMidpoint": 50,
+            "vignetteRoundness": 0,
+            "vignetteCenterX": 0.5,
+            "vignetteCenterY": 0.5,
+            "lutIntensity": 100,
+            "lutName": null,
+            "lutPath": null,
+            "lutSize": 0,
+            "lutIsSceneReferred": false
+          },
+          "includeMasks": false,
+          "includeCropTransform": false,
+          "presetType": "style"
+        },
+        {
+          "id": "838bbcfd-03da-5ca8-8c18-73dcee1e5381",
+          "name": "Fujifilm Neopan 400 Presto",
+          "adjustments": {
+            "toneMapper": "agx",
+            "contrast": 0,
+            "highlights": 0,
+            "shadows": 0,
+            "whites": 0,
+            "blacks": 0,
+            "brightness": 0,
+            "curveMode": "point",
+            "curves": {
+              "luma": [
+                {
+                  "x": 0.0,
+                  "y": 3.0
+                },
+                {
+                  "x": 12.0,
+                  "y": 4.6
+                },
+                {
+                  "x": 26.0,
+                  "y": 9.5
+                },
+                {
+                  "x": 46.0,
+                  "y": 22.3
+                },
+                {
+                  "x": 72.0,
+                  "y": 50.9
+                },
+                {
+                  "x": 102.0,
+                  "y": 92.8
+                },
+                {
+                  "x": 134.0,
+                  "y": 143.9
+                },
+                {
+                  "x": 166.0,
+                  "y": 195.7
+                },
+                {
+                  "x": 194.0,
+                  "y": 228.8
+                },
+                {
+                  "x": 214.0,
+                  "y": 243.6
+                },
+                {
+                  "x": 236.0,
+                  "y": 251.1
+                },
+                {
+                  "x": 255.0,
+                  "y": 253.5
+                }
+              ],
+              "red": [
+                {
+                  "x": 0,
+                  "y": 0
+                },
+                {
+                  "x": 255,
+                  "y": 255
+                }
+              ],
+              "green": [
+                {
+                  "x": 0,
+                  "y": 0
+                },
+                {
+                  "x": 255,
+                  "y": 255
+                }
+              ],
+              "blue": [
+                {
+                  "x": 0,
+                  "y": 0
+                },
+                {
+                  "x": 255,
+                  "y": 255
+                }
+              ]
+            },
+            "pointCurves": {
+              "luma": [
+                {
+                  "x": 0.0,
+                  "y": 3.0
+                },
+                {
+                  "x": 12.0,
+                  "y": 4.6
+                },
+                {
+                  "x": 26.0,
+                  "y": 9.5
+                },
+                {
+                  "x": 46.0,
+                  "y": 22.3
+                },
+                {
+                  "x": 72.0,
+                  "y": 50.9
+                },
+                {
+                  "x": 102.0,
+                  "y": 92.8
+                },
+                {
+                  "x": 134.0,
+                  "y": 143.9
+                },
+                {
+                  "x": 166.0,
+                  "y": 195.7
+                },
+                {
+                  "x": 194.0,
+                  "y": 228.8
+                },
+                {
+                  "x": 214.0,
+                  "y": 243.6
+                },
+                {
+                  "x": 236.0,
+                  "y": 251.1
+                },
+                {
+                  "x": 255.0,
+                  "y": 253.5
+                }
+              ],
+              "red": [
+                {
+                  "x": 0,
+                  "y": 0
+                },
+                {
+                  "x": 255,
+                  "y": 255
+                }
+              ],
+              "green": [
+                {
+                  "x": 0,
+                  "y": 0
+                },
+                {
+                  "x": 255,
+                  "y": 255
+                }
+              ],
+              "blue": [
+                {
+                  "x": 0,
+                  "y": 0
+                },
+                {
+                  "x": 255,
+                  "y": 255
+                }
+              ]
+            },
+            "parametricCurve": {
+              "luma": {
+                "darks": 0,
+                "shadows": 0,
+                "highlights": 0,
+                "lights": 0,
+                "whiteLevel": 0,
+                "blackLevel": 0,
+                "split1": 25,
+                "split2": 50,
+                "split3": 75
+              },
+              "red": {
+                "darks": 0,
+                "shadows": 0,
+                "highlights": 0,
+                "lights": 0,
+                "whiteLevel": 0,
+                "blackLevel": 0,
+                "split1": 25,
+                "split2": 50,
+                "split3": 75
+              },
+              "green": {
+                "darks": 0,
+                "shadows": 0,
+                "highlights": 0,
+                "lights": 0,
+                "whiteLevel": 0,
+                "blackLevel": 0,
+                "split1": 25,
+                "split2": 50,
+                "split3": 75
+              },
+              "blue": {
+                "darks": 0,
+                "shadows": 0,
+                "highlights": 0,
+                "lights": 0,
+                "whiteLevel": 0,
+                "blackLevel": 0,
+                "split1": 25,
+                "split2": 50,
+                "split3": 75
+              }
+            },
+            "saturation": 0,
+            "vibrance": 0,
+            "hue": 0,
+            "colorGrading": {
+              "balance": 0,
+              "blending": 50,
+              "global": {
+                "hue": 0,
+                "saturation": 0,
+                "luminance": 0
+              },
+              "highlights": {
+                "hue": 0,
+                "saturation": 0,
+                "luminance": 0
+              },
+              "midtones": {
+                "hue": 0,
+                "saturation": 0,
+                "luminance": 0
+              },
+              "shadows": {
+                "hue": 0,
+                "saturation": 0,
+                "luminance": 0
+              }
+            },
+            "hsl": {
+              "reds": {
+                "hue": 0,
+                "saturation": 0,
+                "luminance": 0
+              },
+              "oranges": {
+                "hue": 0,
+                "saturation": 0,
+                "luminance": 0
+              },
+              "yellows": {
+                "hue": 0,
+                "saturation": 0,
+                "luminance": 0
+              },
+              "greens": {
+                "hue": 0,
+                "saturation": 0,
+                "luminance": 0
+              },
+              "aquas": {
+                "hue": 0,
+                "saturation": 0,
+                "luminance": 0
+              },
+              "blues": {
+                "hue": 0,
+                "saturation": 0,
+                "luminance": 0
+              },
+              "purples": {
+                "hue": 0,
+                "saturation": 0,
+                "luminance": 0
+              },
+              "magentas": {
+                "hue": 0,
+                "saturation": 0,
+                "luminance": 0
+              }
+            },
+            "colorCalibration": {
+              "shadowsTint": 0,
+              "redHue": 0,
+              "redSaturation": 0,
+              "greenHue": 0,
+              "greenSaturation": 0,
+              "blueHue": 0,
+              "blueSaturation": 0
+            },
+            "monochromeEnabled": true,
+            "monochromeFilm": "neutral",
+            "monochromeFilterHue": 0,
+            "monochromeFilterStrength": 0,
+            "monochromeMix": {
+              "reds": 0,
+              "oranges": 0,
+              "yellows": 0,
+              "greens": 0,
+              "aquas": 0,
+              "blues": 0,
+              "purples": 0,
+              "magentas": 0
+            },
+            "monochromeToning": {
+              "balance": 0,
+              "highlightHue": 40,
+              "highlightSaturation": 0,
+              "shadowHue": 220,
+              "shadowSaturation": 0
+            },
+            "clarity": 6,
+            "structure": 9,
+            "dehaze": 0,
+            "sharpness": 0,
+            "sharpnessThreshold": 20,
+            "lumaNoiseReduction": 0,
+            "colorNoiseReduction": 0,
+            "glowAmount": 3,
+            "halationAmount": 0,
+            "flareAmount": 0,
+            "grainAmount": 34,
+            "grainSize": 41,
+            "grainRoughness": 52,
+            "vignetteAmount": 0,
+            "vignetteFeather": 50,
+            "vignetteMidpoint": 50,
+            "vignetteRoundness": 0,
+            "vignetteCenterX": 0.5,
+            "vignetteCenterY": 0.5,
+            "lutIntensity": 100,
+            "lutName": null,
+            "lutPath": null,
+            "lutSize": 0,
+            "lutIsSceneReferred": false
+          },
+          "includeMasks": false,
+          "includeCropTransform": false,
+          "presetType": "style"
+        },
+        {
+          "id": "52f1248b-50cd-597d-b4df-4d082523ae1a",
+          "name": "Fujifilm Neopan 1600 Super Presto",
+          "adjustments": {
+            "toneMapper": "agx",
+            "contrast": 0,
+            "highlights": 0,
+            "shadows": 0,
+            "whites": 0,
+            "blacks": 0,
+            "brightness": 0,
+            "curveMode": "point",
+            "curves": {
+              "luma": [
+                {
+                  "x": 0.0,
+                  "y": 4.5
+                },
+                {
+                  "x": 12.0,
+                  "y": 5.2
+                },
+                {
+                  "x": 26.0,
+                  "y": 8.0
+                },
+                {
+                  "x": 46.0,
+                  "y": 19.4
+                },
+                {
+                  "x": 72.0,
+                  "y": 51.7
+                },
+                {
+                  "x": 102.0,
+                  "y": 95.6
+                },
+                {
+                  "x": 134.0,
+                  "y": 142.9
+                },
+                {
+                  "x": 166.0,
+                  "y": 188.5
+                },
+                {
+                  "x": 194.0,
+                  "y": 220.7
+                },
+                {
+                  "x": 214.0,
+                  "y": 236.9
+                },
+                {
+                  "x": 236.0,
+                  "y": 247.3
+                },
+                {
+                  "x": 255.0,
+                  "y": 251.5
+                }
+              ],
+              "red": [
+                {
+                  "x": 0,
+                  "y": 0
+                },
+                {
+                  "x": 255,
+                  "y": 255
+                }
+              ],
+              "green": [
+                {
+                  "x": 0,
+                  "y": 0
+                },
+                {
+                  "x": 255,
+                  "y": 255
+                }
+              ],
+              "blue": [
+                {
+                  "x": 0,
+                  "y": 0
+                },
+                {
+                  "x": 255,
+                  "y": 255
+                }
+              ]
+            },
+            "pointCurves": {
+              "luma": [
+                {
+                  "x": 0.0,
+                  "y": 4.5
+                },
+                {
+                  "x": 12.0,
+                  "y": 5.2
+                },
+                {
+                  "x": 26.0,
+                  "y": 8.0
+                },
+                {
+                  "x": 46.0,
+                  "y": 19.4
+                },
+                {
+                  "x": 72.0,
+                  "y": 51.7
+                },
+                {
+                  "x": 102.0,
+                  "y": 95.6
+                },
+                {
+                  "x": 134.0,
+                  "y": 142.9
+                },
+                {
+                  "x": 166.0,
+                  "y": 188.5
+                },
+                {
+                  "x": 194.0,
+                  "y": 220.7
+                },
+                {
+                  "x": 214.0,
+                  "y": 236.9
+                },
+                {
+                  "x": 236.0,
+                  "y": 247.3
+                },
+                {
+                  "x": 255.0,
+                  "y": 251.5
+                }
+              ],
+              "red": [
+                {
+                  "x": 0,
+                  "y": 0
+                },
+                {
+                  "x": 255,
+                  "y": 255
+                }
+              ],
+              "green": [
+                {
+                  "x": 0,
+                  "y": 0
+                },
+                {
+                  "x": 255,
+                  "y": 255
+                }
+              ],
+              "blue": [
+                {
+                  "x": 0,
+                  "y": 0
+                },
+                {
+                  "x": 255,
+                  "y": 255
+                }
+              ]
+            },
+            "parametricCurve": {
+              "luma": {
+                "darks": 0,
+                "shadows": 0,
+                "highlights": 0,
+                "lights": 0,
+                "whiteLevel": 0,
+                "blackLevel": 0,
+                "split1": 25,
+                "split2": 50,
+                "split3": 75
+              },
+              "red": {
+                "darks": 0,
+                "shadows": 0,
+                "highlights": 0,
+                "lights": 0,
+                "whiteLevel": 0,
+                "blackLevel": 0,
+                "split1": 25,
+                "split2": 50,
+                "split3": 75
+              },
+              "green": {
+                "darks": 0,
+                "shadows": 0,
+                "highlights": 0,
+                "lights": 0,
+                "whiteLevel": 0,
+                "blackLevel": 0,
+                "split1": 25,
+                "split2": 50,
+                "split3": 75
+              },
+              "blue": {
+                "darks": 0,
+                "shadows": 0,
+                "highlights": 0,
+                "lights": 0,
+                "whiteLevel": 0,
+                "blackLevel": 0,
+                "split1": 25,
+                "split2": 50,
+                "split3": 75
+              }
+            },
+            "saturation": 0,
+            "vibrance": 0,
+            "hue": 0,
+            "colorGrading": {
+              "balance": 0,
+              "blending": 50,
+              "global": {
+                "hue": 0,
+                "saturation": 0,
+                "luminance": 0
+              },
+              "highlights": {
+                "hue": 0,
+                "saturation": 0,
+                "luminance": 0
+              },
+              "midtones": {
+                "hue": 0,
+                "saturation": 0,
+                "luminance": 0
+              },
+              "shadows": {
+                "hue": 0,
+                "saturation": 0,
+                "luminance": 0
+              }
+            },
+            "hsl": {
+              "reds": {
+                "hue": 0,
+                "saturation": 0,
+                "luminance": 0
+              },
+              "oranges": {
+                "hue": 0,
+                "saturation": 0,
+                "luminance": 0
+              },
+              "yellows": {
+                "hue": 0,
+                "saturation": 0,
+                "luminance": 0
+              },
+              "greens": {
+                "hue": 0,
+                "saturation": 0,
+                "luminance": 0
+              },
+              "aquas": {
+                "hue": 0,
+                "saturation": 0,
+                "luminance": 0
+              },
+              "blues": {
+                "hue": 0,
+                "saturation": 0,
+                "luminance": 0
+              },
+              "purples": {
+                "hue": 0,
+                "saturation": 0,
+                "luminance": 0
+              },
+              "magentas": {
+                "hue": 0,
+                "saturation": 0,
+                "luminance": 0
+              }
+            },
+            "colorCalibration": {
+              "shadowsTint": 0,
+              "redHue": 0,
+              "redSaturation": 0,
+              "greenHue": 0,
+              "greenSaturation": 0,
+              "blueHue": 0,
+              "blueSaturation": 0
+            },
+            "monochromeEnabled": true,
+            "monochromeFilm": "neutral",
+            "monochromeFilterHue": 0,
+            "monochromeFilterStrength": 0,
+            "monochromeMix": {
+              "reds": 0,
+              "oranges": 0,
+              "yellows": 0,
+              "greens": 0,
+              "aquas": 0,
+              "blues": 0,
+              "purples": 0,
+              "magentas": 0
+            },
+            "monochromeToning": {
+              "balance": 0,
+              "highlightHue": 40,
+              "highlightSaturation": 0,
+              "shadowHue": 220,
+              "shadowSaturation": 0
+            },
+            "clarity": 6,
+            "structure": 8,
+            "dehaze": 0,
+            "sharpness": 0,
+            "sharpnessThreshold": 20,
+            "lumaNoiseReduction": 0,
+            "colorNoiseReduction": 0,
+            "glowAmount": 5,
+            "halationAmount": 0,
+            "flareAmount": 0,
+            "grainAmount": 44,
+            "grainSize": 47,
+            "grainRoughness": 64,
+            "vignetteAmount": 0,
+            "vignetteFeather": 50,
+            "vignetteMidpoint": 50,
+            "vignetteRoundness": 0,
+            "vignetteCenterX": 0.5,
+            "vignetteCenterY": 0.5,
+            "lutIntensity": 100,
+            "lutName": null,
+            "lutPath": null,
+            "lutSize": 0,
+            "lutIsSceneReferred": false
+          },
+          "includeMasks": false,
+          "includeCropTransform": false,
+          "presetType": "style"
+        },
+        {
+          "id": "6e7489ad-5ceb-5ec0-8d89-f1ca19d884db",
+          "name": "Agfa APX 25",
+          "adjustments": {
+            "toneMapper": "agx",
+            "contrast": 0,
+            "highlights": 0,
+            "shadows": 0,
+            "whites": 0,
+            "blacks": 0,
+            "brightness": 0,
+            "curveMode": "point",
+            "curves": {
+              "luma": [
+                {
+                  "x": 0.0,
+                  "y": 2.0
+                },
+                {
+                  "x": 12.0,
+                  "y": 6.3
+                },
+                {
+                  "x": 26.0,
+                  "y": 12.9
+                },
+                {
+                  "x": 46.0,
+                  "y": 27.1
+                },
+                {
+                  "x": 72.0,
+                  "y": 52.2
+                },
+                {
+                  "x": 102.0,
+                  "y": 89.9
+                },
+                {
+                  "x": 134.0,
+                  "y": 142.9
+                },
+                {
+                  "x": 166.0,
+                  "y": 204.2
+                },
+                {
+                  "x": 194.0,
+                  "y": 240.8
+                },
+                {
+                  "x": 214.0,
+                  "y": 250.5
+                },
+                {
+                  "x": 236.0,
+                  "y": 253.6
+                },
+                {
+                  "x": 255.0,
+                  "y": 254.5
+                }
+              ],
+              "red": [
+                {
+                  "x": 0,
+                  "y": 0
+                },
+                {
+                  "x": 255,
+                  "y": 255
+                }
+              ],
+              "green": [
+                {
+                  "x": 0,
+                  "y": 0
+                },
+                {
+                  "x": 255,
+                  "y": 255
+                }
+              ],
+              "blue": [
+                {
+                  "x": 0,
+                  "y": 0
+                },
+                {
+                  "x": 255,
+                  "y": 255
+                }
+              ]
+            },
+            "pointCurves": {
+              "luma": [
+                {
+                  "x": 0.0,
+                  "y": 2.0
+                },
+                {
+                  "x": 12.0,
+                  "y": 6.3
+                },
+                {
+                  "x": 26.0,
+                  "y": 12.9
+                },
+                {
+                  "x": 46.0,
+                  "y": 27.1
+                },
+                {
+                  "x": 72.0,
+                  "y": 52.2
+                },
+                {
+                  "x": 102.0,
+                  "y": 89.9
+                },
+                {
+                  "x": 134.0,
+                  "y": 142.9
+                },
+                {
+                  "x": 166.0,
+                  "y": 204.2
+                },
+                {
+                  "x": 194.0,
+                  "y": 240.8
+                },
+                {
+                  "x": 214.0,
+                  "y": 250.5
+                },
+                {
+                  "x": 236.0,
+                  "y": 253.6
+                },
+                {
+                  "x": 255.0,
+                  "y": 254.5
+                }
+              ],
+              "red": [
+                {
+                  "x": 0,
+                  "y": 0
+                },
+                {
+                  "x": 255,
+                  "y": 255
+                }
+              ],
+              "green": [
+                {
+                  "x": 0,
+                  "y": 0
+                },
+                {
+                  "x": 255,
+                  "y": 255
+                }
+              ],
+              "blue": [
+                {
+                  "x": 0,
+                  "y": 0
+                },
+                {
+                  "x": 255,
+                  "y": 255
+                }
+              ]
+            },
+            "parametricCurve": {
+              "luma": {
+                "darks": 0,
+                "shadows": 0,
+                "highlights": 0,
+                "lights": 0,
+                "whiteLevel": 0,
+                "blackLevel": 0,
+                "split1": 25,
+                "split2": 50,
+                "split3": 75
+              },
+              "red": {
+                "darks": 0,
+                "shadows": 0,
+                "highlights": 0,
+                "lights": 0,
+                "whiteLevel": 0,
+                "blackLevel": 0,
+                "split1": 25,
+                "split2": 50,
+                "split3": 75
+              },
+              "green": {
+                "darks": 0,
+                "shadows": 0,
+                "highlights": 0,
+                "lights": 0,
+                "whiteLevel": 0,
+                "blackLevel": 0,
+                "split1": 25,
+                "split2": 50,
+                "split3": 75
+              },
+              "blue": {
+                "darks": 0,
+                "shadows": 0,
+                "highlights": 0,
+                "lights": 0,
+                "whiteLevel": 0,
+                "blackLevel": 0,
+                "split1": 25,
+                "split2": 50,
+                "split3": 75
+              }
+            },
+            "saturation": 0,
+            "vibrance": 0,
+            "hue": 0,
+            "colorGrading": {
+              "balance": 0,
+              "blending": 50,
+              "global": {
+                "hue": 0,
+                "saturation": 0,
+                "luminance": 0
+              },
+              "highlights": {
+                "hue": 0,
+                "saturation": 0,
+                "luminance": 0
+              },
+              "midtones": {
+                "hue": 0,
+                "saturation": 0,
+                "luminance": 0
+              },
+              "shadows": {
+                "hue": 0,
+                "saturation": 0,
+                "luminance": 0
+              }
+            },
+            "hsl": {
+              "reds": {
+                "hue": 0,
+                "saturation": 0,
+                "luminance": 0
+              },
+              "oranges": {
+                "hue": 0,
+                "saturation": 0,
+                "luminance": 0
+              },
+              "yellows": {
+                "hue": 0,
+                "saturation": 0,
+                "luminance": 0
+              },
+              "greens": {
+                "hue": 0,
+                "saturation": 0,
+                "luminance": 0
+              },
+              "aquas": {
+                "hue": 0,
+                "saturation": 0,
+                "luminance": 0
+              },
+              "blues": {
+                "hue": 0,
+                "saturation": 0,
+                "luminance": 0
+              },
+              "purples": {
+                "hue": 0,
+                "saturation": 0,
+                "luminance": 0
+              },
+              "magentas": {
+                "hue": 0,
+                "saturation": 0,
+                "luminance": 0
+              }
+            },
+            "colorCalibration": {
+              "shadowsTint": 0,
+              "redHue": 0,
+              "redSaturation": 0,
+              "greenHue": 0,
+              "greenSaturation": 0,
+              "blueHue": 0,
+              "blueSaturation": 0
+            },
+            "monochromeEnabled": true,
+            "monochromeFilm": "neutral",
+            "monochromeFilterHue": 0,
+            "monochromeFilterStrength": 0,
+            "monochromeMix": {
+              "reds": 0,
+              "oranges": 0,
+              "yellows": 0,
+              "greens": 0,
+              "aquas": 0,
+              "blues": 0,
+              "purples": 0,
+              "magentas": 0
+            },
+            "monochromeToning": {
+              "balance": 0,
+              "highlightHue": 40,
+              "highlightSaturation": 0,
+              "shadowHue": 220,
+              "shadowSaturation": 0
+            },
+            "clarity": 8,
+            "structure": 12,
+            "dehaze": 0,
+            "sharpness": 0,
+            "sharpnessThreshold": 20,
+            "lumaNoiseReduction": 0,
+            "colorNoiseReduction": 0,
+            "glowAmount": 1,
+            "halationAmount": 0,
+            "flareAmount": 0,
+            "grainAmount": 14,
+            "grainSize": 26,
+            "grainRoughness": 30,
+            "vignetteAmount": 0,
+            "vignetteFeather": 50,
+            "vignetteMidpoint": 50,
+            "vignetteRoundness": 0,
+            "vignetteCenterX": 0.5,
+            "vignetteCenterY": 0.5,
+            "lutIntensity": 100,
+            "lutName": null,
+            "lutPath": null,
+            "lutSize": 0,
+            "lutIsSceneReferred": false
+          },
+          "includeMasks": false,
+          "includeCropTransform": false,
+          "presetType": "style"
+        },
+        {
+          "id": "00dc0296-80ab-538c-98de-e6861996b360",
+          "name": "Agfa APX 100",
+          "adjustments": {
+            "toneMapper": "agx",
+            "contrast": 0,
+            "highlights": 0,
+            "shadows": 0,
+            "whites": 0,
+            "blacks": 0,
+            "brightness": 0,
+            "curveMode": "point",
+            "curves": {
+              "luma": [
+                {
+                  "x": 0.0,
+                  "y": 3.5
+                },
+                {
+                  "x": 12.0,
+                  "y": 9.1
+                },
+                {
+                  "x": 26.0,
+                  "y": 17.4
+                },
+                {
+                  "x": 46.0,
+                  "y": 32.7
+                },
+                {
+                  "x": 72.0,
+                  "y": 55.0
+                },
+                {
+                  "x": 102.0,
+                  "y": 90.1
+                },
+                {
+                  "x": 134.0,
+                  "y": 138.4
+                },
+                {
+                  "x": 166.0,
+                  "y": 192.9
+                },
+                {
+                  "x": 194.0,
+                  "y": 229.6
+                },
+                {
+                  "x": 214.0,
+                  "y": 245.9
+                },
+                {
+                  "x": 236.0,
+                  "y": 251.8
+                },
+                {
+                  "x": 255.0,
+                  "y": 253.5
+                }
+              ],
+              "red": [
+                {
+                  "x": 0,
+                  "y": 0
+                },
+                {
+                  "x": 255,
+                  "y": 255
+                }
+              ],
+              "green": [
+                {
+                  "x": 0,
+                  "y": 0
+                },
+                {
+                  "x": 255,
+                  "y": 255
+                }
+              ],
+              "blue": [
+                {
+                  "x": 0,
+                  "y": 0
+                },
+                {
+                  "x": 255,
+                  "y": 255
+                }
+              ]
+            },
+            "pointCurves": {
+              "luma": [
+                {
+                  "x": 0.0,
+                  "y": 3.5
+                },
+                {
+                  "x": 12.0,
+                  "y": 9.1
+                },
+                {
+                  "x": 26.0,
+                  "y": 17.4
+                },
+                {
+                  "x": 46.0,
+                  "y": 32.7
+                },
+                {
+                  "x": 72.0,
+                  "y": 55.0
+                },
+                {
+                  "x": 102.0,
+                  "y": 90.1
+                },
+                {
+                  "x": 134.0,
+                  "y": 138.4
+                },
+                {
+                  "x": 166.0,
+                  "y": 192.9
+                },
+                {
+                  "x": 194.0,
+                  "y": 229.6
+                },
+                {
+                  "x": 214.0,
+                  "y": 245.9
+                },
+                {
+                  "x": 236.0,
+                  "y": 251.8
+                },
+                {
+                  "x": 255.0,
+                  "y": 253.5
+                }
+              ],
+              "red": [
+                {
+                  "x": 0,
+                  "y": 0
+                },
+                {
+                  "x": 255,
+                  "y": 255
+                }
+              ],
+              "green": [
+                {
+                  "x": 0,
+                  "y": 0
+                },
+                {
+                  "x": 255,
+                  "y": 255
+                }
+              ],
+              "blue": [
+                {
+                  "x": 0,
+                  "y": 0
+                },
+                {
+                  "x": 255,
+                  "y": 255
+                }
+              ]
+            },
+            "parametricCurve": {
+              "luma": {
+                "darks": 0,
+                "shadows": 0,
+                "highlights": 0,
+                "lights": 0,
+                "whiteLevel": 0,
+                "blackLevel": 0,
+                "split1": 25,
+                "split2": 50,
+                "split3": 75
+              },
+              "red": {
+                "darks": 0,
+                "shadows": 0,
+                "highlights": 0,
+                "lights": 0,
+                "whiteLevel": 0,
+                "blackLevel": 0,
+                "split1": 25,
+                "split2": 50,
+                "split3": 75
+              },
+              "green": {
+                "darks": 0,
+                "shadows": 0,
+                "highlights": 0,
+                "lights": 0,
+                "whiteLevel": 0,
+                "blackLevel": 0,
+                "split1": 25,
+                "split2": 50,
+                "split3": 75
+              },
+              "blue": {
+                "darks": 0,
+                "shadows": 0,
+                "highlights": 0,
+                "lights": 0,
+                "whiteLevel": 0,
+                "blackLevel": 0,
+                "split1": 25,
+                "split2": 50,
+                "split3": 75
+              }
+            },
+            "saturation": 0,
+            "vibrance": 0,
+            "hue": 0,
+            "colorGrading": {
+              "balance": 0,
+              "blending": 50,
+              "global": {
+                "hue": 0,
+                "saturation": 0,
+                "luminance": 0
+              },
+              "highlights": {
+                "hue": 0,
+                "saturation": 0,
+                "luminance": 0
+              },
+              "midtones": {
+                "hue": 0,
+                "saturation": 0,
+                "luminance": 0
+              },
+              "shadows": {
+                "hue": 0,
+                "saturation": 0,
+                "luminance": 0
+              }
+            },
+            "hsl": {
+              "reds": {
+                "hue": 0,
+                "saturation": 0,
+                "luminance": 0
+              },
+              "oranges": {
+                "hue": 0,
+                "saturation": 0,
+                "luminance": 0
+              },
+              "yellows": {
+                "hue": 0,
+                "saturation": 0,
+                "luminance": 0
+              },
+              "greens": {
+                "hue": 0,
+                "saturation": 0,
+                "luminance": 0
+              },
+              "aquas": {
+                "hue": 0,
+                "saturation": 0,
+                "luminance": 0
+              },
+              "blues": {
+                "hue": 0,
+                "saturation": 0,
+                "luminance": 0
+              },
+              "purples": {
+                "hue": 0,
+                "saturation": 0,
+                "luminance": 0
+              },
+              "magentas": {
+                "hue": 0,
+                "saturation": 0,
+                "luminance": 0
+              }
+            },
+            "colorCalibration": {
+              "shadowsTint": 0,
+              "redHue": 0,
+              "redSaturation": 0,
+              "greenHue": 0,
+              "greenSaturation": 0,
+              "blueHue": 0,
+              "blueSaturation": 0
+            },
+            "monochromeEnabled": true,
+            "monochromeFilm": "neutral",
+            "monochromeFilterHue": 0,
+            "monochromeFilterStrength": 0,
+            "monochromeMix": {
+              "reds": 0,
+              "oranges": 0,
+              "yellows": 0,
+              "greens": 0,
+              "aquas": 0,
+              "blues": 0,
+              "purples": 0,
+              "magentas": 0
+            },
+            "monochromeToning": {
+              "balance": 0,
+              "highlightHue": 40,
+              "highlightSaturation": 0,
+              "shadowHue": 220,
+              "shadowSaturation": 0
+            },
+            "clarity": 5,
+            "structure": 9,
+            "dehaze": 0,
+            "sharpness": 0,
+            "sharpnessThreshold": 20,
+            "lumaNoiseReduction": 0,
+            "colorNoiseReduction": 0,
+            "glowAmount": 2,
+            "halationAmount": 0,
+            "flareAmount": 0,
+            "grainAmount": 25,
+            "grainSize": 36,
+            "grainRoughness": 46,
+            "vignetteAmount": 0,
+            "vignetteFeather": 50,
+            "vignetteMidpoint": 50,
+            "vignetteRoundness": 0,
+            "vignetteCenterX": 0.5,
+            "vignetteCenterY": 0.5,
+            "lutIntensity": 100,
+            "lutName": null,
+            "lutPath": null,
+            "lutSize": 0,
+            "lutIsSceneReferred": false
+          },
+          "includeMasks": false,
+          "includeCropTransform": false,
+          "presetType": "style"
+        },
+        {
+          "id": "4eb06a78-fdd7-5062-a5bb-c21b6e47c773",
+          "name": "Agfa Scala 200x",
+          "adjustments": {
+            "toneMapper": "agx",
+            "contrast": 0,
+            "highlights": 0,
+            "shadows": 0,
+            "whites": 0,
+            "blacks": 0,
+            "brightness": 0,
+            "curveMode": "point",
+            "curves": {
+              "luma": [
+                {
+                  "x": 0.0,
+                  "y": 1.0
+                },
+                {
+                  "x": 12.0,
+                  "y": 1.4
+                },
+                {
+                  "x": 26.0,
+                  "y": 3.8
+                },
+                {
+                  "x": 46.0,
+                  "y": 16.7
+                },
+                {
+                  "x": 72.0,
+                  "y": 43.2
+                },
+                {
+                  "x": 102.0,
+                  "y": 90.5
+                },
+                {
+                  "x": 134.0,
+                  "y": 145.7
+                },
+                {
+                  "x": 166.0,
+                  "y": 196.5
+                },
+                {
+                  "x": 194.0,
+                  "y": 230.9
+                },
+                {
+                  "x": 214.0,
+                  "y": 242.6
+                },
+                {
+                  "x": 236.0,
+                  "y": 250.5
+                },
+                {
+                  "x": 255.0,
+                  "y": 255.0
+                }
+              ],
+              "red": [
+                {
+                  "x": 0,
+                  "y": 0
+                },
+                {
+                  "x": 255,
+                  "y": 255
+                }
+              ],
+              "green": [
+                {
+                  "x": 0,
+                  "y": 0
+                },
+                {
+                  "x": 255,
+                  "y": 255
+                }
+              ],
+              "blue": [
+                {
+                  "x": 0,
+                  "y": 0
+                },
+                {
+                  "x": 255,
+                  "y": 255
+                }
+              ]
+            },
+            "pointCurves": {
+              "luma": [
+                {
+                  "x": 0.0,
+                  "y": 1.0
+                },
+                {
+                  "x": 12.0,
+                  "y": 1.4
+                },
+                {
+                  "x": 26.0,
+                  "y": 3.8
+                },
+                {
+                  "x": 46.0,
+                  "y": 16.7
+                },
+                {
+                  "x": 72.0,
+                  "y": 43.2
+                },
+                {
+                  "x": 102.0,
+                  "y": 90.5
+                },
+                {
+                  "x": 134.0,
+                  "y": 145.7
+                },
+                {
+                  "x": 166.0,
+                  "y": 196.5
+                },
+                {
+                  "x": 194.0,
+                  "y": 230.9
+                },
+                {
+                  "x": 214.0,
+                  "y": 242.6
+                },
+                {
+                  "x": 236.0,
+                  "y": 250.5
+                },
+                {
+                  "x": 255.0,
+                  "y": 255.0
+                }
+              ],
+              "red": [
+                {
+                  "x": 0,
+                  "y": 0
+                },
+                {
+                  "x": 255,
+                  "y": 255
+                }
+              ],
+              "green": [
+                {
+                  "x": 0,
+                  "y": 0
+                },
+                {
+                  "x": 255,
+                  "y": 255
+                }
+              ],
+              "blue": [
+                {
+                  "x": 0,
+                  "y": 0
+                },
+                {
+                  "x": 255,
+                  "y": 255
+                }
+              ]
+            },
+            "parametricCurve": {
+              "luma": {
+                "darks": 0,
+                "shadows": 0,
+                "highlights": 0,
+                "lights": 0,
+                "whiteLevel": 0,
+                "blackLevel": 0,
+                "split1": 25,
+                "split2": 50,
+                "split3": 75
+              },
+              "red": {
+                "darks": 0,
+                "shadows": 0,
+                "highlights": 0,
+                "lights": 0,
+                "whiteLevel": 0,
+                "blackLevel": 0,
+                "split1": 25,
+                "split2": 50,
+                "split3": 75
+              },
+              "green": {
+                "darks": 0,
+                "shadows": 0,
+                "highlights": 0,
+                "lights": 0,
+                "whiteLevel": 0,
+                "blackLevel": 0,
+                "split1": 25,
+                "split2": 50,
+                "split3": 75
+              },
+              "blue": {
+                "darks": 0,
+                "shadows": 0,
+                "highlights": 0,
+                "lights": 0,
+                "whiteLevel": 0,
+                "blackLevel": 0,
+                "split1": 25,
+                "split2": 50,
+                "split3": 75
+              }
+            },
+            "saturation": 0,
+            "vibrance": 0,
+            "hue": 0,
+            "colorGrading": {
+              "balance": 0,
+              "blending": 50,
+              "global": {
+                "hue": 0,
+                "saturation": 0,
+                "luminance": 0
+              },
+              "highlights": {
+                "hue": 0,
+                "saturation": 0,
+                "luminance": 0
+              },
+              "midtones": {
+                "hue": 0,
+                "saturation": 0,
+                "luminance": 0
+              },
+              "shadows": {
+                "hue": 0,
+                "saturation": 0,
+                "luminance": 0
+              }
+            },
+            "hsl": {
+              "reds": {
+                "hue": 0,
+                "saturation": 0,
+                "luminance": 0
+              },
+              "oranges": {
+                "hue": 0,
+                "saturation": 0,
+                "luminance": 0
+              },
+              "yellows": {
+                "hue": 0,
+                "saturation": 0,
+                "luminance": 0
+              },
+              "greens": {
+                "hue": 0,
+                "saturation": 0,
+                "luminance": 0
+              },
+              "aquas": {
+                "hue": 0,
+                "saturation": 0,
+                "luminance": 0
+              },
+              "blues": {
+                "hue": 0,
+                "saturation": 0,
+                "luminance": 0
+              },
+              "purples": {
+                "hue": 0,
+                "saturation": 0,
+                "luminance": 0
+              },
+              "magentas": {
+                "hue": 0,
+                "saturation": 0,
+                "luminance": 0
+              }
+            },
+            "colorCalibration": {
+              "shadowsTint": 0,
+              "redHue": 0,
+              "redSaturation": 0,
+              "greenHue": 0,
+              "greenSaturation": 0,
+              "blueHue": 0,
+              "blueSaturation": 0
+            },
+            "monochromeEnabled": true,
+            "monochromeFilm": "neutral",
+            "monochromeFilterHue": 0,
+            "monochromeFilterStrength": 0,
+            "monochromeMix": {
+              "reds": 0,
+              "oranges": 0,
+              "yellows": 0,
+              "greens": 0,
+              "aquas": 0,
+              "blues": 0,
+              "purples": 0,
+              "magentas": 0
+            },
+            "monochromeToning": {
+              "balance": 0,
+              "highlightHue": 40,
+              "highlightSaturation": 0,
+              "shadowHue": 220,
+              "shadowSaturation": 0
+            },
+            "clarity": 8,
+            "structure": 10,
+            "dehaze": 0,
+            "sharpness": 0,
+            "sharpnessThreshold": 20,
+            "lumaNoiseReduction": 0,
+            "colorNoiseReduction": 0,
+            "glowAmount": 2,
+            "halationAmount": 0,
+            "flareAmount": 0,
+            "grainAmount": 29,
+            "grainSize": 38,
+            "grainRoughness": 42,
+            "vignetteAmount": 0,
+            "vignetteFeather": 50,
+            "vignetteMidpoint": 50,
+            "vignetteRoundness": 0,
+            "vignetteCenterX": 0.5,
+            "vignetteCenterY": 0.5,
+            "lutIntensity": 100,
+            "lutName": null,
+            "lutPath": null,
+            "lutSize": 0,
+            "lutIsSceneReferred": false
+          },
+          "includeMasks": false,
+          "includeCropTransform": false,
+          "presetType": "style"
+        },
+        {
+          "id": "226072c9-4d78-582e-bc60-9f1e150c2e3b",
+          "name": "Kodak Technical Pan 2415",
+          "adjustments": {
+            "toneMapper": "agx",
+            "contrast": 0,
+            "highlights": 0,
+            "shadows": 0,
+            "whites": 0,
+            "blacks": 0,
+            "brightness": 0,
+            "curveMode": "point",
+            "curves": {
+              "luma": [
+                {
+                  "x": 0.0,
+                  "y": 2.0
+                },
+                {
+                  "x": 12.0,
+                  "y": 4.5
+                },
+                {
+                  "x": 26.0,
+                  "y": 10.7
+                },
+                {
+                  "x": 46.0,
+                  "y": 26.6
+                },
+                {
+                  "x": 72.0,
+                  "y": 58.2
+                },
+                {
+                  "x": 102.0,
+                  "y": 102.0
+                },
+                {
+                  "x": 134.0,
+                  "y": 146.1
+                },
+                {
+                  "x": 166.0,
+                  "y": 193.3
+                },
+                {
+                  "x": 194.0,
+                  "y": 228.0
+                },
+                {
+                  "x": 214.0,
+                  "y": 243.7
+                },
+                {
+                  "x": 236.0,
+                  "y": 251.8
+                },
+                {
+                  "x": 255.0,
+                  "y": 254.5
+                }
+              ],
+              "red": [
+                {
+                  "x": 0,
+                  "y": 0
+                },
+                {
+                  "x": 255,
+                  "y": 255
+                }
+              ],
+              "green": [
+                {
+                  "x": 0,
+                  "y": 0
+                },
+                {
+                  "x": 255,
+                  "y": 255
+                }
+              ],
+              "blue": [
+                {
+                  "x": 0,
+                  "y": 0
+                },
+                {
+                  "x": 255,
+                  "y": 255
+                }
+              ]
+            },
+            "pointCurves": {
+              "luma": [
+                {
+                  "x": 0.0,
+                  "y": 2.0
+                },
+                {
+                  "x": 12.0,
+                  "y": 4.5
+                },
+                {
+                  "x": 26.0,
+                  "y": 10.7
+                },
+                {
+                  "x": 46.0,
+                  "y": 26.6
+                },
+                {
+                  "x": 72.0,
+                  "y": 58.2
+                },
+                {
+                  "x": 102.0,
+                  "y": 102.0
+                },
+                {
+                  "x": 134.0,
+                  "y": 146.1
+                },
+                {
+                  "x": 166.0,
+                  "y": 193.3
+                },
+                {
+                  "x": 194.0,
+                  "y": 228.0
+                },
+                {
+                  "x": 214.0,
+                  "y": 243.7
+                },
+                {
+                  "x": 236.0,
+                  "y": 251.8
+                },
+                {
+                  "x": 255.0,
+                  "y": 254.5
+                }
+              ],
+              "red": [
+                {
+                  "x": 0,
+                  "y": 0
+                },
+                {
+                  "x": 255,
+                  "y": 255
+                }
+              ],
+              "green": [
+                {
+                  "x": 0,
+                  "y": 0
+                },
+                {
+                  "x": 255,
+                  "y": 255
+                }
+              ],
+              "blue": [
+                {
+                  "x": 0,
+                  "y": 0
+                },
+                {
+                  "x": 255,
+                  "y": 255
+                }
+              ]
+            },
+            "parametricCurve": {
+              "luma": {
+                "darks": 0,
+                "shadows": 0,
+                "highlights": 0,
+                "lights": 0,
+                "whiteLevel": 0,
+                "blackLevel": 0,
+                "split1": 25,
+                "split2": 50,
+                "split3": 75
+              },
+              "red": {
+                "darks": 0,
+                "shadows": 0,
+                "highlights": 0,
+                "lights": 0,
+                "whiteLevel": 0,
+                "blackLevel": 0,
+                "split1": 25,
+                "split2": 50,
+                "split3": 75
+              },
+              "green": {
+                "darks": 0,
+                "shadows": 0,
+                "highlights": 0,
+                "lights": 0,
+                "whiteLevel": 0,
+                "blackLevel": 0,
+                "split1": 25,
+                "split2": 50,
+                "split3": 75
+              },
+              "blue": {
+                "darks": 0,
+                "shadows": 0,
+                "highlights": 0,
+                "lights": 0,
+                "whiteLevel": 0,
+                "blackLevel": 0,
+                "split1": 25,
+                "split2": 50,
+                "split3": 75
+              }
+            },
+            "saturation": 0,
+            "vibrance": 0,
+            "hue": 0,
+            "colorGrading": {
+              "balance": 0,
+              "blending": 50,
+              "global": {
+                "hue": 0,
+                "saturation": 0,
+                "luminance": 0
+              },
+              "highlights": {
+                "hue": 0,
+                "saturation": 0,
+                "luminance": 0
+              },
+              "midtones": {
+                "hue": 0,
+                "saturation": 0,
+                "luminance": 0
+              },
+              "shadows": {
+                "hue": 0,
+                "saturation": 0,
+                "luminance": 0
+              }
+            },
+            "hsl": {
+              "reds": {
+                "hue": 0,
+                "saturation": 0,
+                "luminance": 0
+              },
+              "oranges": {
+                "hue": 0,
+                "saturation": 0,
+                "luminance": 0
+              },
+              "yellows": {
+                "hue": 0,
+                "saturation": 0,
+                "luminance": 0
+              },
+              "greens": {
+                "hue": 0,
+                "saturation": 0,
+                "luminance": 0
+              },
+              "aquas": {
+                "hue": 0,
+                "saturation": 0,
+                "luminance": 0
+              },
+              "blues": {
+                "hue": 0,
+                "saturation": 0,
+                "luminance": 0
+              },
+              "purples": {
+                "hue": 0,
+                "saturation": 0,
+                "luminance": 0
+              },
+              "magentas": {
+                "hue": 0,
+                "saturation": 0,
+                "luminance": 0
+              }
+            },
+            "colorCalibration": {
+              "shadowsTint": 0,
+              "redHue": 0,
+              "redSaturation": 0,
+              "greenHue": 0,
+              "greenSaturation": 0,
+              "blueHue": 0,
+              "blueSaturation": 0
+            },
+            "monochromeEnabled": true,
+            "monochromeFilm": "neutral",
+            "monochromeFilterHue": 0,
+            "monochromeFilterStrength": 0,
+            "monochromeMix": {
+              "reds": 0,
+              "oranges": 0,
+              "yellows": 0,
+              "greens": 0,
+              "aquas": 0,
+              "blues": 0,
+              "purples": 0,
+              "magentas": 0
+            },
+            "monochromeToning": {
+              "balance": 0,
+              "highlightHue": 40,
+              "highlightSaturation": 0,
+              "shadowHue": 220,
+              "shadowSaturation": 0
+            },
+            "clarity": 9,
+            "structure": 13,
+            "dehaze": 0,
+            "sharpness": 0,
+            "sharpnessThreshold": 20,
+            "lumaNoiseReduction": 0,
+            "colorNoiseReduction": 0,
+            "glowAmount": 0,
+            "halationAmount": 0,
+            "flareAmount": 0,
+            "grainAmount": 4,
+            "grainSize": 18,
+            "grainRoughness": 15,
+            "vignetteAmount": 0,
+            "vignetteFeather": 50,
+            "vignetteMidpoint": 50,
+            "vignetteRoundness": 0,
+            "vignetteCenterX": 0.5,
+            "vignetteCenterY": 0.5,
+            "lutIntensity": 100,
+            "lutName": null,
+            "lutPath": null,
+            "lutSize": 0,
+            "lutIsSceneReferred": false
+          },
+          "includeMasks": false,
+          "includeCropTransform": false,
+          "presetType": "style"
+        },
+        {
+          "id": "5a23fe82-62c0-5834-ad2c-1f7ffd662725",
+          "name": "Fomapan 400 Action",
+          "adjustments": {
+            "toneMapper": "agx",
+            "contrast": 0,
+            "highlights": 0,
+            "shadows": 0,
+            "whites": 0,
+            "blacks": 0,
+            "brightness": 0,
+            "curveMode": "point",
+            "curves": {
+              "luma": [
+                {
+                  "x": 0.0,
+                  "y": 4.5
+                },
+                {
+                  "x": 12.0,
+                  "y": 4.9
+                },
+                {
+                  "x": 26.0,
+                  "y": 5.8
+                },
+                {
+                  "x": 46.0,
+                  "y": 13.5
+                },
+                {
+                  "x": 72.0,
+                  "y": 52.1
+                },
+                {
+                  "x": 102.0,
+                  "y": 94.2
+                },
+                {
+                  "x": 134.0,
+                  "y": 146.3
+                },
+                {
+                  "x": 166.0,
+                  "y": 196.6
+                },
+                {
+                  "x": 194.0,
+                  "y": 224.6
+                },
+                {
+                  "x": 214.0,
+                  "y": 238.0
+                },
+                {
+                  "x": 236.0,
+                  "y": 246.9
+                },
+                {
+                  "x": 255.0,
+                  "y": 251.0
+                }
+              ],
+              "red": [
+                {
+                  "x": 0,
+                  "y": 0
+                },
+                {
+                  "x": 255,
+                  "y": 255
+                }
+              ],
+              "green": [
+                {
+                  "x": 0,
+                  "y": 0
+                },
+                {
+                  "x": 255,
+                  "y": 255
+                }
+              ],
+              "blue": [
+                {
+                  "x": 0,
+                  "y": 0
+                },
+                {
+                  "x": 255,
+                  "y": 255
+                }
+              ]
+            },
+            "pointCurves": {
+              "luma": [
+                {
+                  "x": 0.0,
+                  "y": 4.5
+                },
+                {
+                  "x": 12.0,
+                  "y": 4.9
+                },
+                {
+                  "x": 26.0,
+                  "y": 5.8
+                },
+                {
+                  "x": 46.0,
+                  "y": 13.5
+                },
+                {
+                  "x": 72.0,
+                  "y": 52.1
+                },
+                {
+                  "x": 102.0,
+                  "y": 94.2
+                },
+                {
+                  "x": 134.0,
+                  "y": 146.3
+                },
+                {
+                  "x": 166.0,
+                  "y": 196.6
+                },
+                {
+                  "x": 194.0,
+                  "y": 224.6
+                },
+                {
+                  "x": 214.0,
+                  "y": 238.0
+                },
+                {
+                  "x": 236.0,
+                  "y": 246.9
+                },
+                {
+                  "x": 255.0,
+                  "y": 251.0
+                }
+              ],
+              "red": [
+                {
+                  "x": 0,
+                  "y": 0
+                },
+                {
+                  "x": 255,
+                  "y": 255
+                }
+              ],
+              "green": [
+                {
+                  "x": 0,
+                  "y": 0
+                },
+                {
+                  "x": 255,
+                  "y": 255
+                }
+              ],
+              "blue": [
+                {
+                  "x": 0,
+                  "y": 0
+                },
+                {
+                  "x": 255,
+                  "y": 255
+                }
+              ]
+            },
+            "parametricCurve": {
+              "luma": {
+                "darks": 0,
+                "shadows": 0,
+                "highlights": 0,
+                "lights": 0,
+                "whiteLevel": 0,
+                "blackLevel": 0,
+                "split1": 25,
+                "split2": 50,
+                "split3": 75
+              },
+              "red": {
+                "darks": 0,
+                "shadows": 0,
+                "highlights": 0,
+                "lights": 0,
+                "whiteLevel": 0,
+                "blackLevel": 0,
+                "split1": 25,
+                "split2": 50,
+                "split3": 75
+              },
+              "green": {
+                "darks": 0,
+                "shadows": 0,
+                "highlights": 0,
+                "lights": 0,
+                "whiteLevel": 0,
+                "blackLevel": 0,
+                "split1": 25,
+                "split2": 50,
+                "split3": 75
+              },
+              "blue": {
+                "darks": 0,
+                "shadows": 0,
+                "highlights": 0,
+                "lights": 0,
+                "whiteLevel": 0,
+                "blackLevel": 0,
+                "split1": 25,
+                "split2": 50,
+                "split3": 75
+              }
+            },
+            "saturation": 0,
+            "vibrance": 0,
+            "hue": 0,
+            "colorGrading": {
+              "balance": 0,
+              "blending": 50,
+              "global": {
+                "hue": 0,
+                "saturation": 0,
+                "luminance": 0
+              },
+              "highlights": {
+                "hue": 0,
+                "saturation": 0,
+                "luminance": 0
+              },
+              "midtones": {
+                "hue": 0,
+                "saturation": 0,
+                "luminance": 0
+              },
+              "shadows": {
+                "hue": 0,
+                "saturation": 0,
+                "luminance": 0
+              }
+            },
+            "hsl": {
+              "reds": {
+                "hue": 0,
+                "saturation": 0,
+                "luminance": 0
+              },
+              "oranges": {
+                "hue": 0,
+                "saturation": 0,
+                "luminance": 0
+              },
+              "yellows": {
+                "hue": 0,
+                "saturation": 0,
+                "luminance": 0
+              },
+              "greens": {
+                "hue": 0,
+                "saturation": 0,
+                "luminance": 0
+              },
+              "aquas": {
+                "hue": 0,
+                "saturation": 0,
+                "luminance": 0
+              },
+              "blues": {
+                "hue": 0,
+                "saturation": 0,
+                "luminance": 0
+              },
+              "purples": {
+                "hue": 0,
+                "saturation": 0,
+                "luminance": 0
+              },
+              "magentas": {
+                "hue": 0,
+                "saturation": 0,
+                "luminance": 0
+              }
+            },
+            "colorCalibration": {
+              "shadowsTint": 0,
+              "redHue": 0,
+              "redSaturation": 0,
+              "greenHue": 0,
+              "greenSaturation": 0,
+              "blueHue": 0,
+              "blueSaturation": 0
+            },
+            "monochromeEnabled": true,
+            "monochromeFilm": "neutral",
+            "monochromeFilterHue": 0,
+            "monochromeFilterStrength": 0,
+            "monochromeMix": {
+              "reds": 0,
+              "oranges": 0,
+              "yellows": 0,
+              "greens": 0,
+              "aquas": 0,
+              "blues": 0,
+              "purples": 0,
+              "magentas": 0
+            },
+            "monochromeToning": {
+              "balance": 0,
+              "highlightHue": 40,
+              "highlightSaturation": 0,
+              "shadowHue": 220,
+              "shadowSaturation": 0
+            },
+            "clarity": 4,
+            "structure": 7,
+            "dehaze": 0,
+            "sharpness": 0,
+            "sharpnessThreshold": 20,
+            "lumaNoiseReduction": 0,
+            "colorNoiseReduction": 0,
+            "glowAmount": 8,
+            "halationAmount": 0,
+            "flareAmount": 0,
+            "grainAmount": 48,
+            "grainSize": 50,
+            "grainRoughness": 76,
+            "vignetteAmount": 0,
+            "vignetteFeather": 50,
+            "vignetteMidpoint": 50,
+            "vignetteRoundness": 0,
+            "vignetteCenterX": 0.5,
+            "vignetteCenterY": 0.5,
+            "lutIntensity": 100,
+            "lutName": null,
+            "lutPath": null,
+            "lutSize": 0,
+            "lutIsSceneReferred": false
+          },
+          "includeMasks": false,
+          "includeCropTransform": false,
+          "presetType": "style"
+        }
+      ]
+    }
+  },
+  {
+    "folder": {
+      "id": "8009c97c-4feb-5ac6-a986-229387b8fa5e",
+      "name": "B&W Darkroom Toning",
+      "children": [
+        {
+          "id": "68ce48d0-6e32-5fcf-924f-f13e3b6a49c7",
+          "name": "Toner: Selenium Fiber",
+          "adjustments": {
+            "monochromeEnabled": true,
+            "monochromeToning": {
+              "shadowHue": 305,
+              "shadowSaturation": 14,
+              "highlightHue": 42,
+              "highlightSaturation": 4,
+              "balance": -20
+            }
+          },
+          "includeMasks": false,
+          "includeCropTransform": false,
+          "presetType": "tool"
+        },
+        {
+          "id": "282a75ac-326f-5138-a4ce-ce7556c9a0e8",
+          "name": "Toner: Warmtone Chlorobromide Fiber",
+          "adjustments": {
+            "monochromeEnabled": true,
+            "monochromeToning": {
+              "shadowHue": 34,
+              "shadowSaturation": 16,
+              "highlightHue": 44,
+              "highlightSaturation": 18,
+              "balance": 10
+            }
+          },
+          "includeMasks": false,
+          "includeCropTransform": false,
+          "presetType": "tool"
+        },
+        {
+          "id": "052e4585-1a9b-5e7f-943a-71f609fbbca8",
+          "name": "Toner: Classic Archival Sepia",
+          "adjustments": {
+            "monochromeEnabled": true,
+            "monochromeToning": {
+              "shadowHue": 30,
+              "shadowSaturation": 30,
+              "highlightHue": 40,
+              "highlightSaturation": 34,
+              "balance": 5
+            }
+          },
+          "includeMasks": false,
+          "includeCropTransform": false,
+          "presetType": "tool"
+        },
+        {
+          "id": "b7f8f54f-721d-516e-ab4d-bb68c87e48ec",
+          "name": "Toner: Split-Tone Selenium + Warm Fiber",
+          "adjustments": {
+            "monochromeEnabled": true,
+            "monochromeToning": {
+              "shadowHue": 295,
+              "shadowSaturation": 20,
+              "highlightHue": 42,
+              "highlightSaturation": 20,
+              "balance": 0
+            }
+          },
+          "includeMasks": false,
+          "includeCropTransform": false,
+          "presetType": "tool"
+        },
+        {
+          "id": "807dca5d-1102-50e7-866f-e53c054a6247",
+          "name": "Toner: Gold Chloride Blue-Black",
+          "adjustments": {
+            "monochromeEnabled": true,
+            "monochromeToning": {
+              "shadowHue": 218,
+              "shadowSaturation": 18,
+              "highlightHue": 212,
+              "highlightSaturation": 10,
+              "balance": -15
+            }
+          },
+          "includeMasks": false,
+          "includeCropTransform": false,
+          "presetType": "tool"
+        },
+        {
+          "id": "5541b6a4-bb02-5d60-952f-b5eec15ce4ef",
+          "name": "Toner: Cyanotype Prussian Blue",
+          "adjustments": {
+            "monochromeEnabled": true,
+            "monochromeToning": {
+              "shadowHue": 214,
+              "shadowSaturation": 68,
+              "highlightHue": 206,
+              "highlightSaturation": 28,
+              "balance": -12
+            }
+          },
+          "includeMasks": false,
+          "includeCropTransform": false,
+          "presetType": "tool"
         }
       ]
     }

@@ -1,0 +1,23 @@
+{
+  "presets": [
+    {
+      "preset": {
+        "id": "68ce48d0-6e32-5fcf-924f-f13e3b6a49c7",
+        "name": "Toner: Selenium Fiber",
+        "adjustments": {
+          "monochromeEnabled": true,
+          "monochromeToning": {
+            "shadowHue": 305,
+            "shadowSaturation": 14,
+            "highlightHue": 42,
+            "highlightSaturation": 4,
+            "balance": -20
+          }
+        },
+        "includeMasks": false,
+        "includeCropTransform": false,
+        "presetType": "tool"
+      }
+    }
+  ]
+}

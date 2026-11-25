@@ -37,7 +37,7 @@ from PIL import Image
 REPO = Path(__file__).resolve().parent.parent
 SCANS_DIR = REPO / "samples" / "real-film-scans"
 MANIFEST_PATH = SCANS_DIR / "sources.json"
-CA_FILE = "/etc/ssl/certs/ca-bundle.crt"
+CA_FILE = "/etc/ssl/certs/ca-certificates.crt" if os.path.exists("/etc/ssl/certs/ca-certificates.crt") else "/etc/ssl/certs/ca-bundle.crt"
 
 SSL_CTX = ssl.create_default_context(cafile=CA_FILE) if os.path.exists(CA_FILE) else ssl.create_default_context()
 UA = "rapidraw-film-sims/1.0 (https://github.com/kskvarci/rapidraw-film-sims; scientific-film-calibration)"
@@ -127,6 +127,76 @@ STOCKS: dict[str, dict[str, Any]] = {
         "flickr_tags": ["doublex5222", "5222,35mm", "eastmandoublex"],
         "wikimedia_cats": [],
         "wikimedia_search": ["Eastman Double-X 5222", "Kodak 5222"],
+    },
+    "13-ilford-delta-100": {
+        "name": "Ilford Delta 100",
+        "openverse": ["ilford delta 100 35mm", "ilford delta 100 film"],
+        "flickr_tags": ["delta100,35mm", "ilforddelta100"],
+        "wikimedia_cats": ["Category:Photographs taken with Ilford Delta 100"],
+        "wikimedia_search": ["Ilford Delta 100 35mm"],
+    },
+    "14-ilford-delta-400": {
+        "name": "Ilford Delta 400",
+        "openverse": ["ilford delta 400 35mm", "ilford delta 400 film"],
+        "flickr_tags": ["delta400,35mm", "ilforddelta400"],
+        "wikimedia_cats": ["Category:Photographs taken with Ilford Delta 400"],
+        "wikimedia_search": ["Ilford Delta 400 35mm"],
+    },
+    "15-kodak-tmax-p3200": {
+        "name": "Kodak T-Max P3200",
+        "openverse": ["kodak tmax p3200 35mm", "tmax 3200 film black and white"],
+        "flickr_tags": ["tmaxp3200", "tmax3200,35mm", "p3200,35mm"],
+        "wikimedia_cats": ["Category:Photographs taken with Kodak T-Max P3200"],
+        "wikimedia_search": ["Kodak T-Max P3200", "T-Max 3200"],
+    },
+    "16-fuji-neopan-400": {
+        "name": "Fujifilm Neopan 400 Presto",
+        "openverse": ["neopan 400 35mm", "fuji neopan 400 presto"],
+        "flickr_tags": ["neopan400,35mm", "neopan400presto", "fujineopan400"],
+        "wikimedia_cats": ["Category:Photographs taken with Fujifilm Neopan 400"],
+        "wikimedia_search": ["Neopan 400 35mm", "Fujifilm Neopan 400"],
+    },
+    "17-fuji-neopan-1600": {
+        "name": "Fujifilm Neopan 1600 Super Presto",
+        "openverse": ["neopan 1600 35mm", "fuji neopan 1600 film"],
+        "flickr_tags": ["neopan1600", "fujineopan1600", "neopan1600,35mm"],
+        "wikimedia_cats": ["Category:Photographs taken with Fujifilm Neopan 1600"],
+        "wikimedia_search": ["Neopan 1600", "Fujifilm Neopan 1600"],
+    },
+    "18-agfa-apx-25": {
+        "name": "Agfa APX 25",
+        "openverse": ["agfa apx 25 35mm", "agfapan apx 25 film"],
+        "flickr_tags": ["apx25", "agfaapx25", "agfapan25"],
+        "wikimedia_cats": ["Category:Photographs taken with Agfapan APX 25"],
+        "wikimedia_search": ["Agfa APX 25", "Agfapan 25"],
+    },
+    "19-agfa-apx-100": {
+        "name": "Agfa APX 100",
+        "openverse": ["agfa apx 100 35mm", "agfapan apx 100 film"],
+        "flickr_tags": ["apx100,35mm", "agfaapx100"],
+        "wikimedia_cats": ["Category:Photographs taken with Agfa APX 100"],
+        "wikimedia_search": ["Agfa APX 100 35mm"],
+    },
+    "20-agfa-scala-200x": {
+        "name": "Agfa Scala 200x",
+        "openverse": ["agfa scala 200x", "agfa scala 200 slide film"],
+        "flickr_tags": ["agfascala", "scala200x", "scala200"],
+        "wikimedia_cats": ["Category:Photographs taken with Agfa Scala 200x"],
+        "wikimedia_search": ["Agfa Scala 200", "Scala 200x"],
+    },
+    "21-kodak-technical-pan": {
+        "name": "Kodak Technical Pan 2415",
+        "openverse": ["kodak technical pan 35mm", "tech pan 2415 film"],
+        "flickr_tags": ["technicalpan", "techpan", "kodaktechpan"],
+        "wikimedia_cats": ["Category:Photographs taken with Kodak Technical Pan"],
+        "wikimedia_search": ["Kodak Technical Pan", "Tech Pan 2415"],
+    },
+    "22-fomapan-400-action": {
+        "name": "Fomapan 400 Action",
+        "openverse": ["fomapan 400 35mm", "fomapan 400 action film"],
+        "flickr_tags": ["fomapan400,35mm", "fomapan400action", "foma400,35mm"],
+        "wikimedia_cats": ["Category:Photographs taken with Fomapan 400"],
+        "wikimedia_search": ["Fomapan 400 35mm"],
     },
 }
 

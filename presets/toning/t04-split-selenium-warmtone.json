@@ -1,0 +1,23 @@
+{
+  "presets": [
+    {
+      "preset": {
+        "id": "b7f8f54f-721d-516e-ab4d-bb68c87e48ec",
+        "name": "Toner: Split-Tone Selenium + Warm Fiber",
+        "adjustments": {
+          "monochromeEnabled": true,
+          "monochromeToning": {
+            "shadowHue": 295,
+            "shadowSaturation": 20,
+            "highlightHue": 42,
+            "highlightSaturation": 20,
+            "balance": 0
+          }
+        },
+        "includeMasks": false,
+        "includeCropTransform": false,
+        "presetType": "tool"
+      }
+    }
+  ]
+}

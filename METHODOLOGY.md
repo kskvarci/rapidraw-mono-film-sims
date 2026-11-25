@@ -1,11 +1,11 @@
 # Methodology — Physically Grounded B&W Film Simulations for RapidRAW
 
-This document specifies the sensitometric, optical, and software methodology behind every preset in this repository. Every curve, micro-contrast parameter, and grain setting is traceable to:
+This document specifies the sensitometric, optical, and software methodology behind every preset in this repository (**22 classic B&W film stocks** + **6 stackable OKLab darkroom paper toners**). Every curve, micro-contrast parameter, grain recipe, and darkroom toner setting is traceable to:
 
-1. **Primary manufacturer datasheets** (characteristic $D\text{–}\log H$ curves, MTF curves, and diffuse RMS granularity from Kodak, HARMAN/Ilford, and Fujifilm).
-2. **Exact reverse-engineering of RapidRAW v1.7.0's GPU pipeline** (`shader.wgsl`, `uniforms.rs`, `baseline_exposure.rs`, `raw_processing.rs`).
+1. **Primary manufacturer datasheets** (characteristic $D\text{–}\log H$ curves, MTF curves, and diffuse RMS granularity from Kodak, HARMAN/Ilford, Fujifilm, Agfa-Gevaert, and Foma Bohemia — 19 digitized primary curves in `data/datasheets/`).
+2. **Exact reverse-engineering of RapidRAW v1.7.0's GPU pipeline** (`shader.wgsl`, `uniforms.rs`, `baseline_exposure.rs`, `raw_processing.rs`, and `PresetsPanel.tsx`).
 3. **Physical camera characterization of the Ricoh GR IV Monochrome** (14-bit Bayerless `LinearRaw` DNG across ISO 160–25,600).
-4. **Multi-source real 35mm film negative scans** across multiple independent photographers, cameras, developers, and scanners.
+4. **Multi-source real 35mm film negative and slide scans** across independent photographers, cameras, developers, and scanners (`samples/MANIFEST.md`).
 5. **Seven-lighting-condition verification** on real Ricoh GR IV Monochrome DNGs spanning portrait, harsh desert sun, wide landscape, bright cumulus street, blown-window studio high-DR, low-key subway, dusk ISO 16,000, and night neon ISO 12,800.
 
 ---
@@ -58,10 +58,15 @@ Our Python/NumPy simulator (`scripts/rapidraw_sim.py`) reproduces RapidRAW v1.7.
 7. **Procedural Film Grain (`film_grain`)** — Two-octave multi-scale cell + clump noise scaled by `min(width, height) / 1080.0` (`3.8519×` on GR IV Monochrome) and applied through RapidRAW's logit-normal luminance envelope:
    $$L' = \frac{L}{L + (1 - L)\exp(-g \cdot a)}$$
    where $a = \text{grainAmount}/250$, $\text{grainSize}_u = 0.243 \cdot 2^{\text{grainSize}/60}$, and $\text{grainRoughness}/100$ controls coarse octave mixing and $4\times$ spatial clumping.
+8. **Perceptual OKLab Darkroom Paper Toning (`monochromeToning`)** — Applied at the output of the monochrome stage in OKLab perceptual space:
+   - Splits smooth shadow/highlight weights around the `balance` pivot ($b \in [-100, +100]$ mapped to $0.5 - 0.35 \cdot b/100$),
+   - Converts `shadowHue`/`highlightHue` ($[0^\circ, 360^\circ]$) and `shadowSaturation`/`highlightSaturation` ($[0, 100]$ scaled by $0.0018$) into OKLab $(a, b)$ chroma vectors modulated by $4 L (1 - L)$ so pure paper-white highlights ($L \to 1$) and pure $D_{\max}$ blacks ($L \to 0$) stay cleanly anchored without clipping artifacts.
 
 ---
 
-## 4. Jones-Diagram Sensitometric Modeling (`scripts/film_physics.py`)
+## 4. Jones-Diagram & Direct-Positive Reversal Modeling (`scripts/film_physics.py`)
+
+### 4.1 Negative-to-Paper Jones Cascade (21 Negative Stocks)
 
 A negative film is never viewed directly; its aesthetic is the **four-quadrant Jones cascade**:
 
@@ -69,13 +74,33 @@ $$\text{Scene EV} \xrightarrow{\text{camera flare}} \log_{10} H_{\text{film}} \x
 
 - **ISO Speed Anchoring (ISO 6:1993):** Every film curve is anchored at its exact speed point $H_m$ ($D_{\min} + 0.10$), placing 18% middle gray (Zone V) at $\log_{10} H_m + 1.007$ (+3.345 stops above $H_m$) unless a stock is explicitly modeled as pushed/pulled (e.g., Tri-X Pushed +2 at EI 1600 shifts Zone V down by 2 stops relative to $H_m$ with extended development gamma).
 - **Silver-Gelatin Paper Cascade:** Uses vectorized **Kodak Polymax Fine Art fiber-base** Grade 2, Grade 2.5, and Grade 3 characteristic curves ($D_{\min} = 0.035$, $D_{\max} = 2.305$).
-- **AgX Inverse Solver:** For each scene stop $\text{EV} \in [-5.5, +3.5]$, we compute both $x = \text{AgX}(\text{EV})$ and $y = \text{Jones}(\text{EV})$, then fit 12 smooth control points $(x_i, y_i)$ on $[0, 255]$.
+
+### 4.2 Direct-Positive B&W Reversal Transmittance (Agfa Scala 200x)
+
+Unlike silver-gelatin negatives, **Agfa Scala 200x** is a true **direct-positive B&W reversal transparency film** whose characteristic curve descends with exposure ($D_{\max} \approx 3.01$ in deep shadows down to clear-base $D_{\min} \approx 0.067$ in specular highlights, $\gamma \approx -2.30$). It bypasses the enlarger/paper cascade completely and maps scene exposure directly to projected/backlit slide transmittance:
+
+$$T_{\text{slide}}(\text{EV}) = 10^{-(D_{\text{slide}}(\text{EV}) - D_{\min})} \xrightarrow{\text{projection flare}} \text{sRGB}$$
+
+This preserves Scala 200x's unmistakable slide-film physics: crisp specular highlights, jet-black $D_{\max}$ shadows (`p25` near black on low-key scenes), high midtone micro-contrast, and narrow exposure latitude compared to negative emulsions.
+
+### 4.3 AgX Inverse Solver
+
+For each scene stop $\text{EV} \in [-5.5, +3.5]$, we compute both $x = \text{AgX}(\text{EV})$ and $y = \text{Target}(\text{EV})$, then fit 12 smooth control points $(x_i, y_i)$ on $[0, 255]$.
 
 ---
 
-## 5. Multi-Source Real 35mm Film Scan Verification Protocol
+## 5. Two-Stage Stackable Darkroom Architecture (`style` + `tool`)
 
-Datasheets alone cannot catch paper-grade mismatches, scanning/print conventions, or procedural grain scaling errors. Every film stock in this repository is cross-checked against **real 35mm negative scans from multiple independent sources** (independent photographers, cameras, labs/developers, and scanners — never relying on a single photographer or a single archive):
+In traditional darkroom practice, **film selection** and **paper/chemical toning** are orthogonal choices. RapidRAW v1.7.0 natively distinguishes `presetType: "style"` (full look replacement) from `presetType: "tool"` (partial overlay via shallow object spread `{ ...adjustments, ...preset.adjustments }`):
+
+- **`B&W Film` folder (`22` presets, `presetType: "style"`):** Encodes the complete emulsion signature (AgX luma curve, clarity/structure, halation glow, 35mm grain) and resets `monochromeToning` to neutral silver (`0/0/0/0/0`) so switching emulsions never inherits a stale tint.
+- **`B&W Darkroom Toning` folder (`6` presets, `presetType: "tool"`):** Contains **exclusively** `monochromeEnabled` and `monochromeToning` (verified by automated gate). Applying any toner stacks cleanly onto whichever of the 22 films is active — giving **22 × 6 = 132 authentic film + darkroom-paper combinations** — while RapidRAW's Preset Intensity slider (`0–100%`) linearly dials chemical dilution. See [`docs/darkroom-toning.md`](docs/darkroom-toning.md).
+
+---
+
+## 6. Multi-Source Real 35mm Film Scan Verification Protocol
+
+Datasheets alone cannot catch paper-grade mismatches, scanning/print conventions, or procedural grain scaling errors. Every film stock in this repository is cross-checked against **real 35mm negative/slide scans from multiple independent sources** (independent photographers, cameras, labs/developers, and scanners — never relying on a single photographer or a single archive):
 
 1. **Tonal Distribution Benchmarking:** For each real scan we compute percentiles (`p1`, `p5`, `p25`, `p50`, `p75`, `p95`, `p99`), interquartile range (`IQR = p75 - p25`), and black/white clipping ratios to verify shadow toe openness, midtone contrast ordering, and highlight shoulder ceiling across peer stocks.
 2. **Spatial Grain & RMS Granularity Benchmarking:** On verified un-denoised high-resolution scans (typically 2400–5600 px), uniform sky/wall patches are resampled to **6224 px frame width** (exact Ricoh GR IV Monochrome 35mm-equivalent pixel scale) and measured via:
@@ -86,14 +111,16 @@ Datasheets alone cannot catch paper-grade mismatches, scanning/print conventions
 
 ---
 
-## 6. Standardized Validation Artifacts & Hard Automated Gates
+## 7. Standardized Validation Artifacts & Hard Automated Gates
 
-Every film preset must pass **all four automated gates** in `scripts/build_presets.py` before installation:
+Every film preset and darkroom toner must pass **all five automated gates** in `scripts/build_presets.py` before installation:
 
 1. **Strict Monotonicity:** Dense 1024-sample Fritsch–Carlson Hermite evaluation must have $\Delta y \ge 0$ everywhere on $[0, 255]$ (zero solarization or tonal inversions).
 2. **Strictly Concave-Down Highlight Shoulder:** Segment slopes for $x \ge 166$ must be strictly decreasing ($\Delta m \le 0$), guaranteeing smooth filmic highlight compression without kinks.
-3. **Exact RapidRAW v1.7.0 Schema Integrity:** `curves.luma == pointCurves.luma`, `toneMapper == "agx"`, `monochromeEnabled == true`, user `exposure`/geometry/mask keys excluded so switching stocks never destroys per-frame edits.
-4. **Standardized 3-Artifact Visual Proof Pack (`renders/films/<NN>-<slug>/`):**
-   - `01-transfer-curve.png` — Scene EV $\to$ Display sRGB curve vs Default AgX and peer stocks.
-   - `02-lighting-contact-sheet.png` — 6 real GR IV Monochrome lighting scenes (Portrait/Window ISO 320, Harsh Desert Sun ISO 160, River Landscape ISO 160, Street Clouds ISO 320, Studio High-DR ISO 500, Subway ISO 1250) showing Default AgX vs Film side-by-side with per-scene tonal telemetry.
-   - `03-grain-and-detail-100pct.png` — 100% native 6224 px pixel crops comparing multi-source real 35mm scans vs our RapidRAW preset plus real GR IV Monochrome Portrait, Sky, and ISO 16,000 Dusk crops.
+3. **Exact RapidRAW v1.7.0 Film Schema Integrity:** `presetType == "style"`, `curves.luma == pointCurves.luma`, `toneMapper == "agx"`, `monochromeEnabled == true`, neutral default `monochromeToning`, and user `exposure`/geometry/mask keys excluded so switching stocks never destroys per-frame edits.
+4. **Strict Stackable Toner Isolation:** Every `B&W Darkroom Toning` preset must have `presetType == "tool"` and contain **only** `{monochromeEnabled, monochromeToning}` in its `adjustments` payload — never touching curves, grain, clarity, or tone mapper.
+5. **Standardized Proof Artifacts (`71` total rendered PNGs):**
+   - `renders/films/<NN>-<slug>/01-transfer-curve.png` — Scene EV $\to$ Display sRGB curve vs Default AgX and peer stocks.
+   - `renders/films/<NN>-<slug>/02-lighting-contact-sheet.png` — 6 real GR IV Monochrome lighting scenes (Portrait/Window ISO 320, Harsh Desert Sun ISO 160, River Landscape ISO 160, Street Clouds ISO 320, Studio High-DR ISO 500, Subway ISO 1250) showing Default AgX vs Film side-by-side with per-scene tonal telemetry.
+   - `renders/films/<NN>-<slug>/03-grain-and-detail-100pct.png` — 100% native 6224 px pixel crops comparing multi-source real 35mm scans vs our RapidRAW preset plus real GR IV Monochrome Portrait, Sky, and ISO 16,000 Dusk crops.
+   - `renders/overview/` — 5 master overview sheets (`all-22-portrait-grid.png`, `all-22-highdr-grid.png`, `all-22-transfer-curves.png`, `all-22-grain-ladder-100pct.png`, and `darkroom-toning-sheet.png`).

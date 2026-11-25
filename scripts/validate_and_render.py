@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
-"""Standardized validation, telemetry, and 3-artifact proof-pack generator for all 12 film sims.
+"""Standardized validation, telemetry, and 3-artifact proof-pack generator for all 22 film sims
+plus the 6 stackable OKLab darkroom paper toners.
 
 For each film stock in scripts/film_catalog.py, this script:
   1. Validates strict monotonicity, strictly concave-down highlight shoulder (x >= 166),
@@ -11,16 +12,18 @@ For each film stock in scripts/film_catalog.py, this script:
        - 02-lighting-contact-sheet.png (6-scene Default AgX vs Film lighting proof sheet)
        - 03-grain-and-detail-100pct.png (3 independent real 35mm scans + 3 native 100% GR4M crops)
   4. Generates master overview charts under renders/overview/:
-       - all-12-transfer-curves.png
-       - all-12-portrait-grid.png
-       - all-12-highdr-grid.png
-       - all-12-grain-ladder-100pct.png
+       - all-22-transfer-curves.png
+       - all-22-portrait-grid.png
+       - all-22-highdr-grid.png
+       - all-22-grain-ladder-100pct.png
+       - darkroom-toning-sheet.png
   5. Writes complete quantitative telemetry to data/validation_metrics.json.
 """
 
 from __future__ import annotations
 
 import json
+import math
 import sys
 from pathlib import Path
 from typing import Any
@@ -31,11 +34,12 @@ from PIL import Image, ImageDraw, ImageFont
 REPO = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(REPO / "scripts"))
 
-from film_catalog import FILMS, FILMS_BY_SLUG
+from film_catalog import DARKROOM_TONERS, FILMS, FILMS_BY_SLUG
 from film_physics import agx_tonemap_ev
 from rapidraw_sim import (
     GR4M_BASELINE_EXPOSURE,
     apply_curve_hermite,
+    apply_monochrome_toning,
     load_gr4m_linear,
     simulate_rapidraw,
 )
@@ -271,7 +275,10 @@ def render_transfer_curve(film: dict[str, Any], out_path: Path) -> None:
 
 
 def fit_tile(arr_u8: np.ndarray, tw: int, th: int) -> Image.Image:
-    im = Image.fromarray(arr_u8, mode="L").convert("RGB")
+    if arr_u8.ndim == 3 and arr_u8.shape[2] == 3:
+        im = Image.fromarray(arr_u8, mode="RGB")
+    else:
+        im = Image.fromarray(arr_u8, mode="L").convert("RGB")
     # Center-crop to target aspect ratio so every panel fills cleanly with zero dead borders
     w, h = im.size
     target_ar = tw / th
@@ -422,27 +429,74 @@ def render_grain_and_detail_sheet(
 
 
 def render_overview_curves(out_path: Path) -> None:
-    """3-panel overview chart grouping all 12 film transfer curves by family."""
+    """2x2 family overview chart grouping all 22 film transfer curves by sensitometric family."""
     families = [
-        ("400-Speed Classics", ["01-kodak-tri-x-400", "02-ilford-hp5-plus-400", "03-ilford-xp2-super-400", "08-kodak-tmax-400"]),
-        ("Fine & Medium-Speed Daylight", ["04-ilford-fp4-plus-125", "05-kodak-tmax-100", "06-ilford-pan-f-plus-50", "07-kodak-plus-x-125", "11-fuji-acros-100"]),
-        ("High-Speed & Character", ["09-ilford-delta-3200", "10-kodak-trix-400-pushed-1600", "12-kodak-double-x-5222", "01-kodak-tri-x-400"]),
+        (
+            "400-Speed Classics (6 stocks)",
+            [
+                "01-kodak-tri-x-400",
+                "02-ilford-hp5-plus-400",
+                "03-ilford-xp2-super-400",
+                "08-kodak-tmax-400",
+                "14-ilford-delta-400",
+                "16-fuji-neopan-400",
+            ],
+        ),
+        (
+            "Fine & Medium-Speed Daylight (6 stocks)",
+            [
+                "04-ilford-fp4-plus-125",
+                "05-kodak-tmax-100",
+                "06-ilford-pan-f-plus-50",
+                "07-kodak-plus-x-125",
+                "11-fuji-acros-100",
+                "13-ilford-delta-100",
+            ],
+        ),
+        (
+            "High-Speed & Cinema Character (5 stocks)",
+            [
+                "09-ilford-delta-3200",
+                "10-kodak-trix-400-pushed-1600",
+                "12-kodak-double-x-5222",
+                "15-kodak-tmax-p3200",
+                "17-fuji-neopan-1600",
+            ],
+        ),
+        (
+            "German, Reversal, Microfilm & Bohemian (5 stocks)",
+            [
+                "18-agfa-apx-25",
+                "19-agfa-apx-100",
+                "20-agfa-scala-200x",
+                "21-kodak-technical-pan",
+                "22-fomapan-400-action",
+            ],
+        ),
     ]
-    pw_box, ph_box = 560, 480
-    W, H = pw_box * 3 + 40, ph_box + 70
+    pw_box, ph_box = 760, 480
+    W, H = pw_box * 2 + 40, ph_box * 2 + 78
     canvas = Image.new("RGB", (W, H), (18, 19, 22))
     d = ImageDraw.Draw(canvas)
-    d.text((20, 14), "All 12 Classic B&W Film Simulations - Scene EV to Display sRGB Transfer Curves (Ricoh GR IV Monochrome)", fill=(242, 244, 248), font=FONT_LG)
-    d.text((20, 38), "Every curve solved from primary manufacturer D-log H datasheets via Jones-diagram darkroom cascade -> RapidRAW v1.7.0 AgX inverse", fill=(155, 160, 172), font=FONT_SM)
+    d.text((20, 14), "All 22 Classic B&W Film Simulations - Scene EV to Display sRGB Transfer Curves (Ricoh GR IV Monochrome)", fill=(242, 244, 248), font=FONT_LG)
+    d.text((20, 38), "Every curve solved from primary manufacturer D-log H datasheets via Jones-diagram darkroom cascade (or direct-positive slide) -> RapidRAW v1.7.0 AgX inverse", fill=(155, 160, 172), font=FONT_SM)
 
     evs = np.linspace(-5.5, 3.5, 360)
     agx = agx_tonemap_ev(evs + GR4M_BASELINE_EXPOSURE) * 255.0
-    palette = [(248, 198, 68), (95, 210, 155), (105, 170, 245), (235, 115, 125), (205, 140, 240)]
+    palette = [
+        (248, 198, 68),
+        (95, 210, 155),
+        (105, 170, 245),
+        (235, 115, 125),
+        (205, 140, 240),
+        (245, 155, 92),
+    ]
 
     for p_idx, (fam_name, slugs) in enumerate(families):
-        ox = 20 + p_idx * pw_box
-        oy = 62
-        ml, mr, mt, mb = 48, 18, 34, 46
+        row, col_i = divmod(p_idx, 2)
+        ox = 20 + col_i * pw_box
+        oy = 66 + row * ph_box
+        ml, mr, mt, mb = 48, 18, 34, 44
         pw, ph = pw_box - ml - mr, ph_box - mt - mb
 
         def to_xy(ev: float, y255: float) -> tuple[float, float]:
@@ -469,7 +523,7 @@ def render_overview_curves(out_path: Path) -> None:
             yy = ev_to_film_srgb(evs, flm["luma"])
             d.line([to_xy(float(e), float(v)) for e, v in zip(evs, yy)], fill=col, width=2)
             d.rectangle([ox + ml + 10, ly + 4, ox + ml + 24, ly + 9], fill=col)
-            d.text((ox + ml + 30, ly), flm["name"], fill=col, font=FONT_SM)
+            d.text((ox + ml + 30, ly), f"{flm['num']:02d}. {flm['name']}", fill=col, font=FONT_SM)
             ly += 18
 
     out_path.parent.mkdir(parents=True, exist_ok=True)
@@ -485,14 +539,16 @@ def render_overview_grid(
     ordered_slugs: list[str] | None = None,
     native_crop: bool = False,
 ) -> None:
-    """4x3 grid comparing all 12 film simulations on the exact same GR IV Monochrome frame."""
+    """Responsive 4-column grid comparing all 22 film simulations on the exact same GR IV Monochrome frame."""
     slugs = ordered_slugs or [f["slug"] for f in FILMS]
-    tw, th = 360, 240
+    cols = 4
+    rows = math.ceil(len(slugs) / cols)
+    tw, th = 340, 226
     gap = 14
     pad_x, pad_y = 20, 66
     cell_h = th + 42
-    W = pad_x * 2 + tw * 4 + gap * 3
-    H = pad_y + cell_h * 3 + 16
+    W = pad_x * 2 + tw * cols + gap * (cols - 1)
+    H = pad_y + cell_h * rows + 16
     canvas = Image.new("RGB", (W, H), (18, 19, 22))
     d = ImageDraw.Draw(canvas)
     d.text((pad_x, 14), title, fill=(242, 244, 248), font=FONT_LG)
@@ -500,7 +556,7 @@ def render_overview_grid(
 
     for idx, slug in enumerate(slugs):
         flm = FILMS_BY_SLUG[slug]
-        r, c = divmod(idx, 4)
+        r, c = divmod(idx, cols)
         ox = pad_x + c * (tw + gap)
         oy = pad_y + r * cell_h
         arr = images_by_slug[slug]
@@ -517,6 +573,119 @@ def render_overview_grid(
 
     out_path.parent.mkdir(parents=True, exist_ok=True)
     canvas.save(out_path)
+
+
+def render_darkroom_toning_sheet(
+    scene_lin: dict[str, np.ndarray],
+    scene_ev: dict[str, float],
+    out_path: Path,
+) -> dict[str, Any]:
+    """Render side-by-side OKLab proof of Neutral Tri-X 400 + all 6 stackable darkroom toners."""
+    base_film = FILMS_BY_SLUG["01-kodak-tri-x-400"]
+    base_preset = make_preset_dict(base_film)
+
+    # 7 entries: Neutral B&W + 6 stackable toners on Portrait & River scenes + OKLab ramp
+    entries: list[tuple[str, str, dict[str, Any] | None]] = [
+        ("Neutral Fiber (No Toner)", "Base: Kodak Tri-X 400 (neutral monochrome)", None)
+    ]
+    for t in DARKROOM_TONERS:
+        entries.append((t["name"], t["chemistry"][:58], t["toning"]))
+
+    cols = 4
+    rows = 2
+    tw, th = 350, 215
+    ramp_h = 22
+    gap = 16
+    pad_x, pad_y = 20, 68
+    cell_h = th * 2 + 6 + ramp_h + 44
+    W = pad_x * 2 + tw * cols + gap * (cols - 1)
+    H = pad_y + cell_h * rows + 14
+
+    canvas = Image.new("RGB", (W, H), (18, 19, 22))
+    d = ImageDraw.Draw(canvas)
+    d.text((pad_x, 14), "Stackable B&W Darkroom Paper Toners (presetType: 'tool' - RapidRAW v1.7.0 Exact OKLab Engine)", fill=(242, 244, 248), font=FONT_LG)
+    d.text(
+        (pad_x, 38),
+        "Every toner stacks cleanly onto any of the 22 film stocks without altering curve/grain (shown stacked on Kodak Tri-X 400; intensity slider compatible).",
+        fill=(155, 160, 172),
+        font=FONT_SM,
+    )
+
+    ramp_l = np.tile(np.linspace(0.05, 0.96, tw, dtype=np.float32)[None, :], (ramp_h, 1))
+    swatch_l = np.array([[0.20, 0.50, 0.80]], dtype=np.float32)
+    toner_metrics: dict[str, Any] = {}
+
+    for idx, (label, sub, toning) in enumerate(entries):
+        r, c = divmod(idx, cols)
+        ox = pad_x + c * (tw + gap)
+        oy = pad_y + r * cell_h
+
+        adj = dict(base_preset)
+        if toning is not None:
+            adj["monochromeEnabled"] = True
+            adj["monochromeToning"] = toning
+
+        im1_u8 = to_u8(simulate_rapidraw(scene_lin["portrait"], adj, baseline_ev=scene_ev["portrait"], downsample=4))
+        im2_u8 = to_u8(simulate_rapidraw(scene_lin["river"], adj, baseline_ev=scene_ev["river"], downsample=4))
+        canvas.paste(fit_tile(im1_u8, tw, th), (ox, oy))
+        canvas.paste(fit_tile(im2_u8, tw, th), (ox, oy + th + 4))
+
+        if toning is not None:
+            ramp_rgb = to_u8(apply_monochrome_toning(ramp_l, toning))
+            sw_rgb = np.round(apply_monochrome_toning(swatch_l, toning)[0] * 255.0).astype(int).tolist()
+            toner_slug = DARKROOM_TONERS[idx - 1]["slug"]
+            toner_metrics[toner_slug] = {
+                "name": label,
+                "toning": toning,
+                "oklab_rgb_L20_L50_L80": sw_rgb,
+            }
+        else:
+            ramp_rgb = np.repeat(to_u8(ramp_l)[..., None], 3, axis=2)
+
+        canvas.paste(Image.fromarray(ramp_rgb, mode="RGB"), (ox, oy + th * 2 + 8))
+        d.rectangle([ox, oy, ox + tw - 1, oy + th * 2 + 8 + ramp_h - 1], outline=(62, 65, 75))
+        d.text((ox + 2, oy + th * 2 + 10 + ramp_h), label, fill=(248, 198, 68), font=FONT_MD)
+        if toning is not None:
+            param_str = (
+                f"Sh H={toning['shadowHue']} S={toning['shadowSaturation']} | "
+                f"Hl H={toning['highlightHue']} S={toning['highlightSaturation']} | Bal={toning['balance']:+d}"
+            )
+            d.text((ox + 2, oy + th * 2 + 27 + ramp_h), param_str, fill=(165, 170, 182), font=FONT_SM)
+        else:
+            d.text((ox + 2, oy + th * 2 + 27 + ramp_h), sub, fill=(165, 170, 182), font=FONT_SM)
+
+    # Bottom-right (slot 7) explanatory legend card
+    ox = pad_x + 3 * (tw + gap)
+    oy = pad_y + 1 * cell_h
+    d.rectangle([ox, oy, ox + tw - 1, oy + th * 2 + 8 + ramp_h - 1], fill=(24, 26, 31), outline=(72, 76, 88))
+    lines = [
+        ("How Stackable Toning Works", (248, 198, 68), FONT_MD),
+        ("", None, FONT_SM),
+        ("1. Pick any film in 'B&W Film'", (232, 236, 244), FONT_SM),
+        ("   (sets curve, clarity, glow & grain)", (165, 170, 182), FONT_SM),
+        ("", None, FONT_SM),
+        ("2. Click any toner in", (232, 236, 244), FONT_SM),
+        ("   'B&W Darkroom Toning'", (232, 236, 244), FONT_SM),
+        ("   (presetType: 'tool' overlays ONLY", (165, 170, 182), FONT_SM),
+        ("   monochromeToning without resetting", (165, 170, 182), FONT_SM),
+        ("   your active film simulation)", (165, 170, 182), FONT_SM),
+        ("", None, FONT_SM),
+        ("3. Drag RapidRAW's Preset Intensity", (232, 236, 244), FONT_SM),
+        ("   slider (0-100%) to dilute the bath", (165, 170, 182), FONT_SM),
+        ("   just like darkroom selenium dilution.", (165, 170, 182), FONT_SM),
+        ("", None, FONT_SM),
+        ("4. Switching film stocks automatically", (232, 236, 244), FONT_SM),
+        ("   resets toning back to neutral silver.", (165, 170, 182), FONT_SM),
+    ]
+    ty = oy + 24
+    for txt, col, fnt in lines:
+        if txt:
+            d.text((ox + 18, ty), txt, fill=col, font=fnt)
+        ty += 22
+
+    out_path.parent.mkdir(parents=True, exist_ok=True)
+    canvas.save(out_path)
+    return toner_metrics
 
 
 def main() -> None:
@@ -623,35 +792,45 @@ def main() -> None:
 
     # Render master overview visual sheets when running full suite
     if target_slugs is None:
-        render_overview_curves(RENDERS_OVERVIEW / "all-12-transfer-curves.png")
+        # Remove superseded 12-film overview PNGs if present
+        for old_png in RENDERS_OVERVIEW.glob("all-12-*.png"):
+            old_png.unlink()
+
+        render_overview_curves(RENDERS_OVERVIEW / "all-22-transfer-curves.png")
         render_overview_grid(
-            "All 12 Classic B&W Film Simulations - Portrait & Window Light (Ricoh GR IV Monochrome, ISO 320)",
+            "All 22 Classic B&W Film Simulations - Portrait & Window Light (Ricoh GR IV Monochrome, ISO 320)",
             "Identical GR IV Monochrome RAW frame rendered through every film's sensitometric curve, micro-contrast, glow, and 35mm grain.",
             portrait_by_slug,
             portrait_sub,
-            RENDERS_OVERVIEW / "all-12-portrait-grid.png",
+            RENDERS_OVERVIEW / "all-22-portrait-grid.png",
         )
         render_overview_grid(
-            "All 12 Classic B&W Film Simulations - High-DR Studio Window Stress Test (ISO 500)",
-            "Demonstrates highlight shoulder protection (XP2, HP5+, Delta 3200) vs crisp modern linearity (T-Max, Acros) vs graphic push contrast.",
+            "All 22 Classic B&W Film Simulations - High-DR Studio Window Stress Test (ISO 500)",
+            "Demonstrates highlight shoulder protection (XP2, HP5+, Delta 3200, P3200) vs crisp linearity (T-Max, Acros, Tech Pan) vs reversal/push contrast.",
             studio_by_slug,
             studio_sub,
-            RENDERS_OVERVIEW / "all-12-highdr-grid.png",
+            RENDERS_OVERVIEW / "all-22-highdr-grid.png",
         )
-        # Sort grain ladder strictly by official datasheet RMS granularity (Acros 7 -> Delta 3200 28)
+        # Sort grain ladder strictly by official datasheet RMS granularity (Tech Pan 4 -> Delta 3200 28)
         rms_sorted = [f["slug"] for f in sorted(FILMS, key=lambda x: (x["rms_granularity"], x["overrides"]["grainAmount"]))]
         render_overview_grid(
-            "All 12 Classic B&W Film Simulations - 100% Native 6224px Grain Ladder (Finest to Chunkiest)",
-            "1:1 native pixel crops of the same ISO 160 desert sky & ridge midtone field, ordered from Fuji Acros 100 II (RMS 7) to Ilford Delta 3200 (RMS 28).",
+            "All 22 Classic B&W Film Simulations - 100% Native 6224px Grain Ladder (Finest to Chunkiest)",
+            "1:1 native pixel crops of the same ISO 160 desert sky & ridge midtone field, ordered from Kodak Technical Pan (RMS < 4) to Ilford Delta 3200 (RMS 28).",
             grain_crop_by_slug,
             grain_sub,
-            RENDERS_OVERVIEW / "all-12-grain-ladder-100pct.png",
+            RENDERS_OVERVIEW / "all-22-grain-ladder-100pct.png",
             ordered_slugs=rms_sorted,
             native_crop=True,
         )
+        toner_metrics = render_darkroom_toning_sheet(
+            scene_lin,
+            scene_ev,
+            RENDERS_OVERVIEW / "darkroom-toning-sheet.png",
+        )
+        all_metrics["toners"] = toner_metrics
         METRICS_JSON.write_text(json.dumps(all_metrics, indent=2))
-        print(f"\nSaved complete 12-film telemetry to {METRICS_JSON}")
-        print(f"Rendered 36 per-film proof artifacts + 4 master overview sheets!")
+        print(f"\nSaved complete 22-film + 6-toner telemetry to {METRICS_JSON}")
+        print(f"Rendered {len(FILMS) * 3} per-film proof artifacts + 5 master overview sheets!")
 
 
 if __name__ == "__main__":

@@ -1,0 +1,23 @@
+{
+  "presets": [
+    {
+      "preset": {
+        "id": "052e4585-1a9b-5e7f-943a-71f609fbbca8",
+        "name": "Toner: Classic Archival Sepia",
+        "adjustments": {
+          "monochromeEnabled": true,
+          "monochromeToning": {
+            "shadowHue": 30,
+            "shadowSaturation": 30,
+            "highlightHue": 40,
+            "highlightSaturation": 34,
+            "balance": 5
+          }
+        },
+        "includeMasks": false,
+        "includeCropTransform": false,
+        "presetType": "tool"
+      }
+    }
+  ]
+}

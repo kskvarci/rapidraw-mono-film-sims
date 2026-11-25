@@ -1,0 +1,23 @@
+{
+  "presets": [
+    {
+      "preset": {
+        "id": "5541b6a4-bb02-5d60-952f-b5eec15ce4ef",
+        "name": "Toner: Cyanotype Prussian Blue",
+        "adjustments": {
+          "monochromeEnabled": true,
+          "monochromeToning": {
+            "shadowHue": 214,
+            "shadowSaturation": 68,
+            "highlightHue": 206,
+            "highlightSaturation": 28,
+            "balance": -12
+          }
+        },
+        "includeMasks": false,
+        "includeCropTransform": false,
+        "presetType": "tool"
+      }
+    }
+  ]
+}
