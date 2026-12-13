@@ -1,7 +1,7 @@
 # 11. Fujifilm Neopan Acros 100 II
 
 **Preset file:** [`presets/11-fuji-acros-100.json`](../../presets/11-fuji-acros-100.json)
-**Family:** Fine & Medium-Speed Daylight  |  **Era:** 2000 (Acros 100) / 2019-present (Neopan 100 Acros II)
+**RapidRAW Folder:** `B&W — 2. Modern Clean & Fine Grain`  |  **Family:** Fine & Medium-Speed Daylight  |  **Era:** 2000 (Acros 100) / 2019-present (Neopan 100 Acros II)
 **Family peers:** [Kodak T-Max 100](./05-kodak-tmax-100.md), [Ilford Pan F Plus 50](./06-ilford-pan-f-plus-50.md), [Ilford FP4 Plus 125](./04-ilford-fp4-plus-125.md)
 
 ---
@@ -19,7 +19,7 @@
 | **Measured Simulation Z5 Grain** | `3.48 / 255` RMS, `3.71 px/cycle` at 6224 px |
 | **RapidRAW Micro-Contrast & Glow** | Clarity `7` · Structure `11` · Glow `2` |
 | **RapidRAW Grain Parameters** | Amount `14` · Size `26` · Roughness `22` |
-| **Highlight Shoulder Slopes (`x >= 166`)** | `[1.214, 0.9, 0.432, 0.237]` (strictly concave-down) |
+| **Highlight Shoulder Slopes (`x >= 166`)** | `[1.436, 1.42, 0.541, 0.526]` (strictly concave-down) |
 | **Real 35mm Reference Corpus** | **8 independent scans** from **8 unique photographers** (flickr: 7, wikimedia: 1) |
 
 ---
@@ -32,44 +32,44 @@ Fujifilm Neopan 100 Acros II holds the crown for the finest grain of any ISO 100
 
 ## 3. Sensitometry & Post-AgX Transfer Curve
 
-The tone curve is derived by cascading the digitized manufacturer D–log H negative curve through the darkroom print model (`Grade 1.95 diffusion (near-zero Callier scatter, Q = 1.02)`), applying ICC Black Point Compensation (paper `D-max = 2.05` -> display `0.008–0.045`), and inverting against RapidRAW v1.7.0's AgX tone mapper with the Ricoh GR IV Monochrome sensor baseline (`-0.5115 EV`).
+The tone curve is derived by cascading the digitized manufacturer D–log H negative curve through the darkroom print model (`Grade 1.95 diffusion (near-zero Callier scatter, Q = 1.02)`), applying relative-colorimetric ICC Black-Point Compensation so paper `D-max` maps cleanly to deep display blacks, and inverting against RapidRAW v1.7.2's darktable-AgX tone mapper with strictly unimodal S-curve slope continuity.
 
 ![Fujifilm Neopan Acros 100 II Transfer Curve](../../renders/films/11-fuji-acros-100/01-transfer-curve.png)
 
-### RapidRAW v1.7.0 Luma Curve Knots (Fritsch-Carlson Hermite)
+### RapidRAW v1.7.2 Luma Curve Knots (Fritsch-Carlson Hermite)
 
 | Input `x` (Post-AgX sRGB) | Output `y` (Film sRGB) | Delta (`y - x`) |
 |---:|---:|---:|
-| `  0.0` | `  1.8` | ` +1.8` |
-| ` 12.0` | `  5.5` | ` -6.5` |
-| ` 26.0` | ` 16.5` | ` -9.5` |
-| ` 46.0` | ` 38.5` | ` -7.5` |
-| ` 72.0` | ` 67.5` | ` -4.5` |
-| `102.0` | `102.5` | ` +0.5` |
-| `134.0` | `143.5` | ` +9.5` |
-| `166.0` | `188.5` | `+22.5` |
-| `194.0` | `222.5` | `+28.5` |
-| `214.0` | `240.5` | `+26.5` |
-| `236.0` | `250.0` | `+14.0` |
-| `255.0` | `254.5` | ` -0.5` |
+| `  0.0` | `  1.5` | ` +1.5` |
+| ` 12.0` | `  5.4` | ` -6.6` |
+| ` 26.0` | ` 13.0` | `-13.0` |
+| ` 46.0` | ` 32.8` | `-13.2` |
+| ` 72.0` | ` 58.7` | `-13.3` |
+| `102.0` | ` 88.5` | `-13.5` |
+| `134.0` | `124.8` | ` -9.2` |
+| `166.0` | `163.0` | ` -3.0` |
+| `194.0` | `203.2` | ` +9.2` |
+| `214.0` | `231.6` | `+17.6` |
+| `236.0` | `243.5` | ` +7.5` |
+| `255.0` | `253.5` | ` -1.5` |
 
 ---
 
 ## 4. Empirical Multi-Lighting Validation (Ricoh GR IV Monochrome)
 
-Evaluated via the exact RapidRAW v1.7.0 GPU shader simulation (`scripts/rapidraw_sim.py`) across 7 diverse-lighting DPReview Ricoh GR IV Monochrome 14-bit LinearRaw DNGs (ISO 160 to ISO 12,800), honoring each frame's native `BlackLevel`, `WhiteLevel`, and `BaselineExposure`. Values in parentheses show **Default RapidRAW AgX** baseline for direct comparison.
+Evaluated directly through **RapidRAW v1.7.2's headless Vulkan GPU pipeline** (`baselineExposure: true`, matching the interactive GUI) across 7 diverse-lighting DPReview Ricoh GR IV Monochrome 14-bit LinearRaw DNGs (ISO 160 to ISO 12,800), honoring each frame's native `BlackLevel`, `WhiteLevel`, and `BaselineExposure`. Values in parentheses show **Default RapidRAW v1.7.2 AgX** baseline for direct comparison.
 
 ![Fujifilm Neopan Acros 100 II 6-Scene Lighting Contact Sheet](../../renders/films/11-fuji-acros-100/02-lighting-contact-sheet.png)
 
 | DPReview GR IV Monochrome Scene | `p5` (AgX) | `p25` (AgX) | `p50` (AgX) | `p99` (AgX) | `IQR` (AgX) | Clip White `>=253` |
 |---|---:|---:|---:|---:|---:|---:|
-| Portrait / Window (ISO 320) | `2` (`2`) | `6` (`13`) | `51` (`58`) | `229` (`200`) | `108` (`98`) | `0.00%` |
-| Harsh Desert Sun (ISO 160) | `8` (`16`) | `44` (`51`) | `82` (`84`) | `190` (`167`) | `75` (`64`) | `0.00%` |
-| River & Rock (ISO 160) | `5` (`11`) | `28` (`37`) | `98` (`97`) | `209` (`182`) | `154` (`124`) | `0.00%` |
-| Architectural Louvers (ISO 320) | `2` (`0`) | `2` (`1`) | `13` (`22`) | `176` (`155`) | `89` (`91`) | `0.00%` |
-| Studio High-DR (ISO 500) | `2` (`1`) | `6` (`13`) | `51` (`57`) | `250` (`235`) | `114` (`102`) | `0.00%` |
-| Subway Platform (ISO 1250) | `2` (`1`) | `4` (`9`) | `15` (`25`) | `224` (`193`) | `38` (`40`) | `0.00%` |
-| Night Neon Puddle (ISO 12800) | `1` (`0`) | `2` (`0`) | `3` (`3`) | `252` (`243`) | `8` (`17`) | `0.21%` |
+| Portrait / Window (ISO 320) | `3` (`5`) | `10` (`21`) | `52` (`66`) | `240` (`226`) | `112` (`110`) | `0.04%` |
+| Harsh Desert Sun (ISO 160) | `6` (`13`) | `21` (`35`) | `48` (`60`) | `144` (`150`) | `56` (`56`) | `0.00%` |
+| River & Rock (ISO 160) | `4` (`9`) | `13` (`26`) | `60` (`72`) | `165` (`166`) | `123` (`118`) | `0.00%` |
+| Architectural Louvers (ISO 320) | `2` (`1`) | `3` (`5`) | `17` (`30`) | `189` (`182`) | `91` (`102`) | `0.00%` |
+| Studio High-DR (ISO 500) | `3` (`4`) | `10` (`21`) | `51` (`65`) | `252` (`252`) | `119` (`116`) | `0.50%` |
+| Subway Platform (ISO 1250) | `3` (`5`) | `7` (`16`) | `19` (`32`) | `237` (`220`) | `36` (`40`) | `0.21%` |
+| Night Neon Puddle (ISO 12800) | `1` (`0`) | `2` (`1`) | `3` (`6`) | `252` (`252`) | `9` (`21`) | `0.32%` |
 
 ---
 
@@ -94,6 +94,6 @@ To eliminate single-photographer or single-scanner bias, this preset is cross-ch
 
 ## 6. Field Notes for Ricoh GR IV Monochrome
 
-- **Signature look:** Ultra-clean, velvety fine-art precision — the finest grain in the entire 12-film catalog (Z5 RMS 3.45/255), clean deep blacks, silky highlight gradients, and jewel-like detail.
+- **Signature look:** Ultra-clean, velvety fine-art precision — the finest grain of any ISO 100 stock in the catalog (Z5 RMS 3.49/255), clean deep blacks, silky highlight gradients, and jewel-like detail.
 - **Best subjects on GR IV Monochrome:** Night long exposures (Acros's legendary reciprocity hallmark), minimalist architecture, fine-art landscapes, studio portraits. Pair with a physical green/yellow-green filter on the GR IV Monochrome to echo Acros's orthopanchromatic red-channel darkening.
-- **Contrast vs family peers:** Finer grain and silkier highlight roll-off than Kodak T-Max 100; cleaner, deeper blacks and dramatically finer texture than Ilford FP4+ 125.
+- **Contrast vs family peers:** Finer grain and silkier highlight roll-off than Kodak T-Max 100; cleaner, deeper blacks and dramatically finer texture than Ilford FP4+ 125; smoother and gentler than its Grade 4 sister stock (`25-fuji-acros-100-hard-print`).

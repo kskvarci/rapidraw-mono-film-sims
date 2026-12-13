@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Generates all 22 standardized scientific film dossiers, docs/darkroom-toning.md,
+"""Generates all 27 standardized scientific film dossiers, docs/darkroom-toning.md,
 samples/MANIFEST.md, and README.md.
 
 Reads single-source-of-truth data from:
@@ -19,7 +19,13 @@ from typing import Any
 REPO = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(REPO / "scripts"))
 
-from film_catalog import DARKROOM_TONERS, FILMS, FILMS_BY_SLUG
+from film_catalog import (
+    DARKROOM_TONERS,
+    FILMS,
+    FILMS_BY_SLUG,
+    PRESET_GROUPS,
+    TONING_FOLDER_NAME,
+)
 
 METRICS = json.loads((REPO / "data" / "validation_metrics.json").read_text())
 SCANS = json.loads((REPO / "samples" / "real-film-scans" / "sources.json").read_text())
@@ -106,7 +112,7 @@ NARRATIVES: dict[str, dict[str, str]] = {
             "midtone roundness."
         ),
         "field_notes": (
-            "- **Signature look:** Balanced classic medium-speed gradation, fine tight cubic grain (Z5 RMS 6.98/255), natural shadow separation, and graceful highlight roll-off.\n"
+            "- **Signature look:** Balanced classic medium-speed gradation, fine tight cubic grain (Z5 RMS 7.05/255), natural shadow separation, and graceful highlight roll-off.\n"
             "- **Best subjects on GR IV Monochrome:** Daylight landscapes, architecture, studio portraits, travel photography where you want classic silver character without 400-speed grit.\n"
             "- **Contrast vs family peers:** Finer and tighter than HP5+ 400; warmer and less clinical than Kodak T-Max 100; slightly calmer and more open in the shadows than Ilford Pan F Plus 50."
         ),
@@ -123,7 +129,7 @@ NARRATIVES: dict[str, dict[str, str]] = {
             "at 15 cycles/mm (chemical adjacency edge effects) with 63/200 lpmm resolving power and ultra-fine RMS 8 granularity."
         ),
         "field_notes": (
-            "- **Signature look:** Razor-sharp architectural clarity, crisp deep blacks, linear silvery midtones, luminous unmuddied highlights, and virtually invisible ultra-fine grain (Z5 RMS 4.39/255).\n"
+            "- **Signature look:** Razor-sharp architectural clarity, crisp deep blacks, linear silvery midtones, luminous unmuddied highlights, and virtually invisible ultra-fine grain (Z5 RMS 4.49/255).\n"
             "- **Best subjects on GR IV Monochrome:** Fine-art landscapes, architecture, product/still life, intricate textures where the GR IV Monochrome's CFA-free 26MP sensor shines.\n"
             "- **Contrast vs family peers:** Crisper, cleaner, and more linear than FP4+ 125 and Plus-X 125; marginally coarser and slightly punchier in midtones than Fuji Acros 100 II."
         ),
@@ -140,9 +146,9 @@ NARRATIVES: dict[str, dict[str, str]] = {
             "blacks and sculpted micro-contrast — demanding careful exposure in harsh light just like the real ISO 50 film."
         ),
         "field_notes": (
-            "- **Signature look:** Rich, authoritative slow-speed contrast, deep ink blacks, gleaming highlight peaks, crisp micro-acutance, and ultra-fine grain (Z5 RMS 3.89/255).\n"
+            "- **Signature look:** Rich, authoritative slow-speed contrast, deep ink blacks, gleaming highlight peaks, crisp micro-acutance, and ultra-fine grain (Z5 RMS 3.99/255).\n"
             "- **Best subjects on GR IV Monochrome:** Sculptural still life, overcast landscapes needing bite, architectural geometry, bright daylight portraiture.\n"
-            "- **Contrast vs family peers:** Punchiest, most graphic slow-speed stock in the collection — noticeably higher contrast than FP4+ 125, T-Max 100, and Acros 100 II."
+            "- **Contrast vs family peers:** Punchiest classic slow-speed stock alongside Agfa APX 25 — noticeably higher contrast than FP4+ 125, T-Max 100, and Acros 100 II."
         ),
     },
     "07-kodak-plus-x-125": {
@@ -158,7 +164,7 @@ NARRATIVES: dict[str, dict[str, str]] = {
             "Kodak's signature livelier upper-midtone sparkle."
         ),
         "field_notes": (
-            "- **Signature look:** Creamy vintage editorial tonality, open flattering shadows (`p25=16`), sparkling upper-midtone skin luminescence (`p99=246`), and classic fine cubic silver grain.\n"
+            "- **Signature look:** Creamy vintage editorial tonality, open flattering shadows (`p25=9`), sparkling upper-midtone skin luminescence (`p99=239` on portrait, `252` on High-DR), and classic fine cubic silver grain (Z5 RMS 7.57/255).\n"
             "- **Best subjects on GR IV Monochrome:** Classic daylight portraits, editorial street photography, sunlit architecture, timeless 1960s-90s documentary frames.\n"
             "- **Contrast vs family peers:** More luminous highlight snap than Ilford FP4+ 125; warmer, softer shadows and richer classic grain than Kodak T-Max 100; much finer and cleaner than Tri-X 400."
         ),
@@ -175,7 +181,7 @@ NARRATIVES: dict[str, dict[str, str]] = {
             "from deep shadows to bright highlights, yielding open, unmuddied Zone II-III detail and crisp modern silver tonality."
         ),
         "field_notes": (
-            "- **Signature look:** Modern, razor-sharp 400-speed precision — tight fine tabular grain (Z5 RMS 7.20/255, matching 125-speed cubic films), open linear shadows (`p25=17`), and clean high-acutance micro-contrast.\n"
+            "- **Signature look:** Modern, razor-sharp 400-speed precision — tight fine tabular grain (Z5 RMS 7.27/255, matching 125-speed cubic films), open linear shadows (`p25=13`), and clean high-acutance micro-contrast.\n"
             "- **Best subjects on GR IV Monochrome:** Contemporary street photography, fast-moving reportage, crisp low-light interiors where you want speed without coarse Tri-X clumping.\n"
             "- **Contrast vs family peers:** Dramatically finer, tighter grain and straighter shadows than Tri-X 400 and HP5+ 400; crisper silver bite than XP2 Super 400."
         ),
@@ -193,7 +199,7 @@ NARRATIVES: dict[str, dict[str, str]] = {
             "that turns shadows and midtones into impressionistic atmospheric texture."
         ),
         "field_notes": (
-            "- **Signature look:** Smoky, lifted charcoal black floor (`y@0 = 11.5`), velvety non-clipping highlights (`0.00%` clip on Studio High-DR), and large, cinematic popcorn grain (Z5 RMS 17.58/255).\n"
+            "- **Signature look:** Smoky, lifted charcoal black floor (`y@0 = 7.0`), velvety non-clipping highlights (`0.00%` clip on Studio High-DR), and large, cinematic popcorn grain (Z5 RMS 17.88/255).\n"
             "- **Best subjects on GR IV Monochrome:** Late-night street scenes, concerts, dimly lit bars/subways, moody high-ISO portraits (pairs beautifully with GR4M ISO 3200-16000 frames).\n"
             "- **Contrast vs family peers:** Far softer, smokier, and more atmospheric than Tri-X Pushed +2 (EI 1600) — lifted shadows vs Tri-X Push's crushed graphic ink blacks."
         ),
@@ -210,9 +216,9 @@ NARRATIVES: dict[str, dict[str, str]] = {
             "while extended development drives Zone VI-VIII highlights steeply upward and swells metallic silver clumps to ~24 RMS."
         ),
         "field_notes": (
-            "- **Signature look:** High-drama, graphic 'are-bure-boke' street contrast — crushed inky shadows (`p25=3`), searing luminous highlights (`IQR=151`), pronounced silver clumping (Z5 RMS 15.72/255), and gritty edge bite.\n"
+            "- **Signature look:** High-drama, graphic 'are-bure-boke' street contrast — crushed inky shadows (`p25=2`), searing luminous highlights (`IQR=118–128`), pronounced silver clumping (Z5 RMS 16.46/255), and gritty edge bite.\n"
             "- **Best subjects on GR IV Monochrome:** High-energy street photography, nocturnal neon/headlights, rainy reflections, stark graphic silhouettes.\n"
-            "- **Contrast vs family peers:** Dramatic opposite of Ilford Delta 3200 — instead of smoky lifted shadows, Tri-X +2 delivers ruthless graphic black-and-white punch."
+            "- **Contrast vs family peers:** Dramatic opposite of Ilford Delta 3200 — instead of smoky lifted shadows, Tri-X +2 delivers ruthless graphic black-and-white punch; far grittier than the clean Japanese hard-print stocks (`23–27`)."
         ),
     },
     "11-fuji-acros-100": {
@@ -229,9 +235,9 @@ NARRATIVES: dict[str, dict[str, str]] = {
             "our preset accurately captures its tonal curve, ultra-clear black anchor, and silky micro-grain."
         ),
         "field_notes": (
-            "- **Signature look:** Ultra-clean, velvety fine-art precision — the finest grain in the entire 12-film catalog (Z5 RMS 3.45/255), clean deep blacks, silky highlight gradients, and jewel-like detail.\n"
+            "- **Signature look:** Ultra-clean, velvety fine-art precision — the finest grain of any ISO 100 stock in the catalog (Z5 RMS 3.49/255), clean deep blacks, silky highlight gradients, and jewel-like detail.\n"
             "- **Best subjects on GR IV Monochrome:** Night long exposures (Acros's legendary reciprocity hallmark), minimalist architecture, fine-art landscapes, studio portraits. Pair with a physical green/yellow-green filter on the GR IV Monochrome to echo Acros's orthopanchromatic red-channel darkening.\n"
-            "- **Contrast vs family peers:** Finer grain and silkier highlight roll-off than Kodak T-Max 100; cleaner, deeper blacks and dramatically finer texture than Ilford FP4+ 125."
+            "- **Contrast vs family peers:** Finer grain and silkier highlight roll-off than Kodak T-Max 100; cleaner, deeper blacks and dramatically finer texture than Ilford FP4+ 125; smoother and gentler than its Grade 4 sister stock (`25-fuji-acros-100-hard-print`)."
         ),
     },
     "12-kodak-double-x-5222": {
@@ -249,7 +255,7 @@ NARRATIVES: dict[str, dict[str, str]] = {
             "echoing cinema stock hand-spooled without remjet backing."
         ),
         "field_notes": (
-            "- **Signature look:** Authentic 35mm theatrical silver-screen noir — deep dramatic cinema shadows (`p25=6`), glowing backlit halation (`glowAmount=9`), sculpted midtone contrast (`IQR=140`), and classic 1960s cinema grain (Z5 RMS 9.86/255).\n"
+            "- **Signature look:** Authentic 35mm theatrical silver-screen noir — deep dramatic cinema shadows (`p25=4`), glowing backlit halation (`glowAmount=9`), sculpted midtone contrast (`IQR=119–127`), and classic 1960s cinema grain (Z5 RMS 10.11/255).\n"
             "- **Best subjects on GR IV Monochrome:** Atmospheric street photography, moody backlit portraits, nighttime cinema frames, dramatic indoor window light.\n"
             "- **Contrast vs family peers:** Richer shadow depth and stronger cinema highlight glow than Tri-X 400; more nuanced midtone gradation and less extreme highlight clip than Tri-X Pushed +2."
         ),
@@ -267,7 +273,7 @@ NARRATIVES: dict[str, dict[str, str]] = {
             "power rival T-Max 100 while preserving Ilford's signature creamy British midtone polish."
         ),
         "field_notes": (
-            "- **Signature look:** Modern ultra-fine Core-Shell elegance (Z5 RMS 4.73/255), luminous creamy highlights (`p99=251`), clean velvety blacks, and crisp architectural detail.\n"
+            "- **Signature look:** Modern ultra-fine Core-Shell elegance (Z5 RMS 4.78/255), luminous creamy highlights (`p99=252` on Studio High-DR), clean velvety blacks, and crisp architectural detail.\n"
             "- **Best subjects on GR IV Monochrome:** Fine-art landscapes, studio portraits, architectural minimalism, high-detail daylight scenes.\n"
             "- **Contrast vs family peers:** Slightly smoother highlight shoulder and rounder midtone transition than Kodak T-Max 100; marginally livelier highlight sparkle than Fuji Acros 100 II; much finer grain than FP4+ 125."
         ),
@@ -302,7 +308,7 @@ NARRATIVES: dict[str, dict[str, str]] = {
             "exhibits markedly crisper, denser RMS 18 tabular grain and noticeably punchier nocturnal contrast."
         ),
         "field_notes": (
-            "- **Signature look:** Crisp, gritty tabular low-light punch — tighter, sharper RMS 18 grain (Z5 RMS 13.48/255) than Delta 3200, subtly lifted charcoal floor (`y@0=6.5`), and zero highlight clip (`0.00%` on Studio High-DR).\n"
+            "- **Signature look:** Crisp, gritty tabular low-light punch — tighter, sharper RMS 18 grain (Z5 RMS 13.58/255) than Delta 3200, subtly lifted charcoal floor (`y@0=4.5`), and zero highlight clip (`0.00%` on Studio High-DR).\n"
             "- **Best subjects on GR IV Monochrome:** Night street photography, live music/jazz venues, dimly lit transit and interiors at ISO 3200-16000.\n"
             "- **Contrast vs family peers:** Tighter grain and crisper midtone snap than Ilford Delta 3200; far more shadow retention and highlight safety than Tri-X 400 Pushed +2."
         ),
@@ -319,7 +325,7 @@ NARRATIVES: dict[str, dict[str, str]] = {
             "On the street, Presto delivered Tri-X's graphic authority with nearly the grain refinement of T-Max 400."
         ),
         "field_notes": (
-            "- **Signature look:** Electric Japanese street contrast — deep graphic shadow anchor (`p25=7`), brisk expressive midtones (`IQR=130`), luminous clean highlights, and remarkably tight RMS 12 grain (Z5 RMS 8.52/255).\n"
+            "- **Signature look:** Electric Japanese street contrast — deep graphic shadow anchor (`p25=3`), brisk expressive midtones (`IQR=120–128`), luminous clean highlights, and remarkably tight RMS 12 grain (Z5 RMS 8.57/255).\n"
             "- **Best subjects on GR IV Monochrome:** Candid Tokyo-style street photography, high-energy urban architecture, sunlit shadows, reportage.\n"
             "- **Contrast vs family peers:** Deeper shadow drop and finer grain than Kodak Tri-X 400; substantially punchier and darker in the shadows than Ilford HP5+ 400 and Delta 400."
         ),
@@ -333,11 +339,11 @@ NARRATIVES: dict[str, dict[str, str]] = {
             "what no other ultra-fast film could: delivering true EI 1600 low-light speed with astonishingly low base+fog "
             "(`D_min = 0.23`), remarkably tight RMS 16 grain (matching standard 400-speed HP5+!), and moody, high-drama shadows. "
             "Digitizing Fujifilm Data Sheet AF3-071E (p. 6, D-76 5.25 min) confirms its signature rapid development curve: a steep "
-            "drop through the shadow toe into rich noir blacks (`p25=6`), luminous sculpted midtones, and a forgiving shoulder "
-            "that tames bare tungsten bulbs and streetlamps (`0.01%` clip on Studio High-DR)."
+            "drop through the shadow toe into rich noir blacks (`p25=4`), luminous sculpted midtones, and a forgiving shoulder "
+            "that tames bare tungsten bulbs and streetlamps (`0.03%` clip on Studio High-DR)."
         ),
         "field_notes": (
-            "- **Signature look:** Sleek available-light noir — inkier shadows and dramatically finer, cleaner grain (Z5 RMS 11.02/255) than Delta 3200 or pushed Tri-X, with controlled nocturnal highlights.\n"
+            "- **Signature look:** Sleek available-light noir — inkier shadows and dramatically finer, cleaner grain (Z5 RMS 11.10/255) than Delta 3200 or pushed Tri-X, with controlled nocturnal highlights.\n"
             "- **Best subjects on GR IV Monochrome:** Rainy night streets, jazz clubs, dimly lit cafes, dramatic available-light portraits.\n"
             "- **Contrast vs family peers:** Finer grain and deeper blacks than Kodak T-Max P3200 and Ilford Delta 3200; smoother highlight preservation than Tri-X 400 Pushed +2."
         ),
@@ -349,13 +355,13 @@ NARRATIVES: dict[str, dict[str, str]] = {
         "physics": (
             "Before Agfa-Gevaert ceased coating APX 25 in Leverkusen in 2001, Agfapan APX 25 was revered across Europe as the "
             "pinnacle of slow-speed classic cubic silver emulsions — the quintessential partner for Agfa Rodinal. Exact PDF vector "
-            "extraction from Agfa Technical Data Sheet F-PF-E3 (p. 6) reveals a deep, sculptural shadow toe (`y@0=2.0`) paired with "
-            "extraordinary upper-midtone brilliance (`x=166 -> y=204.2`, `x=194 -> y=240.8`) and razor-sharp micro-acutance "
+            "extraction from Agfa Technical Data Sheet F-PF-E3 (p. 6) reveals a deep, sculptural shadow toe (`y@0=1.0`) paired with "
+            "extraordinary upper-midtone brilliance (`x=166 -> y=184.4`, `x=194 -> y=224.6`) and razor-sharp micro-acutance "
             "(65/200 lpmm, RMS 7.0). Unlike flat modern tabular films, APX 25 produces a glowing, architectural silver sheen with "
             "chiseled edge contrast."
         ),
         "field_notes": (
-            "- **Signature look:** Chiseled Germanic fine-art brilliance — velvety deep blacks, bold sculptural upper-midtones, crisp Rodinal-style edge acutance (`clarity=8, structure=12`), and ultra-fine RMS 7 grain (Z5 RMS 3.47/255).\n"
+            "- **Signature look:** Chiseled Germanic fine-art brilliance — velvety deep blacks, bold sculptural upper-midtones, crisp Rodinal-style edge acutance (`clarity=8, structure=12`), and ultra-fine RMS 7 grain (Z5 RMS 3.53/255).\n"
             "- **Best subjects on GR IV Monochrome:** Architecture, fine-art landscapes, studio still life, dramatic bright-daylight geometry.\n"
             "- **Contrast vs family peers:** Brighter, more chiseled upper-midtones than Fuji Acros 100 II and Kodak T-Max 100; slightly cleaner highlight polish than Ilford Pan F Plus 50; slightly more organic grain than Kodak Technical Pan."
         ),
@@ -368,11 +374,11 @@ NARRATIVES: dict[str, dict[str, str]] = {
             "The original Leverkusen-coated Agfa APX 100 (distinct from later Kentmere-coated rebadges) was Europe's beloved "
             "100-speed portrait, fashion, and travel film — famed for its classic tonal richness when paired with Rodinal 1+25 or "
             "Refinal. Exact PDF vector extraction from Agfa Technical Data Sheet F-PF-E3 (p. 6) reveals a noticeably more open, "
-            "forgiving shadow toe than APX 25 (`p25=13` vs `9`), a smooth, authoritative midtone curve (`gamma = 0.71`), luminous "
+            "forgiving shadow toe than APX 25 (`p25=12` vs `6`), a smooth, authoritative midtone curve (`gamma = 0.71`), luminous "
             "Zone VIII highlights, and crisp classic cubic grain (RMS 9.0, 50/150 lpmm) with palpable silver texture."
         ),
         "field_notes": (
-            "- **Signature look:** Classic European medium-speed poise — open expressive shadows (`p25=13`), balanced sculptural midtones, luminous highlights, and crisp RMS 9 cubic grain (Z5 RMS 6.28/255).\n"
+            "- **Signature look:** Classic European medium-speed poise — open expressive shadows (`p25=12`), balanced sculptural midtones, luminous highlights, and crisp RMS 9 cubic grain (Z5 RMS 6.32/255).\n"
             "- **Best subjects on GR IV Monochrome:** Natural-light portraits, European street and travel photography, daylight landscapes.\n"
             "- **Contrast vs family peers:** More open shadows and gentler contrast than Agfa APX 25; slightly crisper edge bite than Ilford FP4+ 125; warmer, more organic grain than Kodak T-Max 100."
         ),
@@ -388,13 +394,13 @@ NARRATIVES: dict[str, dict[str, str]] = {
             "from `D_min = 0.067` (pure clear highlights) down to **`D_max = 3.01`** (bottomless projector blacks — nearly 10× "
             "deeper optical density than fiber paper!). Exact PDF vector extraction of the descending reversal curve from Agfa "
             "Technical Data Sheet F-PF-E14 (p. 6, `gamma = -2.30`), mapped directly through slide transmittance `T = 10^-D`, "
-            "reproduces Scala's unmistakable three-dimensional transparency pop: jet-black shadows (`y@0=1.0`, `p25=2`), dramatic "
+            "reproduces Scala's unmistakable three-dimensional transparency pop: jet-black shadows (`y@0=0.0`, `p25=1`), dramatic "
             "sculpted midtones, razor-clean specular whites (`255.0`), and tight RMS 11 slide grain."
         ),
         "field_notes": (
-            "- **Signature look:** Unmistakable B&W slide transparency depth — bottomless `D_max 3.01` projector blacks (`p25=2`), vivid direct-positive midtone presence (`IQR=137`), sparkling clear-base whites, and crisp RMS 11 grain (Z5 RMS 7.24/255).\n"
+            "- **Signature look:** Unmistakable B&W slide transparency depth — bottomless `D_max 3.01` projector blacks (`p25=1`), vivid direct-positive midtone presence (`IQR=121–129`), sparkling clear-base whites, and crisp RMS 11 grain (Z5 RMS 7.30/255).\n"
             "- **Best subjects on GR IV Monochrome:** High-impact street photography, sunlit architecture, dramatic portraiture, overcast scenes that come alive with slide-film punch. Meter carefully for highlights, just as with real slide film.\n"
-            "- **Contrast vs family peers:** Deepest optical blacks and most dramatic three-dimensional slide presence in the entire 22-film collection — cleaner and sharper than Tri-X Pushed +2, richer and bolder than any negative film."
+            "- **Contrast vs family peers:** Deepest optical blacks among the 22 classic stocks — cleaner and sharper than Tri-X Pushed +2, with a unique direct-positive transparency presence distinct from negative-paper cascades."
         ),
     },
     "21-kodak-technical-pan": {
@@ -412,9 +418,9 @@ NARRATIVES: dict[str, dict[str, str]] = {
             "orange (#21) or light-red (#25) glass filter."
         ),
         "field_notes": (
-            "- **Signature look:** Virtually grainless microfilm clarity (Z5 RMS 0.98/255 — lowest in the 22-film catalog!), porcelain-smooth linear continuous tones, deep crisp blacks, and razor-sharp micro-acutance (`clarity=9, structure=13`).\n"
+            "- **Signature look:** Virtually grainless microfilm clarity (Z5 RMS 1.06/255 — lowest in the entire 27-film catalog!), porcelain-smooth linear continuous tones, deep crisp blacks, and razor-sharp micro-acutance (`clarity=9, structure=13`).\n"
             "- **Best subjects on GR IV Monochrome:** Fine-art landscapes, ultra-detailed architecture, macro/botanical studies, porcelain-skin portraits (add a physical orange/red lens filter to emulate Tech Pan's 690 nm extended-red response).\n"
-            "- **Contrast vs family peers:** Virtually zero grain even compared to Fuji Acros 100 II and Agfa APX 25; smoother, less exaggerated highlight shoulder than Pan F+ 50 and APX 25."
+            "- **Contrast vs family peers:** Virtually zero grain even compared to Fuji Acros 100 II and Agfa APX 25; smoother, less exaggerated highlight shoulder than Pan F+ 50 and APX 25; gentler pictorial tone curve than its HC-110 Hard sibling (`27-kodak-techpan-hc110-hard`)."
         ),
     },
     "22-fomapan-400-action": {
@@ -426,14 +432,103 @@ NARRATIVES: dict[str, dict[str, str]] = {
             "Action is the last surviving affordable classic-recipe 400-speed film with genuine vintage quirks. Exact PDF vector "
             "extraction from Foma Bohemia's official Technical Data Sheet (p. 4, Microphen 9 min) reveals why Fomapan 400 looks "
             "unmistakably different from Kodak and Ilford: its true shadow speed sits closer to EI 250-320, producing an abrupt, "
-            "graphic shadow toe that drops deep shadows quickly into dark charcoal (`p25=5`), followed by bold punchy midtones, "
-            "an early protective highlight roll-off (`0.00%` clip on Studio High-DR!), classic halation bloom (`glowAmount=8`), "
+            "graphic shadow toe that drops deep shadows quickly into dark charcoal (`p25=3`), followed by bold punchy midtones, "
+            "an early protective highlight roll-off (`0.04%` clip on Studio High-DR), classic halation bloom (`glowAmount=8`), "
             "and gritty, nostalgic RMS 17.5 cubic grain."
         ),
         "field_notes": (
-            "- **Signature look:** Authentic old-world Eastern European film grit — abrupt graphic shadows (`p25=5`), punchy nostalgic midtones, gentle halation-kissed highlights (`0.00%` clip), and chunky RMS 17.5 cubic grain (Z5 RMS 11.95/255).\n"
+            "- **Signature look:** Authentic old-world Eastern European film grit — abrupt graphic shadows (`p25=3`), punchy nostalgic midtones, gentle halation-kissed highlights (`0.04%` clip on High-DR), and chunky RMS 17.5 cubic grain (Z5 RMS 12.10/255).\n"
             "- **Best subjects on GR IV Monochrome:** Gritty documentary, vintage-mood street frames, overcast industrial/urban textures, atmospheric portraits.\n"
             "- **Contrast vs family peers:** Heavier shadow drop and grittier texture than HP5+ 400; more vintage halation and gentler highlight ceiling than Kodak Tri-X 400; rougher and less modern than Fuji Neopan 400 Presto."
+        ),
+    },
+    "23-fuji-neopan-ss-100-seagull": {
+        "era": "1960s-2000s (classic Tokyo street & Oriental Seagull G-4 silver-gelatin printing)",
+        "grain_type": "Fine Japanese cubic silver halide (clean midtone bite, low granularity)",
+        "chemistry": "Fujidol / Kodak D-76 (20 °C, 6.5 min, CI ~0.62) printed on Oriental Seagull G-4 Fiber",
+        "physics": (
+            "Before the Provoke movement pushed 400-speed emulsions to brutal grain, Tokyo street masters like Shomei Tomatsu, "
+            "Ikko Narahara, and classic Showa-era reportage photographers frequently paired medium-speed Fuji Neopan emulsions with "
+            "Oriental New Seagull glossy fiber paper and semi-condenser enlargers (Callier Q = 1.09). Cascading the digitized "
+            "Fujifilm Neopan D-log H curve through an Oriental Seagull G-4 (Grade 3.9) paper model with ICC Black-Point Compensation "
+            "produces bold, obsidian-leaning Zone II-III blacks (`Z3 ~ 18`), an assertive ~70 sRGB/EV midtone slope, and luminous "
+            "pearl highlights — all while keeping grain tight and refined (Z5 RMS 4.50/255) so the Ricoh GR IV Monochrome lens's "
+            "micro-acutance shines unhindered."
+        ),
+        "field_notes": (
+            "- **Signature look:** Clean, authoritative Tokyo street print — deep ink-black shadows, energetic ~70/EV midtone snap, clean luminous highlights, and fine controlled silver texture (`grainAmount=18`, Z5 RMS 4.50/255).\n"
+            "- **Best subjects on GR IV Monochrome:** Everyday high-contrast street photography, sunlit alleyways, crisp architectural geometry, candid urban portraits.\n"
+            "- **Contrast vs family peers:** Noticeably punchier and darker in the shadows than standard Fuji Neopan 400 Presto, yet far cleaner and smoother than Tri-X Pushed 1600; the most versatile daily driver among the 5 Japanese hard-print stocks."
+        ),
+    },
+    "24-fuji-neopan-400-shinjuku-hard": {
+        "era": "1970s-1990s (Shinjuku nocturnal street & Moriyama-era Grade 4.5 silver-gelatin print)",
+        "grain_type": "Fine-to-medium Japanese cubic halide (tight graphic silver, zero mush)",
+        "chemistry": "Fujifilm Microfine / D-76 (20 °C, 8.75 min) -> Oriental Seagull G-4.5 Glossy Fiber",
+        "physics": (
+            "Channeling the stark graphic geometry of Showa-era Shinjuku street photography — Daido Moriyama's *Farewell Photography* "
+            "and Nobuyoshi Araki's hard-printed Tokyo nights — without drowning the GR IV Monochrome's 25.7 MP sensor in heavy grain. "
+            "Cascading the official Fujifilm Neopan 400 AF3-029E D-log H curve (condenser Q = 1.11, -1/3 stop shadow anchor) through "
+            "a steep Oriental New Seagull G-4.5 glossy fiber model drives Zone III shadows into velvety obsidian ink (`Z3 ~ 3`) while "
+            "snapping midtones at ~88 sRGB/EV. Procedural grain stays deliberately restrained (Z5 RMS 5.52/255) with crisp micro-acutance "
+            "(`clarity=10, structure=14`) and subtle nocturnal specular halation (`glowAmount=4`)."
+        ),
+        "field_notes": (
+            "- **Signature look:** Dramatic Shinjuku noir print — obsidian blacks (`Z3 ~ 3`), electric ~88/EV midtone bite, gleaming wet-asphalt highlights, and disciplined fine-medium grain (`grainAmount=22`, Z5 RMS 5.52/255).\n"
+            "- **Best subjects on GR IV Monochrome:** Night neon street scenes, hard noon shadows, stark human silhouettes, rainy Tokyo-style urban frames.\n"
+            "- **Contrast vs family peers:** Substantially steeper and darker than Neopan SS 100 Seagull and Tri-X Pushed 1600, with roughly one-third the grain of Tri-X Pushed; slightly less binary than Minicopy HR II."
+        ),
+    },
+    "25-fuji-acros-100-hard-print": {
+        "era": "2000s-present (Fujifilm Super Fine-Sigma tabular emulsion on hard Grade 4.15 paper)",
+        "grain_type": "Super Fine-Sigma ultra-fine hexagonal tabular grain (datasheet RMS 7)",
+        "chemistry": "Kodak D-76 / Fuji Microfine (20 °C, 7 min) -> Glossy Neutral Fiber Grade 4.15",
+        "physics": (
+            "Fujifilm Neopan 100 Acros II's orthopanchromatic Super Fine-Sigma crystals (RMS 7, 200 lpmm) are famed for razor-clean "
+            "tonality and near-invisible grain. When darkroom printers take an Acros negative onto Grade 4.15 hard glossy silver "
+            "fiber paper under a semi-condenser enlarger (Callier Q = 1.04), the result marries modern microfilm-adjacent cleanliness "
+            "with bold graphic contrast: deep shadow blacks (`Z3 ~ 19`), an incisive ~73 sRGB/EV midtone curve, crisp specular sparkle, "
+            "and whisper-quiet grain (Z5 RMS 2.50/255)."
+        ),
+        "field_notes": (
+            "- **Signature look:** Modern architectural gallery print — razor-clean micro-detail (`clarity=9, structure=13`), deep glossy blacks, punchy ~73/EV midtones, and whisper-fine grain (`grainAmount=10`, Z5 RMS 2.50/255).\n"
+            "- **Best subjects on GR IV Monochrome:** Minimalist street geometry, Brutalist concrete, stark portraits, mist-and-stone landscapes where grain would distract.\n"
+            "- **Contrast vs family peers:** Same ultra-clean Super Fine-Sigma DNA as standard Acros 100 II (`11-fuji-acros-100`), stepped up to Grade 4.15 for immediate graphic punch; cleaner grain than Neopan SS 100 Seagull."
+        ),
+    },
+    "26-fuji-minicopy-hr-ii": {
+        "era": "1970s-2000s (Japanese avant-garde high-contrast document microfilm & Provoke-era hard print)",
+        "grain_type": "Ultra-fine orthopanchromatic document microfilm (near-grainless high acutance)",
+        "chemistry": "Compensating POTA / dilute D-76 -> Oriental New Seagull G-5 / Grade 4.75 Paper",
+        "physics": (
+            "Fujifilm Neopan Minicopy HR II — prized by Japanese graphic artists and experimental street photographers alongside Kodak "
+            "Kodalith and High Contrast Copy — is an ultra-fine-grain document microfilm emulsion (300+ lpmm) with virtually zero "
+            "visible grain and an extraordinarily steep characteristic curve. Modeled with an aggressive high-acutance graphic cascade "
+            "(Oriental New Seagull G-5 / Grade 4.75, Callier Q = 1.07, ICC Black-Point Compensation), shadows collapse decisively into "
+            "sumi-ink black below Zone III (`Z3 ~ 1`) while midtones surge at ~98 sRGB/EV into chalk-bright concrete highlights — yet "
+            "our strictly unimodal S-curve solver preserves silky continuous gradation across Zone IV-VI without digital posterization."
+        ),
+        "field_notes": (
+            "- **Signature look:** Stark ink-on-baryta Japanese graphic print — jet-black shadows (`Z3 ~ 1`), razor-steep ~98/EV midtones, surgical sharpness (`clarity=12, structure=15`), and near-zero grain (`grainAmount=6`, Z5 RMS 1.53/255).\n"
+            "- **Best subjects on GR IV Monochrome:** High-key minimalist geometry, harsh midday shadows, silhouetted street figures, stark signage and architectural abstractions.\n"
+            "- **Contrast vs family peers:** The boldest, steepest contrast stock in the entire 27-film catalog, while remaining nearly grainless — pure graphic monochrome power."
+        ),
+    },
+    "27-kodak-techpan-hc110-hard": {
+        "era": "1980-2004 (Kodak Technical Pan 2415 pictorial HC-110 high-contrast development)",
+        "grain_type": "Ultra-fine extended-red micro-emulsion (datasheet RMS ~4.5, 320 lpmm)",
+        "chemistry": "Kodak HC-110 Dilution F (CI ~1.15) -> Grade 4.15 Glossy Neutral Fiber Paper",
+        "physics": (
+            "Whereas standard Kodak Technical Pan in Technidol LC tames the emulsion down to a gentle pictorial gamma (CI = 0.65), "
+            "developing Technical Pan 2415 in Kodak HC-110 Dilution F (Kodak P-255, CI ~1.15) unleashes its legendary high-contrast "
+            "pictorial personality: razor-sharp 320 lpmm resolving power, virtually nonexistent grain (Z5 RMS 1.29/255), obsidian "
+            "blacks (`Z3 ~ 5`), and a commanding ~80 sRGB/EV midtone sweep printed on Grade 4.15 glossy fiber paper — delivering an "
+            "unmistakable liquid-mercury gallery print aesthetic with zero halation (`glowAmount=0`)."
+        ),
+        "field_notes": (
+            "- **Signature look:** Porcelain-clean high-contrast gallery print — virtually grainless (`grainAmount=5`, Z5 RMS 1.29/255), deep obsidian blacks (`Z3 ~ 5`), crisp ~80/EV midtone separation, and exquisite lens micro-acutance (`clarity=11, structure=15`).\n"
+            "- **Best subjects on GR IV Monochrome:** Fine-art architecture, dramatic chiaroscuro street photography, sharp studio/window portraits, graphic urban minimalism.\n"
+            "- **Contrast vs family peers:** Dramatically punchier than standard Technidol Tech Pan (`21-kodak-technical-pan`); smoother and more graduated than Fuji Minicopy HR II (`26-fuji-minicopy-hr-ii`) with even finer grain than Acros Hard Print."
         ),
     },
 }
@@ -481,11 +576,12 @@ def write_film_dossier(film: dict[str, Any]) -> None:
     peer_links = ", ".join(
         f"[{FILMS_BY_SLUG[p]['name']}](./{p}.md)" for p in film["peers"]
     )
+    folder_name = next(g["name"] for g in PRESET_GROUPS if slug in g["slugs"])
 
     md = f"""# {film['num']:02d}. {film['name']}
 
 **Preset file:** [`presets/{slug}.json`](../../presets/{slug}.json)
-**Family:** {film['family']}  |  **Era:** {nar['era']}
+**RapidRAW Folder:** `{folder_name}`  |  **Family:** {film['family']}  |  **Era:** {nar['era']}
 **Family peers:** {peer_links}
 
 ---
@@ -516,11 +612,11 @@ def write_film_dossier(film: dict[str, Any]) -> None:
 
 ## 3. Sensitometry & Post-AgX Transfer Curve
 
-The tone curve is derived by cascading the digitized manufacturer D–log H negative curve through the darkroom print model (`{film['paper_model']}`), applying ICC Black Point Compensation (paper `D-max = 2.05` -> display `0.008–0.045`), and inverting against RapidRAW v1.7.0's AgX tone mapper with the Ricoh GR IV Monochrome sensor baseline (`-0.5115 EV`).
+The tone curve is derived by cascading the digitized manufacturer D–log H negative curve through the darkroom print model (`{film['paper_model']}`), applying relative-colorimetric ICC Black-Point Compensation so paper `D-max` maps cleanly to deep display blacks, and inverting against RapidRAW v1.7.2's darktable-AgX tone mapper with strictly unimodal S-curve slope continuity.
 
 ![{film['name']} Transfer Curve](../../renders/films/{slug}/01-transfer-curve.png)
 
-### RapidRAW v1.7.0 Luma Curve Knots (Fritsch-Carlson Hermite)
+### RapidRAW v1.7.2 Luma Curve Knots (Fritsch-Carlson Hermite)
 
 | Input `x` (Post-AgX sRGB) | Output `y` (Film sRGB) | Delta (`y - x`) |
 |---:|---:|---:|
@@ -530,7 +626,7 @@ The tone curve is derived by cascading the digitized manufacturer D–log H nega
 
 ## 4. Empirical Multi-Lighting Validation (Ricoh GR IV Monochrome)
 
-Evaluated via the exact RapidRAW v1.7.0 GPU shader simulation (`scripts/rapidraw_sim.py`) across 7 diverse-lighting DPReview Ricoh GR IV Monochrome 14-bit LinearRaw DNGs (ISO 160 to ISO 12,800), honoring each frame's native `BlackLevel`, `WhiteLevel`, and `BaselineExposure`. Values in parentheses show **Default RapidRAW AgX** baseline for direct comparison.
+Evaluated directly through **RapidRAW v1.7.2's headless Vulkan GPU pipeline** (`baselineExposure: true`, matching the interactive GUI) across 7 diverse-lighting DPReview Ricoh GR IV Monochrome 14-bit LinearRaw DNGs (ISO 160 to ISO 12,800), honoring each frame's native `BlackLevel`, `WhiteLevel`, and `BaselineExposure`. Values in parentheses show **Default RapidRAW v1.7.2 AgX** baseline for direct comparison.
 
 ![{film['name']} 6-Scene Lighting Contact Sheet](../../renders/films/{slug}/02-lighting-contact-sheet.png)
 
@@ -571,10 +667,15 @@ def write_samples_manifest() -> None:
     dng_table = "\n".join(dng_rows)
 
     scan_rows = []
+    seen_scan_slugs: set[str] = set()
     total_scans = 0
     all_authors = set()
     for film in FILMS:
-        block = SCANS.get(film["scan_slug"], {})
+        s_slug = film["scan_slug"]
+        if s_slug in seen_scan_slugs:
+            continue
+        seen_scan_slugs.add(s_slug)
+        block = SCANS.get(s_slug, {})
         for sc in block.get("scans", []):
             total_scans += 1
             all_authors.add(f"{sc['platform']}:{sc['author']}")
@@ -641,22 +742,22 @@ def write_toning_doc() -> None:
         )
     details_md = "\n".join(details)
 
-    md = f"""# Stackable B&W Darkroom Paper Toners (RapidRAW v1.7.0 OKLab Engine)
+    md = f"""# Stackable B&W Darkroom Paper Toners (RapidRAW v1.7.2 OKLab Engine)
 
 In traditional darkroom silver-gelatin printing, film emulsion and paper toning are **two independent stages**: you choose your film stock for its tone curve, latitude, and silver grain, and then choose a chemical toning bath (selenium, sulfide sepia, gold chloride, warmtone chlorobromide paper, or ferric cyanotype) to shift the final print's shadow and highlight hue.
 
-RapidRAW v1.7.0 supports this exact two-stage darkroom workflow natively via **`presetType: "tool"`** presets and its perceptual **OKLab `monochromeToning`** shader (`src-tauri/src/shaders/shader.wgsl`).
+RapidRAW v1.7.2 supports this exact two-stage darkroom workflow natively via **`presetType: "tool"`** presets and its perceptual **OKLab `monochromeToning`** shader (`src-tauri/src/shaders/shader.wgsl`).
 
 ![Stackable B&W Darkroom Paper Toners Proof Sheet](../renders/overview/darkroom-toning-sheet.png)
 
 ---
 
-## How Stacking Works in RapidRAW v1.7.0
+## How Stacking Works in RapidRAW v1.7.2
 
 Inspecting RapidRAW's preset engine (`src/components/panel/right/PresetsPanel.tsx`, `applyPresetAdjustments`) confirms:
 
-1. **Apply any of the 22 film stocks** from the **`B&W Film`** folder (`presetType: "style"`). This sets the film's AgX luma curve, micro-contrast, halation glow, and 35mm grain, and resets `monochromeToning` to neutral silver.
-2. **Click any of the 6 toners** in the **`B&W Darkroom Toning`** folder (`presetType: "tool"`). Because each toner JSON writes **only** `monochromeEnabled` and `monochromeToning`, RapidRAW's shallow merge (`{{ ...adjustments, ...preset.adjustments }}`) overlays the darkroom chemical tint **without altering your active film's curve, clarity, structure, glow, or grain**.
+1. **Apply any of the {len(FILMS)} film stocks** from one of the five shooting-intent **`B&W — 1..5`** folders (`presetType: "style"`). This sets the film's AgX luma curve, micro-contrast, halation glow, and 35mm grain, and resets `monochromeToning` to neutral silver.
+2. **Click any of the {len(DARKROOM_TONERS)} toners** in the **`{TONING_FOLDER_NAME}`** folder (`presetType: "tool"`). Because each toner JSON writes **only** `monochromeEnabled` and `monochromeToning`, RapidRAW's shallow merge (`{{ ...adjustments, ...preset.adjustments }}`) overlays the darkroom chemical tint **without altering your active film's curve, clarity, structure, glow, or grain**.
 3. **Dial the chemical dilution with RapidRAW's Preset Intensity slider** (`0%–100%`): RapidRAW's `mixAdjustments` smoothly interpolates `shadowSaturation` and `highlightSaturation`, behaving just like diluting a selenium or sepia tray from 1:9 down to 1:30.
 4. **Switching film stocks resets toning cleanly back to neutral**, preventing accidental color casts when auditing another emulsion.
 
@@ -678,27 +779,40 @@ Inspecting RapidRAW's preset engine (`src/components/panel/right/PresetsPanel.ts
 
 
 def write_readme() -> None:
-    total_scans = sum(SCANS.get(f["scan_slug"], {}).get("count", 0) for f in FILMS)
+    unique_scan_slugs = {f["scan_slug"] for f in FILMS}
+    total_scans = sum(SCANS.get(s, {}).get("count", 0) for s in unique_scan_slugs)
     all_authors = {
         f"{sc['platform']}:{sc['author']}"
-        for f in FILMS
-        for sc in SCANS.get(f["scan_slug"], {}).get("scans", [])
+        for s in unique_scan_slugs
+        for sc in SCANS.get(s, {}).get("scans", [])
     }
+    total_presets = len(FILMS) + len(DARKROOM_TONERS)
+    total_artifacts = len(FILMS) * 3 + 5
 
-    cat_rows = []
-    for f in FILMS:
-        slug = f["slug"]
-        m = METRICS["films"][slug]
-        ov = f["overrides"]
-        z5 = m["grain_z5"]
-        cat_rows.append(
-            f"| {f['num']:02d} | **[{f['name']}](docs/films/{slug}.md)** | {f['family']} "
-            f"| `{f['rms_granularity']}` | `{z5['z5_rms_255']:.1f}/255` (`{z5['px_per_cycle_6k']:.1f}px`) "
-            f"| `{ov['grainAmount']}/{ov['grainSize']}/{ov['grainRoughness']}` "
-            f"| {m['real_scans_count']} scans ({m['real_scans_unique_authors']} authors) "
-            f"| [`{slug}.json`](presets/{slug}.json) |"
+    group_sections = []
+    for grp in PRESET_GROUPS:
+        rows = []
+        for slug in grp["slugs"]:
+            f = FILMS_BY_SLUG[slug]
+            m = METRICS["films"][slug]
+            ov = f["overrides"]
+            z5 = m["grain_z5"]
+            rows.append(
+                f"| {f['num']:02d} | **[{f['name']}](docs/films/{slug}.md)** "
+                f"| `{f['rms_granularity']}` | `{z5['z5_rms_255']:.1f}/255` (`{z5['px_per_cycle_6k']:.1f}px`) "
+                f"| `{ov['grainAmount']}/{ov['grainSize']}/{ov['grainRoughness']}` "
+                f"| {m['real_scans_count']} scans ({m['real_scans_unique_authors']} authors) "
+                f"| [`{slug}.json`](presets/{slug}.json) |"
+            )
+        rows_md = "\n".join(rows)
+        group_sections.append(
+            f"### `{grp['name']}` ({len(grp['slugs'])} stocks)\n"
+            f"*{grp['subtitle']}*\n\n"
+            f"| # | Film Stock & Scientific Dossier | Datasheet RMS | Measured Z5 Grain | RapidRAW Grain (A/S/R) | Real 35mm Reference | Preset File |\n"
+            f"|---:|---|---:|---:|---:|---|---|\n"
+            f"{rows_md}"
         )
-    catalog_table = "\n".join(cat_rows)
+    catalog_sections = "\n\n".join(group_sections)
 
     toner_rows = []
     for t in DARKROOM_TONERS:
@@ -713,9 +827,9 @@ def write_readme() -> None:
 
     md = f"""# RapidRAW Classic B&W Film Simulations & Darkroom Toners (Ricoh GR IV Monochrome)
 
-Scientifically derived, empirically validated **1960s–2000s classic black-and-white film simulation library ({len(FILMS)} film stocks + {len(DARKROOM_TONERS)} stackable darkroom paper toners)** for **[RapidRAW](https://github.com/CyberTimon/RapidRAW) (v1.7.0+)**, calibrated specifically for the **Ricoh GR IV Monochrome** (14-bit LinearRaw monochrome DNG).
+Scientifically derived, empirically validated **1960s–2000s classic black-and-white film simulation library ({len(FILMS)} film stocks — 22 classic emulsions + 5 subtle-clean Japanese street & high-contrast hard-print stocks — plus {len(DARKROOM_TONERS)} stackable darkroom paper toners)** for **[RapidRAW](https://github.com/CyberTimon/RapidRAW) (v1.7.2+)**, calibrated specifically for the **Ricoh GR IV Monochrome** (14-bit LinearRaw monochrome DNG).
 
-Every film stock in this repository is derived from **primary manufacturer technical datasheets** (Kodak, Ilford, Fujifilm, Agfa-Gevaert, Foma Bohemia), cascaded through a physical **darkroom Jones-diagram paper model** (or direct-positive slide transmittance for Agfa Scala 200x), inverted analytically against RapidRAW's **AgX tone mapper**, tested across **18 real Ricoh GR IV Monochrome DNGs (ISO 160–25,600)**, and cross-checked against **{total_scans} real 35mm film negative scans from {len(all_authors)} independent photographers**.
+Every film stock in this repository is derived from **primary manufacturer technical datasheets** (Kodak, Ilford, Fujifilm, Agfa-Gevaert, Foma Bohemia), cascaded through a physical **darkroom Jones-diagram paper model with ICC Black-Point Compensation** (or direct-positive slide transmittance for Agfa Scala 200x), inverted analytically against RapidRAW v1.7.2's **darktable-AgX tone mapper** with strictly unimodal S-curve slope continuity, validated directly through RapidRAW's **headless Vulkan GPU pipeline** across **18 real Ricoh GR IV Monochrome DNGs (ISO 160–25,600)**, and cross-checked against **{total_scans} real 35mm film negative scans from {len(all_authors)} independent photographers**.
 
 > **Full scientific methodology:** See [`METHODOLOGY.md`](METHODOLOGY.md).
 > **Stackable OKLab darkroom toning guide:** See [`docs/darkroom-toning.md`](docs/darkroom-toning.md).
@@ -723,36 +837,34 @@ Every film stock in this repository is derived from **primary manufacturer techn
 
 ---
 
-## Visual Overview — All {len(FILMS)} Classic B&W Film Stocks & {len(DARKROOM_TONERS)} Stackable Toners
+## Visual Overview — All {len(FILMS)} B&W Film Stocks & {len(DARKROOM_TONERS)} Stackable Toners
 
 ### Identical Ricoh GR IV Monochrome Portrait (ISO 320)
-![All 22 Classic B&W Film Simulations on Ricoh GR IV Monochrome Portrait](renders/overview/all-22-portrait-grid.png)
+![All 27 B&W Film Simulations on Ricoh GR IV Monochrome Portrait](renders/overview/all-27-portrait-grid.png)
 
-### Sensitometric Scene EV → Display sRGB Transfer Curves (4 Families)
-![All 22 Transfer Curves](renders/overview/all-22-transfer-curves.png)
+### Sensitometric Scene EV → Display sRGB Transfer Curves (5 Families + Contrast/Grain Map)
+![All 27 Transfer Curves](renders/overview/all-27-transfer-curves.png)
 
-### 100% Native 6224px Grain Ladder (Kodak Tech Pan RMS < 4 → Ilford Delta 3200 RMS 28)
-![All 22 Film Grain Ladder at 100%](renders/overview/all-22-grain-ladder-100pct.png)
+### 100% Native 6224px Grain Ladder (Kodak Tech Pan / Minicopy → Ilford Delta 3200 RMS 28)
+![All 27 Film Grain Ladder at 100%](renders/overview/all-27-grain-ladder-100pct.png)
 
 ### Stackable Darkroom Paper Toners (OKLab `presetType: "tool"` Overlay)
 ![Stackable B&W Darkroom Paper Toners](renders/overview/darkroom-toning-sheet.png)
 
 ### High-Dynamic-Range Studio Window Stress Test (ISO 500)
-![All 22 Film Simulations High-DR Stress Test](renders/overview/all-22-highdr-grid.png)
+![All 27 Film Simulations High-DR Stress Test](renders/overview/all-27-highdr-grid.png)
 
 ---
 
-## The {len(FILMS)}-Film Catalog (`B&W Film` Folder · `presetType: "style"`)
+## The {len(FILMS)}-Film Catalog (5 Shooting-Intent Folders · `presetType: "style"`)
 
-Click any film name to inspect its full scientific dossier (datasheet analysis, 12-knot curve, 6-scene lighting contact sheet, multi-source real 35mm scans, and 100% native pixel crops).
+Organized directly inside RapidRAW from softest/widest-latitude to boldest high-contrast Japanese hard-print renderings. Click any film name to inspect its full scientific dossier (datasheet analysis, 12-knot curve, 6-scene lighting contact sheet, multi-source real 35mm scans, and 100% native pixel crops).
 
-| # | Film Stock & Scientific Dossier | Family | Datasheet RMS | Measured Z5 Grain | RapidRAW Grain (A/S/R) | Real 35mm Reference | Preset File |
-|---:|---|---|---:|---:|---:|---|---|
-{catalog_table}
+{catalog_sections}
 
 ---
 
-## The {len(DARKROOM_TONERS)} Stackable Darkroom Paper Toners (`B&W Darkroom Toning` Folder · `presetType: "tool"`)
+## The {len(DARKROOM_TONERS)} Stackable Darkroom Paper Toners (`{TONING_FOLDER_NAME}` · `presetType: "tool"`)
 
 Every toner stacks cleanly on top of **any** active film stock without altering its tone curve, micro-contrast, glow, or 35mm grain, and responds smoothly to RapidRAW's **Preset Intensity** slider (`0–100%`). See [`docs/darkroom-toning.md`](docs/darkroom-toning.md) for darkroom chemistry details.
 
@@ -762,18 +874,18 @@ Every toner stacks cleanly on top of **any** active film stock without altering 
 
 ---
 
-## Installation (RapidRAW v1.7.0+)
+## Installation (RapidRAW v1.7.2+)
 
 ### Option A — One-Click Import inside RapidRAW (Recommended)
 1. Download [`presets/bw-film-collection-import.json`](presets/bw-film-collection-import.json) (or any individual `presets/NN-*.json` / `presets/toning/tNN-*.json` file).
 2. Open **RapidRAW** → **Presets** panel → **Import Presets** → select the JSON file.
-3. All {len(FILMS)} film stocks appear under **`B&W Film`** and all {len(DARKROOM_TONERS)} stackable toners appear under **`B&W Darkroom Toning`**.
+3. All {len(FILMS)} film stocks appear in 5 shooting-intent folders (**`B&W — 1. Wide Latitude & Smooth`** through **`B&W — 5. High-Contrast Japanese Hard Print`**) and all {len(DARKROOM_TONERS)} stackable toners appear under **`{TONING_FOLDER_NAME}`**.
 
 ### Option B — Automated CLI Install (Linux / macOS)
 ```bash
 python3 scripts/build_presets.py --install
 ```
-This validates all {len(FILMS)} film curves + {len(DARKROOM_TONERS)} toners, builds fresh JSONs, and safely merges both folders into `~/.local/share/io.github.CyberTimon.RapidRAW/presets/presets.json` without touching your other user presets.
+This validates all {len(FILMS)} film curves + {len(DARKROOM_TONERS)} toners, builds fresh JSONs, and safely merges all 6 organized folders into `~/.local/share/io.github.CyberTimon.RapidRAW/presets/presets.json` (upgrading any legacy flat `B&W Film` folder automatically without touching your other user presets).
 
 ### Switching & Stacking Behavior
 - **Film Stocks (`presetType: "style"`):** Preserve frame-level **Exposure**, White Balance, Crop/Transform, Masks, Lens Profile, and AI Denoise; cleanly reset curves, tone mapper (`agx`), clarity, structure, glow, grain, and neutral monochrome toning when switching stocks.
@@ -783,27 +895,32 @@ This validates all {len(FILMS)} film curves + {len(DARKROOM_TONERS)} toners, bui
 
 ## Why Calibrate Specifically for the Ricoh GR IV Monochrome?
 
+> **Works on any camera in RapidRAW v1.7.2+:** Because every preset sets `monochromeEnabled: true` and calibrates in scene-referred post-AgX luminance space, all 27 film stocks and 6 stackable toners also work cleanly on Leica Monochrom, Pentax K-3 III Monochrome, and standard Bayer color RAWs (Fujifilm, Sony, Nikon, Canon, Ricoh GR III/IV, etc.). On color sensors you can optionally tweak RapidRAW's monochrome channel mixer after applying a stock to emulate yellow/orange/red/green glass filters.
+
 1. **No Bayer CFA:** Every pixel captures full visible luminance directly; there is no RGB channel mixer to emulate film spectral sensitivity (use physical yellow/orange/red/green glass filters on the lens when desired, just as with real silver film).
 2. **Dynamic DNG `BaselineExposure`:** The GR IV Monochrome shifts `BaselineExposure` from `-0.506 EV` at ISO 160 to `+0.494 EV` at ISO 320 and `+0.306 EV` at ISO 12,800–25,600. RapidRAW applies this automatically before tone mapping, so calibrating in post-AgX scene-referred space guarantees consistent film contrast across the entire ISO range.
-3. **Native 6224px Grain Scaling:** RapidRAW scales procedural film grain relative to `min(W, H) / 1080`. All {len(FILMS)} grain recipes are calibrated specifically for the GR IV Monochrome's `6224×4160` active frame so 35mm grain particle size (`3.5–5.5 px/cycle`) and RMS amplitude (`1.0–17.6 / 255`) track official manufacturer RMS granularity from Kodak Technical Pan (`RMS < 4`) to Ilford Delta 3200 (`RMS 28`).
+3. **Native 6K Grain Scaling:** RapidRAW scales procedural film grain relative to `min(W, H) / 1080`. All {len(FILMS)} grain recipes are calibrated specifically for the GR IV Monochrome's `6224×4160` active sensor area (`6192×4128` DNG `DefaultCropSize` output) so 35mm grain particle size (`3.4–5.5 px/cycle`) and RMS amplitude (`1.1–17.9 / 255`) track official manufacturer RMS granularity from Kodak Technical Pan (`RMS < 4`) to Ilford Delta 3200 (`RMS 28`).
 
 ---
 
 ## Reproducing the Validation & Renders
 
-All datasheets, digitized curves, shader simulator, preset builder, and contact-sheet generators live in this repository:
+All datasheets, digitized curves, shader simulator, preset builder, 6-axis optical benchmark, and contact-sheet generators live in this repository:
 
 ```bash
 # 1. Digitize primary manufacturer PDF datasheets (vector extraction + 300 DPI verification)
 python3 scripts/digitize_datasheets.py
 
-# 2. Rebuild and validate all 22 film presets + 6 stackable darkroom toners
+# 2. Rebuild and validate all {len(FILMS)} film presets + {len(DARKROOM_TONERS)} stackable darkroom toners
 python3 scripts/build_presets.py
 
-# 3. Run full 22-film x 7-scene validation + darkroom toning sheet (71 proof artifacts)
-python3 scripts/validate_and_render.py
+# 3. Run full {len(FILMS)}-film x 7-scene live GPU validation + darkroom toning sheet ({total_artifacts} proof artifacts)
+python3 scripts/validate_and_render.py --engine gpu
 
-# 4. Regenerate all 22 dossiers, darkroom toning guide, samples/MANIFEST.md, and README.md
+# 4. Run 6-axis ISO/ANSI B&W optical benchmark (step-wedge sensitometry, grain PSD, slanted-edge MTF)
+python3 scripts/benchmark_6axis.py
+
+# 5. Regenerate all {len(FILMS)} dossiers, darkroom toning guide, samples/MANIFEST.md, and README.md
 python3 scripts/generate_docs.py
 ```
 
@@ -812,35 +929,36 @@ python3 scripts/generate_docs.py
 ## Repository Layout
 
 ```text
-rapidraw-film-sims/
-├── README.md                              # Project overview & 28-preset catalog
+rapidraw-mono-film-sims/
+├── README.md                              # Project overview & {total_presets}-preset catalog
 ├── METHODOLOGY.md                         # Full scientific & engineering methodology
 ├── LICENSE                                # MIT License
 ├── presets/
-│   ├── bw-film-collection-import.json     # One-click RapidRAW import (22 films + 6 toners)
-│   ├── presets.json                       # Clean RapidRAW presets.json (both folders)
-│   ├── 01..22-*.json                      # Individual standalone film presets (style)
+│   ├── bw-film-collection-import.json     # One-click RapidRAW import (6 folders: {len(FILMS)} films + {len(DARKROOM_TONERS)} toners)
+│   ├── presets.json                       # Clean RapidRAW presets.json (all 6 folders)
+│   ├── 01..27-*.json                      # Individual standalone film presets (style)
 │   └── toning/t01..t06-*.json             # Individual stackable darkroom toners (tool)
 ├── docs/
 │   ├── TEMPLATE.md                        # Standardized scientific dossier schema
 │   ├── darkroom-toning.md                 # OKLab darkroom paper toning chemistry & guide
-│   └── films/01..22-*.md                  # Complete per-film scientific dossiers
+│   └── films/01..27-*.md                  # Complete per-film scientific dossiers
 ├── renders/
-│   ├── overview/                          # 5 master comparison sheets (22-film + toning)
-│   └── films/01..22-*/                    # Standardized 3-artifact proof pack per stock
+│   ├── overview/                          # 5 master comparison sheets ({len(FILMS)}-film + toning)
+│   └── films/01..27-*/                    # Standardized 3-artifact proof pack per stock
 ├── data/
 │   ├── datasheets/                        # Digitized D-log H curves (JSON) + manufacturer PDFs
-│   └── validation_metrics.json            # Full 22-film + 6-toner quantitative telemetry
+│   └── validation_metrics.json            # Full {len(FILMS)}-film + {len(DARKROOM_TONERS)}-toner quantitative telemetry
 ├── samples/
 │   └── MANIFEST.md                        # Provenance for 18 DPReview DNGs + {total_scans} real 35mm scans
 └── scripts/
-    ├── film_catalog.py                    # Single source of truth (22 films + 6 toners)
-    ├── film_physics.py                    # AgX tone mapper, Jones cascade & reversal solver
+    ├── film_catalog.py                    # Single source of truth ({len(FILMS)} films + {len(DARKROOM_TONERS)} toners)
+    ├── film_physics.py                    # RapidRAW v1.7.2 darktable-AgX, Jones cascade & unimodal solver
     ├── rapidraw_sim.py                    # Faithful Python/NumPy replica of shader.wgsl + OKLab toning
+    ├── benchmark_6axis.py                 # 6-axis ISO/ANSI B&W GPU optical & perceptual audit harness
     ├── digitize_datasheets.py             # Reproducible PDF vector & image curve digitizer
     ├── fetch_multisource_scans.py         # Multi-source real-35mm scan harvester
     ├── build_presets.py                   # Strict validator, builder, and live installer
-    ├── validate_and_render.py             # 7-scene validator & 71-image proof-pack renderer
+    ├── validate_and_render.py             # 7-scene live GPU validator & {total_artifacts}-image proof-pack renderer
     └── generate_docs.py                   # Dossier, toning guide, manifest, and README generator
 ```
 

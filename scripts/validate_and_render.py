@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
-"""Standardized validation, telemetry, and 3-artifact proof-pack generator for all 22 film sims
+"""Standardized validation, telemetry, and 3-artifact proof-pack generator for all 27 film sims
 plus the 6 stackable OKLab darkroom paper toners.
 
 When the `rapidraw` binary is installed (default `--engine auto`), ALL 7-scene renders,
 100% native 6192x4128 pixel crops, Zone V grain RMS / FFT measurements, and OKLab darkroom
-toning proofs are exported directly through RapidRAW's real headless Vulkan GPU pipeline
-(`rapidraw export ... --adjustments <json>`). Pass `--engine sim` to fall back to the
-Python/NumPy shader replica (`rapidraw_sim.py`).
+toning proofs are exported directly through RapidRAW v1.7.2's real headless Vulkan GPU pipeline
+(`rapidraw export ... --adjustments <json>` with GUI-matched `baselineExposure: true`). Pass
+`--engine sim` to fall back to the Python/NumPy shader replica (`rapidraw_sim.py`).
 
 For each film stock in scripts/film_catalog.py, this script:
   1. Validates strict monotonicity, strictly concave-down highlight shoulder (x >= 166),
@@ -18,10 +18,10 @@ For each film stock in scripts/film_catalog.py, this script:
        - 02-lighting-contact-sheet.png (6-scene Default AgX vs Film lighting proof sheet)
        - 03-grain-and-detail-100pct.png (3 independent real 35mm scans + 3 native 100% GR4M crops)
   4. Generates master overview charts under renders/overview/:
-       - all-22-transfer-curves.png
-       - all-22-portrait-grid.png
-       - all-22-highdr-grid.png
-       - all-22-grain-ladder-100pct.png
+       - all-27-transfer-curves.png
+       - all-27-portrait-grid.png
+       - all-27-highdr-grid.png
+       - all-27-grain-ladder-100pct.png
        - darkroom-toning-sheet.png
   5. Writes complete quantitative telemetry to data/validation_metrics.json.
 """
@@ -156,7 +156,11 @@ def make_preset_dict(film: dict[str, Any]) -> dict[str, Any]:
 
 
 def compute_stats(img_u8: np.ndarray) -> dict[str, float]:
-    p5, p25, p50, p75, p95, p99 = [float(np.percentile(img_u8, q)) for q in (5, 25, 50, 75, 95, 99)]
+    hist = np.bincount(img_u8.ravel(), minlength=256)
+    n = int(hist.sum())
+    cdf = np.cumsum(hist)
+    qs = [float(np.searchsorted(cdf, max(1, int(round(q * n))))) for q in (0.05, 0.25, 0.50, 0.75, 0.95, 0.99)]
+    p5, p25, p50, p75, p95, p99 = qs
     return {
         "p5": round(p5, 1),
         "p25": round(p25, 1),
@@ -165,8 +169,8 @@ def compute_stats(img_u8: np.ndarray) -> dict[str, float]:
         "p95": round(p95, 1),
         "p99": round(p99, 1),
         "iqr": round(p75 - p25, 1),
-        "pct_black": round(float((img_u8 <= 2).mean() * 100.0), 2),
-        "pct_white": round(float((img_u8 >= 253).mean() * 100.0), 2),
+        "pct_black": round(float(hist[:3].sum()) / n * 100.0, 2),
+        "pct_white": round(float(hist[253:].sum()) / n * 100.0, 2),
     }
 
 
@@ -301,9 +305,10 @@ class RapidRawGpuRunner:
     def export_dng_batch(
         self, adjustments: dict[str, Any], tag: str
     ) -> tuple[dict[str, np.ndarray], dict[str, dict[str, float]], dict[str, np.ndarray]]:
-        """Export all 8 real GR IV Monochrome DNGs in one GPU pass, returning downsampled tiles,
-        full-resolution 25.5MP stats, and exact 1:1 native 6192x4128 crops."""
-        out_dir = self._run_export(self.dng_batch_dir, adjustments, tag)
+        """Export all 8 real GR IV Monochrome DNGs in one GPU pass (GUI-matched BaselineExposure=True),
+        returning Lanczos-downsampled tiles, full-resolution 25.5MP stats, and exact 1:1 native 6192x4128 crops."""
+        gpu_adj = {**adjustments, "baselineExposure": True}
+        out_dir = self._run_export(self.dng_batch_dir, gpu_adj, tag)
         renders: dict[str, np.ndarray] = {}
         stats: dict[str, dict[str, float]] = {}
         crops: dict[str, np.ndarray] = {}
@@ -319,10 +324,13 @@ class RapidRawGpuRunner:
             tif_path = out_dir / f"{stem}_edited.tiff"
             with Image.open(tif_path) as im:
                 full = np.asarray(im, dtype=np.uint8)
-            gray = full[..., 0] if full.ndim == 3 else full
-            stats[skey] = compute_stats(gray)
-            # Downsample 4x cleanly for contact sheets while keeping full-res stats above
-            renders[skey] = np.ascontiguousarray(gray[::4, ::4])
+                gray = full[..., 0] if full.ndim == 3 else full
+                stats[skey] = compute_stats(gray)
+                # Anti-aliased Lanczos 4x downsample for contact sheets while keeping full-res stats above
+                im_l = im.convert("L")
+                renders[skey] = np.ascontiguousarray(
+                    np.asarray(im_l.resize((im_l.width // 4, im_l.height // 4), Image.Resampling.LANCZOS), dtype=np.uint8)
+                )
             if dng_name in crop_specs:
                 ckey, cx, cy = crop_specs[dng_name]
                 crops[ckey] = extract_100pct_crop(gray, cx, cy, 460, 340)
@@ -358,11 +366,18 @@ class RapidRawGpuRunner:
         self, adjustments: dict[str, Any], tag: str
     ) -> tuple[np.ndarray, np.ndarray, np.ndarray]:
         """Export Portrait DNG, River DNG, and luminance ramp PNG through real GPU OKLab toning."""
-        out_dir = self._run_export(self.toning_batch_dir, adjustments, f"tone_{tag}")
+        gpu_adj = {**adjustments, "baselineExposure": True}
+        out_dir = self._run_export(self.toning_batch_dir, gpu_adj, f"tone_{tag}")
         with Image.open(out_dir / "01_portrait_window_iso320_edited.tiff") as im:
-            port_rgb = np.ascontiguousarray(np.asarray(im, dtype=np.uint8)[::4, ::4, :3])
+            im_rgb = im.convert("RGB")
+            port_rgb = np.ascontiguousarray(
+                np.asarray(im_rgb.resize((im_rgb.width // 4, im_rgb.height // 4), Image.Resampling.LANCZOS), dtype=np.uint8)
+            )
         with Image.open(out_dir / "03_landscape_river_iso160_edited.tiff") as im:
-            riv_rgb = np.ascontiguousarray(np.asarray(im, dtype=np.uint8)[::4, ::4, :3])
+            im_rgb = im.convert("RGB")
+            riv_rgb = np.ascontiguousarray(
+                np.asarray(im_rgb.resize((im_rgb.width // 4, im_rgb.height // 4), Image.Resampling.LANCZOS), dtype=np.uint8)
+            )
         with Image.open(out_dir / "toning_ramp_edited.tiff") as im:
             ramp_rgb = np.ascontiguousarray(np.asarray(im, dtype=np.uint8)[..., :3])
         shutil.rmtree(out_dir, ignore_errors=True)
@@ -431,10 +446,10 @@ def render_transfer_curve(film: dict[str, Any], out_path: Path) -> None:
     d.text((ml, 36), f"Source: {film['datasheet_ref']} | {film['paper_model']}", fill=(150, 155, 168), font=FONT_SM)
 
     evs = np.linspace(ev_min, ev_max, 450)
-    agx_base = agx_tonemap_ev(evs + GR4M_BASELINE_EXPOSURE) * 255.0
+    agx_base = agx_tonemap_ev(evs) * 255.0
 
     series: list[tuple[str, np.ndarray, tuple[int, int, int], int]] = [
-        ("Default RapidRAW AgX (linear)", agx_base, (125, 132, 148), 2),
+        ("Default RapidRAW v1.7.2 AgX (linear)", agx_base, (125, 132, 148), 2),
     ]
     peer_cols = [(95, 200, 155), (105, 165, 235), (225, 115, 125)]
     for idx, pslug in enumerate(film["peers"][:3]):
@@ -509,7 +524,7 @@ def render_lighting_contact_sheet(
     d.text((pad_x, 14), f"{film['num']:02d}. {film['name']} - 6-Scene Ricoh GR IV Monochrome Lighting Proof", fill=(242, 244, 248), font=FONT_LG)
     d.text(
         (pad_x, 38),
-        "Left: Default RapidRAW AgX  |  Right: Film Simulation (direct RapidRAW v1.7.0 headless Vulkan GPU export from 14-bit DNGs)",
+        "Left: Default RapidRAW v1.7.2 AgX  |  Right: Film Simulation (direct RapidRAW v1.7.2 headless Vulkan GPU export from 14-bit DNGs)",
         fill=(155, 160, 172),
         font=FONT_SM,
     )
@@ -619,7 +634,7 @@ def render_grain_and_detail_sheet(
 
 
 def render_overview_curves(out_path: Path) -> None:
-    """2x2 family overview chart grouping all 22 film transfer curves by sensitometric family."""
+    """3x2 family overview chart grouping all 27 film transfer curves by family + catalog contrast/grain map."""
     families = [
         (
             "400-Speed Classics (6 stocks)",
@@ -663,16 +678,26 @@ def render_overview_curves(out_path: Path) -> None:
                 "22-fomapan-400-action",
             ],
         ),
+        (
+            "Japanese Street & High-Contrast (5 subtle-clean stocks)",
+            [
+                "23-fuji-neopan-ss-100-seagull",
+                "24-fuji-neopan-400-shinjuku-hard",
+                "25-fuji-acros-100-hard-print",
+                "26-fuji-minicopy-hr-ii",
+                "27-kodak-techpan-hc110-hard",
+            ],
+        ),
     ]
-    pw_box, ph_box = 760, 480
-    W, H = pw_box * 2 + 40, ph_box * 2 + 78
+    pw_box, ph_box = 650, 460
+    W, H = pw_box * 3 + 40, ph_box * 2 + 78
     canvas = Image.new("RGB", (W, H), (18, 19, 22))
     d = ImageDraw.Draw(canvas)
-    d.text((20, 14), "All 22 Classic B&W Film Simulations - Scene EV to Display sRGB Transfer Curves (Ricoh GR IV Monochrome)", fill=(242, 244, 248), font=FONT_LG)
-    d.text((20, 38), "Every curve solved from primary manufacturer D-log H datasheets via Jones-diagram darkroom cascade (or direct-positive slide) -> RapidRAW v1.7.0 AgX inverse", fill=(155, 160, 172), font=FONT_SM)
+    d.text((20, 14), "All 27 B&W Film Simulations - Scene EV to Display sRGB Transfer Curves (Ricoh GR IV Monochrome)", fill=(242, 244, 248), font=FONT_LG)
+    d.text((20, 38), "Every curve solved from primary manufacturer D-log H datasheets via Jones-diagram darkroom cascade (ICC BPC) -> RapidRAW v1.7.2 darktable-AgX inverse", fill=(155, 160, 172), font=FONT_SM)
 
     evs = np.linspace(-5.5, 3.5, 360)
-    agx = agx_tonemap_ev(evs + GR4M_BASELINE_EXPOSURE) * 255.0
+    agx = agx_tonemap_ev(evs) * 255.0
     palette = [
         (248, 198, 68),
         (95, 210, 155),
@@ -683,7 +708,7 @@ def render_overview_curves(out_path: Path) -> None:
     ]
 
     for p_idx, (fam_name, slugs) in enumerate(families):
-        row, col_i = divmod(p_idx, 2)
+        row, col_i = divmod(p_idx, 3)
         ox = 20 + col_i * pw_box
         oy = 66 + row * ph_box
         ml, mr, mt, mb = 48, 18, 34, 44
@@ -705,7 +730,7 @@ def render_overview_curves(out_path: Path) -> None:
 
         d.line([to_xy(float(e), float(v)) for e, v in zip(evs, agx)], fill=(120, 125, 138), width=2)
         ly = oy + mt + 10
-        d.text((ox + ml + 10, ly), "Default AgX", fill=(135, 140, 154), font=FONT_SM)
+        d.text((ox + ml + 10, ly), "Default AgX v1.7.2", fill=(135, 140, 154), font=FONT_SM)
         ly += 18
         for i, slug in enumerate(slugs):
             flm = FILMS_BY_SLUG[slug]
@@ -715,6 +740,58 @@ def render_overview_curves(out_path: Path) -> None:
             d.rectangle([ox + ml + 10, ly + 4, ox + ml + 24, ly + 9], fill=col)
             d.text((ox + ml + 30, ly), f"{flm['num']:02d}. {flm['name']}", fill=col, font=FONT_SM)
             ly += 18
+
+    # Slot 6 (row 1, col 2): Catalog Sensitometric Map — Midtone Slope (sRGB/EV) vs Datasheet RMS Granularity
+    ox = 20 + 2 * pw_box
+    oy = 66 + 1 * ph_box
+    ml, mr, mt, mb = 52, 18, 34, 44
+    pw, ph = pw_box - ml - mr, ph_box - mt - mb
+    d.text((ox + ml, oy + 8), "Catalog Map: Midtone Contrast vs Grain (All 27)", fill=(235, 238, 245), font=FONT_MD)
+    s_min, s_max = 35.0, 110.0
+    g_min, g_max = 0.0, 30.0
+
+    def map_xy(slope: float, rms: float) -> tuple[float, float]:
+        x = ox + ml + (max(s_min, min(s_max, slope)) - s_min) / (s_max - s_min) * pw
+        y = oy + mt + ph - (max(g_min, min(g_max, rms)) - g_min) / (g_max - g_min) * ph
+        return (x, y)
+
+    # Highlight the subtle-clean high-contrast Japanese street zone (Slope >= 66, RMS <= 14)
+    x1, y2 = map_xy(66.0, 0.0)
+    x2, y1 = map_xy(108.0, 14.0)
+    d.rectangle([x1, y1, x2, y2], fill=(32, 30, 22), outline=(120, 96, 42))
+    d.text((x1 + 6, y1 + 5), "Subtle-Clean High-Contrast (23-27)", fill=(248, 198, 68), font=FONT_SM)
+
+    for sv in (40, 55, 70, 85, 100):
+        x, _ = map_xy(float(sv), 0.0)
+        d.line([(x, oy + mt), (x, oy + mt + ph)], fill=(33, 35, 41))
+        d.text((x - 10, oy + mt + ph + 8), f"{sv}", fill=(150, 155, 165), font=FONT_SM)
+    for gv in (0, 5, 10, 15, 20, 25, 30):
+        _, y = map_xy(s_min, float(gv))
+        d.line([(ox + ml, y), (ox + ml + pw, y)], fill=(33, 35, 41))
+        d.text((ox + 14, y - 6), f"{gv:2d}", fill=(150, 155, 165), font=FONT_SM)
+    d.text((ox + ml + pw // 2 - 76, oy + mt + ph + 24), "Midtone Slope (sRGB / EV)", fill=(160, 165, 178), font=FONT_SM)
+    d.rectangle([ox + ml, oy + mt, ox + ml + pw, oy + mt + ph], outline=(85, 88, 98))
+
+    fam_cols = {
+        "Classic Cubic": (105, 170, 245),
+        "Tabular T-Grain": (95, 210, 155),
+        "Chromogenic": (205, 140, 240),
+        "Ultra-High Speed": (235, 115, 125),
+        "Pushed Classic": (245, 155, 92),
+        "Cinema": (245, 155, 92),
+        "Reversal Slide": (205, 140, 240),
+        "Microfilm": (95, 210, 155),
+        "Japanese Street & High-Contrast": (248, 198, 68),
+    }
+    for flm in FILMS:
+        y_m = ev_to_film_srgb(np.array([-1.0, 1.0]), flm["luma"])
+        slp = float((y_m[1] - y_m[0]) / 2.0)
+        rms = float(flm["rms_granularity"])
+        cx, cy = map_xy(slp, rms)
+        col = fam_cols.get(flm["family"], (185, 190, 202))
+        r = 5 if flm["num"] >= 23 else 4
+        d.ellipse([cx - r, cy - r, cx + r, cy + r], fill=col, outline=(18, 19, 22))
+        d.text((cx + 6, cy - 6), f"{flm['num']:02d}", fill=col, font=FONT_SM)
 
     out_path.parent.mkdir(parents=True, exist_ok=True)
     canvas.save(out_path)
@@ -729,7 +806,7 @@ def render_overview_grid(
     ordered_slugs: list[str] | None = None,
     native_crop: bool = False,
 ) -> None:
-    """Responsive 4-column grid comparing all 22 film simulations on the exact same GR IV Monochrome frame."""
+    """Responsive 4-column grid comparing all 27 film simulations on the exact same GR IV Monochrome frame."""
     slugs = ordered_slugs or [f["slug"] for f in FILMS]
     cols = 4
     rows = math.ceil(len(slugs) / cols)
@@ -795,11 +872,11 @@ def render_darkroom_toning_sheet(
 
     canvas = Image.new("RGB", (W, H), (18, 19, 22))
     d = ImageDraw.Draw(canvas)
-    engine_label = f"{gpu.version} headless Vulkan GPU" if gpu is not None else "RapidRAW v1.7.0 Exact OKLab Engine"
+    engine_label = f"{gpu.version} headless Vulkan GPU" if gpu is not None else "RapidRAW v1.7.2 Exact OKLab Engine"
     d.text((pad_x, 14), f"Stackable B&W Darkroom Paper Toners (presetType: 'tool' - {engine_label})", fill=(242, 244, 248), font=FONT_LG)
     d.text(
         (pad_x, 38),
-        "Every toner stacks cleanly onto any of the 22 film stocks without altering curve/grain (shown stacked on Kodak Tri-X 400; intensity slider compatible).",
+        "Every toner stacks cleanly onto any of the 27 film stocks without altering curve/grain (shown stacked on Kodak Tri-X 400; intensity slider compatible).",
         fill=(155, 160, 172),
         font=FONT_SM,
     )
@@ -889,11 +966,11 @@ def render_darkroom_toning_sheet(
     lines = [
         ("How Stackable Toning Works", (248, 198, 68), FONT_MD),
         ("", None, FONT_SM),
-        ("1. Pick any film in 'B&W Film'", (232, 236, 244), FONT_SM),
+        ("1. Pick any film in 'B&W — 1..5'", (232, 236, 244), FONT_SM),
         ("   (sets curve, clarity, glow & grain)", (165, 170, 182), FONT_SM),
         ("", None, FONT_SM),
         ("2. Click any toner in", (232, 236, 244), FONT_SM),
-        ("   'B&W Darkroom Toning'", (232, 236, 244), FONT_SM),
+        ("   'B&W — 6. Darkroom Toning'", (232, 236, 244), FONT_SM),
         ("   (presetType: 'tool' overlays ONLY", (165, 170, 182), FONT_SM),
         ("   monochromeToning without resetting", (165, 170, 182), FONT_SM),
         ("   your active film simulation)", (165, 170, 182), FONT_SM),
@@ -917,7 +994,7 @@ def render_darkroom_toning_sheet(
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description="Validate and render all 22 RapidRAW B&W film presets + 6 toners.")
+    parser = argparse.ArgumentParser(description="Validate and render all 27 RapidRAW v1.7.2 B&W film presets + 6 toners.")
     parser.add_argument(
         "--engine",
         choices=("auto", "gpu", "sim"),
@@ -961,41 +1038,41 @@ def main() -> None:
             agx_renders, agx_stats, _ = gpu.export_dng_batch(default_agx_gpu, "default_agx")
             print(f"  Initialized {gpu.version} on {gpu.gpu_adapter} (Default AgX 8-DNG batch ready)", flush=True)
         else:
-            print("Using Python/NumPy simulator fallback (`rapidraw_sim.py`, ev=0.0)...", flush=True)
+            print("Using Python/NumPy simulator fallback (`rapidraw_sim.py`, GUI BaselineExposure)...", flush=True)
             agx_renders = {}
             agx_stats = {}
             for skey, _, dng_name in SCENES:
                 meta = catalog[dng_name]
                 scene_lin[skey] = load_scene_downsampled(dng_name, meta, downsample=4)
-                scene_ev[skey] = 0.0
-                agx_u8 = to_u8(simulate_rapidraw(scene_lin[skey], default_agx_sim, baseline_ev=0.0, downsample=4))
+                scene_ev[skey] = float(meta["baseline_ev"])
+                agx_u8 = to_u8(simulate_rapidraw(scene_lin[skey], default_agx_sim, baseline_ev=scene_ev[skey], downsample=4))
                 agx_renders[skey] = agx_u8
                 agx_stats[skey] = compute_stats(agx_u8)
 
             raw_crops_100 = {
                 "portrait_100": (
                     *load_scene_100pct_crop("01_portrait_window_iso320.dng", catalog["01_portrait_window_iso320.dng"], 0.44, 0.50, 460, 340),
-                    0.0,
+                    float(catalog["01_portrait_window_iso320.dng"]["baseline_ev"]),
                 ),
                 "desert_100": (
                     *load_scene_100pct_crop("02_desert_sun_iso160.dng", catalog["02_desert_sun_iso160.dng"], 0.45, 0.28, 460, 340),
-                    0.0,
+                    float(catalog["02_desert_sun_iso160.dng"]["baseline_ev"]),
                 ),
                 "night16k_100": (
                     *load_scene_100pct_crop("3247430364.dng", catalog["3247430364.dng"], 0.50, 0.50, 460, 340),
-                    0.0,
+                    float(catalog["3247430364.dng"]["baseline_ev"]),
                 ),
             }
 
         all_metrics: dict[str, Any] = {
             "render_engine": {
                 "mode": "rapidraw-headless-gpu" if gpu is not None else "python-sim-fallback",
-                "version": gpu.version if gpu is not None else "rapidraw_sim.py (v1.7.0 replica)",
+                "version": gpu.version if gpu is not None else "rapidraw_sim.py (v1.7.2 darktable-AgX replica)",
                 "gpu_adapter": gpu.gpu_adapter if gpu is not None else None,
-                "baseline_exposure_applied": False,
+                "baseline_exposure_applied": True,
                 "note": (
-                    "RapidRAW v1.7.0 headless Vulkan GPU export processes Ricoh GR IV Monochrome DNGs "
-                    "at effective BaselineExposure=0.0 EV and exports full 6192x4128 8-bit RGB TIFFs."
+                    "RapidRAW v1.7.2 headless Vulkan GPU export (darktable-AgX tone mapper) processes Ricoh GR IV "
+                    "Monochrome DNGs with GUI-matched baselineExposure=true and exports full 6192x4128 8-bit RGB TIFFs."
                 ),
             },
             "default_agx": agx_stats,
@@ -1068,31 +1145,32 @@ def main() -> None:
 
         # Render master overview visual sheets when running full suite
         if target_slugs is None:
-            for old_png in RENDERS_OVERVIEW.glob("all-12-*.png"):
-                old_png.unlink()
+            for old_pat in ("all-12-*.png", "all-22-*.png"):
+                for old_png in RENDERS_OVERVIEW.glob(old_pat):
+                    old_png.unlink()
 
-            render_overview_curves(RENDERS_OVERVIEW / "all-22-transfer-curves.png")
+            render_overview_curves(RENDERS_OVERVIEW / "all-27-transfer-curves.png")
             render_overview_grid(
-                "All 22 Classic B&W Film Simulations - Portrait & Window Light (Ricoh GR IV Monochrome, ISO 320)",
+                "All 27 B&W Film Simulations - Portrait & Window Light (Ricoh GR IV Monochrome, ISO 320)",
                 f"Identical GR IV Monochrome 14-bit DNG rendered directly via {all_metrics['render_engine']['version']} through every film's preset.",
                 portrait_by_slug,
                 portrait_sub,
-                RENDERS_OVERVIEW / "all-22-portrait-grid.png",
+                RENDERS_OVERVIEW / "all-27-portrait-grid.png",
             )
             render_overview_grid(
-                "All 22 Classic B&W Film Simulations - High-DR Studio Window Stress Test (ISO 500)",
-                "Demonstrates highlight shoulder protection (XP2, HP5+, Delta 3200, P3200) vs crisp linearity (T-Max, Acros, Tech Pan) vs reversal/push contrast.",
+                "All 27 B&W Film Simulations - High-DR Studio Window Stress Test (ISO 500)",
+                "Demonstrates highlight shoulder protection (XP2, HP5+, Delta 3200, P3200) vs crisp linearity (T-Max, Acros) vs Japanese hard-print contrast (23-27).",
                 studio_by_slug,
                 studio_sub,
-                RENDERS_OVERVIEW / "all-22-highdr-grid.png",
+                RENDERS_OVERVIEW / "all-27-highdr-grid.png",
             )
             rms_sorted = [f["slug"] for f in sorted(FILMS, key=lambda x: (x["rms_granularity"], x["overrides"]["grainAmount"]))]
             render_overview_grid(
-                "All 22 Classic B&W Film Simulations - 100% Native 6192px Grain Ladder (Finest to Chunkiest)",
-                "1:1 native pixel crops exported directly via RapidRAW GPU of the same ISO 160 desert sky & ridge field (Tech Pan RMS < 4 -> Delta 3200 RMS 28).",
+                "All 27 B&W Film Simulations - 100% Native 6192px Grain Ladder (Finest to Chunkiest)",
+                "1:1 native pixel crops exported directly via RapidRAW GPU of the same ISO 160 desert sky & ridge field (Tech Pan / Minicopy -> Delta 3200 RMS 28).",
                 grain_crop_by_slug,
                 grain_sub,
-                RENDERS_OVERVIEW / "all-22-grain-ladder-100pct.png",
+                RENDERS_OVERVIEW / "all-27-grain-ladder-100pct.png",
                 ordered_slugs=rms_sorted,
                 native_crop=True,
             )
@@ -1104,17 +1182,19 @@ def main() -> None:
             )
             all_metrics["toners"] = toner_metrics
 
-            # Cross-check GPU vs Python simulator parity on Portrait DNG (ev=0.0) when running on GPU
+            # Cross-check GPU vs Python simulator parity on Portrait DNG (GUI BaselineExposure) when running on GPU
             if gpu is not None:
                 p_meta = catalog["01_portrait_window_iso320.dng"]
+                p_ev = float(p_meta["baseline_ev"])
                 p_lin = load_scene_downsampled("01_portrait_window_iso320.dng", p_meta, downsample=4)
-                sim_agx_p = compute_stats(to_u8(simulate_rapidraw(p_lin, default_agx_sim, baseline_ev=0.0, downsample=4)))
+                sim_agx_p = compute_stats(to_u8(simulate_rapidraw(p_lin, default_agx_sim, baseline_ev=p_ev, downsample=4)))
                 sim_trix_p = compute_stats(
-                    to_u8(simulate_rapidraw(p_lin, make_preset_dict(FILMS_BY_SLUG["01-kodak-tri-x-400"]), baseline_ev=0.0, downsample=4))
+                    to_u8(simulate_rapidraw(p_lin, make_preset_dict(FILMS_BY_SLUG["01-kodak-tri-x-400"]), baseline_ev=p_ev, downsample=4))
                 )
                 gpu_agx_p = agx_stats["portrait"]
                 gpu_trix_p = all_metrics["films"]["01-kodak-tri-x-400"]["scenes"]["portrait"]
-                all_metrics["gpu_vs_sim_parity_portrait_ev0"] = {
+                all_metrics["gpu_vs_sim_parity_portrait"] = {
+                    "baseline_ev": p_ev,
                     "default_agx_max_percentile_diff_255": round(
                         max(abs(gpu_agx_p[k] - sim_agx_p[k]) for k in ("p5", "p25", "p50", "p75", "p95", "p99")), 2
                     ),
@@ -1125,7 +1205,7 @@ def main() -> None:
 
             METRICS_JSON.write_text(json.dumps(all_metrics, indent=2))
             elapsed = time.monotonic() - t0
-            print(f"\nSaved complete 22-film + 6-toner telemetry to {METRICS_JSON} in {elapsed:.1f}s")
+            print(f"\nSaved complete {len(FILMS)}-film + {len(DARKROOM_TONERS)}-toner telemetry to {METRICS_JSON} in {elapsed:.1f}s")
             print(f"Rendered {len(FILMS) * 3} per-film proof artifacts + 5 master overview sheets!")
     finally:
         if gpu is not None:

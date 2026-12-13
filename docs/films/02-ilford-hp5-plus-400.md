@@ -1,7 +1,7 @@
 # 02. Ilford HP5 Plus 400
 
 **Preset file:** [`presets/02-ilford-hp5-plus-400.json`](../../presets/02-ilford-hp5-plus-400.json)
-**Family:** 400-Speed Classics  |  **Era:** 1976 (HP5) / 1989-present (HP5 Plus)
+**RapidRAW Folder:** `B&W — 1. Wide Latitude & Smooth`  |  **Family:** 400-Speed Classics  |  **Era:** 1976 (HP5) / 1989-present (HP5 Plus)
 **Family peers:** [Kodak Tri-X 400](./01-kodak-tri-x-400.md), [Ilford XP2 Super 400](./03-ilford-xp2-super-400.md), [Ilford FP4 Plus 125](./04-ilford-fp4-plus-125.md)
 
 ---
@@ -19,7 +19,7 @@
 | **Measured Simulation Z5 Grain** | `10.60 / 255` RMS, `4.85 px/cycle` at 6224 px |
 | **RapidRAW Micro-Contrast & Glow** | Clarity `2` · Structure `5` · Glow `3` |
 | **RapidRAW Grain Parameters** | Amount `42` · Size `46` · Roughness `58` |
-| **Highlight Shoulder Slopes (`x >= 166`)** | `[1.043, 0.865, 0.591, 0.526]` (strictly concave-down) |
+| **Highlight Shoulder Slopes (`x >= 166`)** | `[1.164, 1.15, 0.895, 0.658]` (strictly concave-down) |
 | **Real 35mm Reference Corpus** | **8 independent scans** from **8 unique photographers** (flickr: 3, wikimedia: 5) |
 
 ---
@@ -32,44 +32,44 @@ Ilford HP5 Plus 400 is the quintessential open-shadow, malleable 400-speed repor
 
 ## 3. Sensitometry & Post-AgX Transfer Curve
 
-The tone curve is derived by cascading the digitized manufacturer D–log H negative curve through the darkroom print model (`Ilford Multigrade / Polymax Grade 2.0 diffusion (Q = 1.04)`), applying ICC Black Point Compensation (paper `D-max = 2.05` -> display `0.008–0.045`), and inverting against RapidRAW v1.7.0's AgX tone mapper with the Ricoh GR IV Monochrome sensor baseline (`-0.5115 EV`).
+The tone curve is derived by cascading the digitized manufacturer D–log H negative curve through the darkroom print model (`Ilford Multigrade / Polymax Grade 2.0 diffusion (Q = 1.04)`), applying relative-colorimetric ICC Black-Point Compensation so paper `D-max` maps cleanly to deep display blacks, and inverting against RapidRAW v1.7.2's darktable-AgX tone mapper with strictly unimodal S-curve slope continuity.
 
 ![Ilford HP5 Plus 400 Transfer Curve](../../renders/films/02-ilford-hp5-plus-400/01-transfer-curve.png)
 
-### RapidRAW v1.7.0 Luma Curve Knots (Fritsch-Carlson Hermite)
+### RapidRAW v1.7.2 Luma Curve Knots (Fritsch-Carlson Hermite)
 
 | Input `x` (Post-AgX sRGB) | Output `y` (Film sRGB) | Delta (`y - x`) |
 |---:|---:|---:|
-| `  0.0` | `  5.0` | ` +5.0` |
+| `  0.0` | `  4.0` | ` +4.0` |
 | ` 12.0` | ` 12.5` | ` +0.5` |
-| ` 26.0` | ` 24.5` | ` -1.5` |
-| ` 46.0` | ` 45.5` | ` -0.5` |
-| ` 72.0` | ` 71.2` | ` -0.8` |
-| `102.0` | `105.0` | ` +3.0` |
-| `134.0` | `144.2` | `+10.2` |
-| `166.0` | `182.0` | `+16.0` |
-| `194.0` | `211.2` | `+17.2` |
-| `214.0` | `228.5` | `+14.5` |
-| `236.0` | `241.5` | ` +5.5` |
+| ` 26.0` | ` 22.5` | ` -3.5` |
+| ` 46.0` | ` 41.7` | ` -4.3` |
+| ` 72.0` | ` 66.8` | ` -5.2` |
+| `102.0` | ` 95.7` | ` -6.3` |
+| `134.0` | `126.6` | ` -7.4` |
+| `166.0` | `163.7` | ` -2.3` |
+| `194.0` | `196.3` | ` +2.3` |
+| `214.0` | `219.3` | ` +5.3` |
+| `236.0` | `239.0` | ` +3.0` |
 | `255.0` | `251.5` | ` -3.5` |
 
 ---
 
 ## 4. Empirical Multi-Lighting Validation (Ricoh GR IV Monochrome)
 
-Evaluated via the exact RapidRAW v1.7.0 GPU shader simulation (`scripts/rapidraw_sim.py`) across 7 diverse-lighting DPReview Ricoh GR IV Monochrome 14-bit LinearRaw DNGs (ISO 160 to ISO 12,800), honoring each frame's native `BlackLevel`, `WhiteLevel`, and `BaselineExposure`. Values in parentheses show **Default RapidRAW AgX** baseline for direct comparison.
+Evaluated directly through **RapidRAW v1.7.2's headless Vulkan GPU pipeline** (`baselineExposure: true`, matching the interactive GUI) across 7 diverse-lighting DPReview Ricoh GR IV Monochrome 14-bit LinearRaw DNGs (ISO 160 to ISO 12,800), honoring each frame's native `BlackLevel`, `WhiteLevel`, and `BaselineExposure`. Values in parentheses show **Default RapidRAW v1.7.2 AgX** baseline for direct comparison.
 
 ![Ilford HP5 Plus 400 6-Scene Lighting Contact Sheet](../../renders/films/02-ilford-hp5-plus-400/02-lighting-contact-sheet.png)
 
 | DPReview GR IV Monochrome Scene | `p5` (AgX) | `p25` (AgX) | `p50` (AgX) | `p99` (AgX) | `IQR` (AgX) | Clip White `>=253` |
 |---|---:|---:|---:|---:|---:|---:|
-| Portrait / Window (ISO 320) | `6` (`2`) | `13` (`13`) | `56` (`58`) | `219` (`200`) | `103` (`98`) | `0.00%` |
-| Harsh Desert Sun (ISO 160) | `15` (`16`) | `50` (`51`) | `85` (`84`) | `186` (`167`) | `72` (`64`) | `0.00%` |
-| River & Rock (ISO 160) | `12` (`11`) | `36` (`37`) | `100` (`97`) | `206` (`182`) | `140` (`124`) | `0.00%` |
-| Architectural Louvers (ISO 320) | `4` (`0`) | `6` (`1`) | `21` (`22`) | `177` (`155`) | `88` (`91`) | `0.00%` |
-| Studio High-DR (ISO 500) | `6` (`1`) | `13` (`13`) | `57` (`57`) | `243` (`235`) | `109` (`102`) | `0.00%` |
-| Subway Platform (ISO 1250) | `6` (`1`) | `11` (`9`) | `23` (`25`) | `212` (`193`) | `37` (`40`) | `0.00%` |
-| Night Neon Puddle (ISO 12800) | `4` (`0`) | `5` (`0`) | `7` (`3`) | `244` (`243`) | `12` (`17`) | `0.00%` |
+| Portrait / Window (ISO 320) | `8` (`5`) | `19` (`21`) | `60` (`66`) | `233` (`226`) | `106` (`110`) | `0.00%` |
+| Harsh Desert Sun (ISO 160) | `13` (`13`) | `31` (`35`) | `56` (`60`) | `149` (`150`) | `54` (`56`) | `0.00%` |
+| River & Rock (ISO 160) | `10` (`9`) | `23` (`26`) | `68` (`72`) | `174` (`166`) | `114` (`118`) | `0.00%` |
+| Architectural Louvers (ISO 320) | `4` (`1`) | `8` (`5`) | `27` (`30`) | `190` (`182`) | `92` (`102`) | `0.00%` |
+| Studio High-DR (ISO 500) | `7` (`4`) | `19` (`21`) | `60` (`65`) | `250` (`252`) | `112` (`116`) | `0.00%` |
+| Subway Platform (ISO 1250) | `7` (`5`) | `16` (`16`) | `28` (`32`) | `226` (`220`) | `36` (`40`) | `0.00%` |
+| Night Neon Puddle (ISO 12800) | `4` (`0`) | `5` (`1`) | `8` (`6`) | `249` (`252`) | `15` (`21`) | `0.00%` |
 
 ---
 

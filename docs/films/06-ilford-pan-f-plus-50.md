@@ -1,7 +1,7 @@
 # 06. Ilford Pan F Plus 50
 
 **Preset file:** [`presets/06-ilford-pan-f-plus-50.json`](../../presets/06-ilford-pan-f-plus-50.json)
-**Family:** Fine & Medium-Speed Daylight  |  **Era:** 1968 (Pan F) / 1992-present (Pan F Plus)
+**RapidRAW Folder:** `B&W — 3. Classic Punch & Street`  |  **Family:** Fine & Medium-Speed Daylight  |  **Era:** 1968 (Pan F) / 1992-present (Pan F Plus)
 **Family peers:** [Ilford FP4 Plus 125](./04-ilford-fp4-plus-125.md), [Kodak T-Max 100](./05-kodak-tmax-100.md), [Fujifilm Neopan Acros 100 II](./11-fuji-acros-100.md)
 
 ---
@@ -19,7 +19,7 @@
 | **Measured Simulation Z5 Grain** | `3.99 / 255` RMS, `3.86 px/cycle` at 6224 px |
 | **RapidRAW Micro-Contrast & Glow** | Clarity `8` · Structure `12` · Glow `2` |
 | **RapidRAW Grain Parameters** | Amount `16` · Size `28` · Roughness `34` |
-| **Highlight Shoulder Slopes (`x >= 166`)** | `[1.089, 0.415, 0.145, 0.105]` (strictly concave-down) |
+| **Highlight Shoulder Slopes (`x >= 166`)** | `[1.7, 0.62, 0.464, 0.447]` (strictly concave-down) |
 | **Real 35mm Reference Corpus** | **8 independent scans** from **8 unique photographers** (flickr: 7, wikimedia: 1) |
 
 ---
@@ -32,44 +32,44 @@ Ilford Pan F Plus 50 is the iconic slow-speed fine-art silver emulsion. Its tiny
 
 ## 3. Sensitometry & Post-AgX Transfer Curve
 
-The tone curve is derived by cascading the digitized manufacturer D–log H negative curve through the darkroom print model (`Ilford Multigrade fiber Grade 1.85–2.0 (Q = 1.05)`), applying ICC Black Point Compensation (paper `D-max = 2.05` -> display `0.008–0.045`), and inverting against RapidRAW v1.7.0's AgX tone mapper with the Ricoh GR IV Monochrome sensor baseline (`-0.5115 EV`).
+The tone curve is derived by cascading the digitized manufacturer D–log H negative curve through the darkroom print model (`Ilford Multigrade fiber Grade 1.85–2.0 (Q = 1.05)`), applying relative-colorimetric ICC Black-Point Compensation so paper `D-max` maps cleanly to deep display blacks, and inverting against RapidRAW v1.7.2's darktable-AgX tone mapper with strictly unimodal S-curve slope continuity.
 
 ![Ilford Pan F Plus 50 Transfer Curve](../../renders/films/06-ilford-pan-f-plus-50/01-transfer-curve.png)
 
-### RapidRAW v1.7.0 Luma Curve Knots (Fritsch-Carlson Hermite)
+### RapidRAW v1.7.2 Luma Curve Knots (Fritsch-Carlson Hermite)
 
 | Input `x` (Post-AgX sRGB) | Output `y` (Film sRGB) | Delta (`y - x`) |
 |---:|---:|---:|
-| `  0.0` | `  1.5` | ` +1.5` |
-| ` 12.0` | `  4.1` | ` -7.9` |
-| ` 26.0` | ` 13.7` | `-12.3` |
-| ` 46.0` | ` 34.5` | `-11.5` |
-| ` 72.0` | ` 63.0` | ` -9.0` |
-| `102.0` | `102.5` | ` +0.5` |
-| `134.0` | `154.5` | `+20.5` |
-| `166.0` | `211.0` | `+45.0` |
-| `194.0` | `241.5` | `+47.5` |
-| `214.0` | `249.8` | `+35.8` |
-| `236.0` | `253.0` | `+17.0` |
-| `255.0` | `255.0` | ` +0.0` |
+| `  0.0` | `  1.0` | ` +1.0` |
+| ` 12.0` | `  2.1` | ` -9.9` |
+| ` 26.0` | `  4.1` | `-21.9` |
+| ` 46.0` | ` 16.0` | `-30.0` |
+| ` 72.0` | ` 45.9` | `-26.1` |
+| `102.0` | ` 84.8` | `-17.2` |
+| `134.0` | `126.3` | ` -7.7` |
+| `166.0` | `175.3` | ` +9.3` |
+| `194.0` | `222.9` | `+28.9` |
+| `214.0` | `235.3` | `+21.3` |
+| `236.0` | `245.5` | ` +9.5` |
+| `255.0` | `254.0` | ` -1.0` |
 
 ---
 
 ## 4. Empirical Multi-Lighting Validation (Ricoh GR IV Monochrome)
 
-Evaluated via the exact RapidRAW v1.7.0 GPU shader simulation (`scripts/rapidraw_sim.py`) across 7 diverse-lighting DPReview Ricoh GR IV Monochrome 14-bit LinearRaw DNGs (ISO 160 to ISO 12,800), honoring each frame's native `BlackLevel`, `WhiteLevel`, and `BaselineExposure`. Values in parentheses show **Default RapidRAW AgX** baseline for direct comparison.
+Evaluated directly through **RapidRAW v1.7.2's headless Vulkan GPU pipeline** (`baselineExposure: true`, matching the interactive GUI) across 7 diverse-lighting DPReview Ricoh GR IV Monochrome 14-bit LinearRaw DNGs (ISO 160 to ISO 12,800), honoring each frame's native `BlackLevel`, `WhiteLevel`, and `BaselineExposure`. Values in parentheses show **Default RapidRAW v1.7.2 AgX** baseline for direct comparison.
 
 ![Ilford Pan F Plus 50 6-Scene Lighting Contact Sheet](../../renders/films/06-ilford-pan-f-plus-50/02-lighting-contact-sheet.png)
 
 | DPReview GR IV Monochrome Scene | `p5` (AgX) | `p25` (AgX) | `p50` (AgX) | `p99` (AgX) | `IQR` (AgX) | Clip White `>=253` |
 |---|---:|---:|---:|---:|---:|---:|
-| Portrait / Window (ISO 320) | `2` (`2`) | `5` (`13`) | `47` (`58`) | `245` (`200`) | `111` (`98`) | `0.24%` |
-| Harsh Desert Sun (ISO 160) | `6` (`16`) | `39` (`51`) | `79` (`84`) | `213` (`167`) | `84` (`64`) | `0.00%` |
-| River & Rock (ISO 160) | `4` (`11`) | `25` (`37`) | `97` (`97`) | `231` (`182`) | `179` (`124`) | `0.00%` |
-| Architectural Louvers (ISO 320) | `1` (`0`) | `2` (`1`) | `11` (`22`) | `196` (`155`) | `87` (`91`) | `0.00%` |
-| Studio High-DR (ISO 500) | `2` (`1`) | `5` (`13`) | `46` (`57`) | `253` (`235`) | `119` (`102`) | `4.02%` |
-| Subway Platform (ISO 1250) | `2` (`1`) | `3` (`9`) | `13` (`25`) | `242` (`193`) | `35` (`40`) | `0.50%` |
-| Night Neon Puddle (ISO 12800) | `1` (`0`) | `2` (`0`) | `2` (`3`) | `254` (`243`) | `6` (`17`) | `1.46%` |
+| Portrait / Window (ISO 320) | `1` (`5`) | `3` (`21`) | `38` (`66`) | `242` (`226`) | `120` (`110`) | `0.18%` |
+| Harsh Desert Sun (ISO 160) | `2` (`13`) | `8` (`35`) | `32` (`60`) | `151` (`150`) | `62` (`56`) | `0.00%` |
+| River & Rock (ISO 160) | `2` (`9`) | `4` (`26`) | `48` (`72`) | `178` (`166`) | `136` (`118`) | `0.00%` |
+| Architectural Louvers (ISO 320) | `1` (`1`) | `2` (`5`) | `6` (`30`) | `209` (`182`) | `89` (`102`) | `0.00%` |
+| Studio High-DR (ISO 500) | `1` (`4`) | `3` (`21`) | `37` (`65`) | `253` (`252`) | `128` (`116`) | `2.96%` |
+| Subway Platform (ISO 1250) | `1` (`5`) | `2` (`16`) | `7` (`32`) | `239` (`220`) | `25` (`40`) | `0.45%` |
+| Night Neon Puddle (ISO 12800) | `1` (`0`) | `1` (`1`) | `2` (`6`) | `253` (`252`) | `2` (`21`) | `1.10%` |
 
 ---
 
@@ -94,6 +94,6 @@ To eliminate single-photographer or single-scanner bias, this preset is cross-ch
 
 ## 6. Field Notes for Ricoh GR IV Monochrome
 
-- **Signature look:** Rich, authoritative slow-speed contrast, deep ink blacks, gleaming highlight peaks, crisp micro-acutance, and ultra-fine grain (Z5 RMS 3.89/255).
+- **Signature look:** Rich, authoritative slow-speed contrast, deep ink blacks, gleaming highlight peaks, crisp micro-acutance, and ultra-fine grain (Z5 RMS 3.99/255).
 - **Best subjects on GR IV Monochrome:** Sculptural still life, overcast landscapes needing bite, architectural geometry, bright daylight portraiture.
-- **Contrast vs family peers:** Punchiest, most graphic slow-speed stock in the collection — noticeably higher contrast than FP4+ 125, T-Max 100, and Acros 100 II.
+- **Contrast vs family peers:** Punchiest classic slow-speed stock alongside Agfa APX 25 — noticeably higher contrast than FP4+ 125, T-Max 100, and Acros 100 II.

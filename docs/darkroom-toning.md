@@ -1,19 +1,19 @@
-# Stackable B&W Darkroom Paper Toners (RapidRAW v1.7.0 OKLab Engine)
+# Stackable B&W Darkroom Paper Toners (RapidRAW v1.7.2 OKLab Engine)
 
 In traditional darkroom silver-gelatin printing, film emulsion and paper toning are **two independent stages**: you choose your film stock for its tone curve, latitude, and silver grain, and then choose a chemical toning bath (selenium, sulfide sepia, gold chloride, warmtone chlorobromide paper, or ferric cyanotype) to shift the final print's shadow and highlight hue.
 
-RapidRAW v1.7.0 supports this exact two-stage darkroom workflow natively via **`presetType: "tool"`** presets and its perceptual **OKLab `monochromeToning`** shader (`src-tauri/src/shaders/shader.wgsl`).
+RapidRAW v1.7.2 supports this exact two-stage darkroom workflow natively via **`presetType: "tool"`** presets and its perceptual **OKLab `monochromeToning`** shader (`src-tauri/src/shaders/shader.wgsl`).
 
 ![Stackable B&W Darkroom Paper Toners Proof Sheet](../renders/overview/darkroom-toning-sheet.png)
 
 ---
 
-## How Stacking Works in RapidRAW v1.7.0
+## How Stacking Works in RapidRAW v1.7.2
 
 Inspecting RapidRAW's preset engine (`src/components/panel/right/PresetsPanel.tsx`, `applyPresetAdjustments`) confirms:
 
-1. **Apply any of the 22 film stocks** from the **`B&W Film`** folder (`presetType: "style"`). This sets the film's AgX luma curve, micro-contrast, halation glow, and 35mm grain, and resets `monochromeToning` to neutral silver.
-2. **Click any of the 6 toners** in the **`B&W Darkroom Toning`** folder (`presetType: "tool"`). Because each toner JSON writes **only** `monochromeEnabled` and `monochromeToning`, RapidRAW's shallow merge (`{ ...adjustments, ...preset.adjustments }`) overlays the darkroom chemical tint **without altering your active film's curve, clarity, structure, glow, or grain**.
+1. **Apply any of the 27 film stocks** from one of the five shooting-intent **`B&W — 1..5`** folders (`presetType: "style"`). This sets the film's AgX luma curve, micro-contrast, halation glow, and 35mm grain, and resets `monochromeToning` to neutral silver.
+2. **Click any of the 6 toners** in the **`B&W — 6. Darkroom Toning (Stackable)`** folder (`presetType: "tool"`). Because each toner JSON writes **only** `monochromeEnabled` and `monochromeToning`, RapidRAW's shallow merge (`{ ...adjustments, ...preset.adjustments }`) overlays the darkroom chemical tint **without altering your active film's curve, clarity, structure, glow, or grain**.
 3. **Dial the chemical dilution with RapidRAW's Preset Intensity slider** (`0%–100%`): RapidRAW's `mixAdjustments` smoothly interpolates `shadowSaturation` and `highlightSaturation`, behaving just like diluting a selenium or sepia tray from 1:9 down to 1:30.
 4. **Switching film stocks resets toning cleanly back to neutral**, preventing accidental color casts when auditing another emulsion.
 
@@ -23,12 +23,12 @@ Inspecting RapidRAW's preset engine (`src/components/panel/right/PresetsPanel.ts
 
 | ID | Toner Preset | Shadow (`Hue / Sat`) | Highlight (`Hue / Sat`) | Balance | Exact OKLab Neutral Ramp (`L=20% / 50% / 80%`) | Preset File |
 |---|---|---|---|---:|---|---|
-| `T01` | **Toner: Selenium Fiber** | `305° / 14` | `42° / 4` | `-20` | `RGB(56, 48, 54)` / `RGB(132, 126, 129)` / `RGB(206, 204, 201)` | [`presets/toning/t01-selenium-fiber.json`](../presets/toning/t01-selenium-fiber.json) |
-| `T02` | **Toner: Warmtone Chlorobromide Fiber** | `34° / 16` | `44° / 18` | `+10` | `RGB(58, 49, 40)` / `RGB(136, 127, 114)` / `RGB(211, 203, 190)` | [`presets/toning/t02-warmtone-chlorobromide.json`](../presets/toning/t02-warmtone-chlorobromide.json) |
-| `T03` | **Toner: Classic Archival Sepia** | `30° / 30` | `40° / 34` | `+5` | `RGB(66, 46, 32)` / `RGB(145, 124, 102)` / `RGB(220, 201, 177)` | [`presets/toning/t03-classic-archival-sepia.json`](../presets/toning/t03-classic-archival-sepia.json) |
-| `T04` | **Toner: Split-Tone Selenium + Warm Fiber** | `295° / 20` | `42° / 20` | `+0` | `RGB(57, 47, 56)` / `RGB(137, 126, 119)` / `RGB(213, 203, 188)` | [`presets/toning/t04-split-selenium-warmtone.json`](../presets/toning/t04-split-selenium-warmtone.json) |
-| `T05` | **Toner: Gold Chloride Blue-Black** | `218° / 18` | `212° / 10` | `-15` | `RGB(44, 51, 62)` / `RGB(123, 129, 139)` / `RGB(200, 205, 212)` | [`presets/toning/t05-gold-chloride-blue-black.json`](../presets/toning/t05-gold-chloride-blue-black.json) |
-| `T06` | **Toner: Cyanotype Prussian Blue** | `214° / 68` | `206° / 28` | `-12` | `RGB(23, 50, 92)` / `RGB(108, 130, 161)` / `RGB(190, 206, 225)` | [`presets/toning/t06-cyanotype-prussian-blue.json`](../presets/toning/t06-cyanotype-prussian-blue.json) |
+| `T01` | **Toner: Selenium Fiber** | `305° / 14` | `42° / 4` | `-20` | `RGB(57, 48, 55)` / `RGB(132, 126, 128)` / `RGB(205, 203, 200)` | [`presets/toning/t01-selenium-fiber.json`](../presets/toning/t01-selenium-fiber.json) |
+| `T02` | **Toner: Warmtone Chlorobromide Fiber** | `34° / 16` | `44° / 18` | `+10` | `RGB(59, 49, 41)` / `RGB(135, 127, 114)` / `RGB(210, 202, 188)` | [`presets/toning/t02-warmtone-chlorobromide.json`](../presets/toning/t02-warmtone-chlorobromide.json) |
+| `T03` | **Toner: Classic Archival Sepia** | `30° / 30` | `40° / 34` | `+5` | `RGB(67, 46, 32)` / `RGB(144, 124, 102)` / `RGB(219, 200, 175)` | [`presets/toning/t03-classic-archival-sepia.json`](../presets/toning/t03-classic-archival-sepia.json) |
+| `T04` | **Toner: Split-Tone Selenium + Warm Fiber** | `295° / 20` | `42° / 20` | `+0` | `RGB(58, 48, 57)` / `RGB(136, 126, 118)` / `RGB(212, 201, 186)` | [`presets/toning/t04-split-selenium-warmtone.json`](../presets/toning/t04-split-selenium-warmtone.json) |
+| `T05` | **Toner: Gold Chloride Blue-Black** | `218° / 18` | `212° / 10` | `-15` | `RGB(45, 52, 63)` / `RGB(122, 128, 138)` / `RGB(198, 203, 211)` | [`presets/toning/t05-gold-chloride-blue-black.json`](../presets/toning/t05-gold-chloride-blue-black.json) |
+| `T06` | **Toner: Cyanotype Prussian Blue** | `214° / 68` | `206° / 28` | `-12` | `RGB(24, 50, 93)` / `RGB(107, 130, 160)` / `RGB(188, 205, 224)` | [`presets/toning/t06-cyanotype-prussian-blue.json`](../presets/toning/t06-cyanotype-prussian-blue.json) |
 
 ---
 

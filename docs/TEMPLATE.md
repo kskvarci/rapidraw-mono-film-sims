@@ -1,88 +1,75 @@
-# Film #NN — <Manufacturer> <Film Name> (<Code>)
+# NN. <Film Stock Name>
 
-| Field | Value |
+**Preset file:** [`presets/NN-slug.json`](../../presets/NN-slug.json)
+**RapidRAW Folder:** `B&W — X. <Folder Name>`  |  **Family:** <Emulsion Family>  |  **Era:** <Era>
+**Family peers:** <Links to 3 peer dossiers>
+
+---
+
+## 1. Quick-Reference Specification
+
+| Property | Value |
 |---|---|
-| **Preset ID / File** | `presets/NN-slug.json` |
-| **Emulsion Era & Type** | e.g., 1954–present · Polydisperse cubic silver bromo-iodide (or Tabular T-grain / C-41 chromogenic) |
-| **Box ISO / Modeled Rating** | ISO XXX (Standard development: e.g., D-76 1:0, 20 °C, CI = 0.XX) |
-| **Published Diffuse RMS Granularity** | RMS XX (48 µm aperture, net D = 1.0) |
-| **Published Resolving Power / MTF** | XXX l/mm (1000:1) · MTF50 ≈ XX cy/mm · Adjacency overshoot +X% |
-| **Darkroom Print Model** | Kodak Polymax Fine Art Grade X.X · Callier Q = X.XX · Enlarger flare = 0.00X |
-| **Calibration Target** | Ricoh GR IV Monochrome (14-bit LinearRaw DNG) · RapidRAW v1.7.0 (`agx`) |
+| **Official Datasheet** | Manufacturer publication code & revision |
+| **Emulsion / Grain Architecture** | Polydisperse cubic / Tabular T-Grain / Core-Shell / Chromogenic / Microfilm |
+| **Reference Chemistry** | Standard developer, dilution, temperature, time, and CI / gamma |
+| **Darkroom Print Model** | Paper grade, enlarger Callier Q factor (or direct-positive slide transmittance) |
+| **Datasheet RMS Granularity** | Published diffuse RMS (48 µm aperture, net D = 1.0) |
+| **Datasheet Resolving Power** | Low / High contrast lines/mm (TOC 1.6:1 / 1000:1) |
+| **Measured Simulation Z5 Grain** | GPU-measured Zone V RMS (`/255`) and 2D FFT scale (`px/cycle` at 6K) |
+| **RapidRAW Micro-Contrast & Glow** | Clarity · Structure · Glow |
+| **RapidRAW Grain Parameters** | Amount · Size · Roughness |
+| **Highlight Shoulder Slopes (`x >= 166`)** | 4 segment slopes (strictly concave-down) |
+| **Real 35mm Reference Corpus** | Independent scans & unique photographers across Flickr and Wikimedia Commons |
 
 ---
 
-## 1. Historical Context & Visual Identity
+## 2. Historical Context & Emulsion Physics
 
-Concise 1–2 paragraph summary of why this stock mattered in 1960s–2000s photography and what defines its unmistakable look in prints and scans.
+Concise scientific summary of why this stock mattered, its silver-halide crystal architecture, D–log H curve geometry, Callier scattering, and darkroom print behavior.
 
 ---
 
-## 2. Emulsion Physics & Sensitometry
+## 3. Sensitometry & Post-AgX Transfer Curve
 
-- **Grain crystal architecture & D–log H shape:** Base + fog, $H_m$, toe geometry, straight-line gamma ($\gamma$ / CI), and highlight shoulder compression.
-- **Optical & chemical behavior:** Callier scattering ($Q$), Eberhard chemical adjacency / MTF curve, and antihalation / turbidity characteristics.
-- **Jones-diagram paper cascade:** Why this paper grade and enlarger illumination match authentic darkroom prints of this emulsion.
+Derivation through the Jones-diagram paper model with ICC Black-Point Compensation and analytical inversion against RapidRAW v1.7.2's darktable-AgX tone mapper (`toneMapper: "agx"`).
 
 ![Transfer Curve](../../renders/films/NN-slug/01-transfer-curve.png)
 
----
+### RapidRAW v1.7.2 Luma Curve Knots (Fritsch-Carlson Hermite)
 
-## 3. Multi-Source Real 35mm Negative Scan Reference Corpus
-
-Every film is benchmarked against independent real-world 35mm scans from **multiple photographers, cameras, and archives** (full URLs and hashes in `samples/MANIFEST.md`):
-
-| Sample | Photographer / Source | Platform / Archive | Camera / Dev / Scanner (if stated) | Tonal Metrics (`p1 / p5 / p25 / p50 / p75 / p99`, `IQR`) | Grain (`RMS`, `Px/Cyc@6K`, `Clump`) |
-|---|---|---|---|---|---|
-| ... | ... | ... | ... | ... | ... |
-
-**Cross-source consensus findings:** What remained invariant across independent photographers and scanners, and what outliers (e.g., denoised scans or extreme darkroom dodging) were excluded from grain calibration.
+| Input `x` (Post-AgX sRGB) | Output `y` (Film sRGB) | Delta (`y - x`) |
+|---:|---:|---:|
+| `0.0` .. `255.0` | `...` | `...` |
 
 ---
 
-## 4. RapidRAW v1.7.0 Calibration & Parameter Mapping
+## 4. Empirical Multi-Lighting Validation (Ricoh GR IV Monochrome)
 
-### Exact Tone Transfer Table (GR IV Monochrome, `BaselineExposure = -0.51 EV`, `Exposure = 0`)
+Evaluated directly through RapidRAW v1.7.2's headless Vulkan GPU pipeline (`baselineExposure: true`) across 7 diverse-lighting DPReview Ricoh GR IV Monochrome 14-bit LinearRaw DNGs (ISO 160 to ISO 12,800) vs Default RapidRAW v1.7.2 AgX baseline.
 
-| Scene EV | Zone | Default AgX | This Preset | Delta | Visual Role |
-|---:|:---:|---:|---:|---:|---|
-| -5.0 EV | Z0 | ... | ... | ... | ... |
-| ... | ... | ... | ... | ... | ... |
+![6-Scene Lighting Contact Sheet](../../renders/films/NN-slug/02-lighting-contact-sheet.png)
 
-### RapidRAW Preset Parameters
-
-| Parameter | Value | Physical Mechanism Emulated |
-|---|---:|---|
-| `toneMapper` | `"agx"` | Scene-referred log base |
-| `monochromeEnabled` | `true` | Pure monochrome luminance & glow neutralization |
-| `curves.luma` | 12-point spline | Exact Jones-diagram cascade (shoulder slopes strictly decreasing) |
-| `clarity` / `structure` / `sharpness` | `...` | Macro-contrast / MTF adjacency / zero halo sharpening |
-| `glowAmount` | `...` | Emulsion turbidity & specular bloom |
-| `grainAmount` / `grainSize` / `grainRoughness` | `...` | Calibrated diffused-print 35mm granularity (`Z5 RMS`, `Px/Cyc@6K`, `Clump`) |
+| DPReview GR IV Monochrome Scene | `p5` (AgX) | `p25` (AgX) | `p50` (AgX) | `p99` (AgX) | `IQR` (AgX) | Clip White `>=253` |
+|---|---:|---:|---:|---:|---:|---:|
+| Portrait / Window (ISO 320) .. Night Neon Puddle (ISO 12800) | `...` | `...` | `...` | `...` | `...` | `...` |
 
 ---
 
-## 5. Multi-Lighting GR IV Monochrome Validation & 100% Grain Audit
+## 5. Multi-Source Real 35mm Reference Scans & 100% Native 6K Grain Proof
 
-Tested across 7 real Ricoh GR IV Monochrome DNGs spanning ISO 160 to ISO 12,800:
+Cross-checked against independent real 35mm negative/slide scans (strictly max 1 scan per photographer per stock) alongside 1:1 native 100% pixel crops from our GR IV Monochrome GPU exports.
 
-| Scene (ISO) | `p1` | `p5` | `p25` | `p50` | `p75` | `p99` | `IQR` | Clip `hi%` |
-|---|---:|---:|---:|---:|---:|---:|---:|---:|
-| Portrait / Window (ISO 320) | ... | ... | ... | ... | ... | ... | ... | ... |
-| Desert Sun (ISO 160) | ... | ... | ... | ... | ... | ... | ... | ... |
-| River Landscape (ISO 160) | ... | ... | ... | ... | ... | ... | ... | ... |
-| Street Clouds (ISO 320) | ... | ... | ... | ... | ... | ... | ... | ... |
-| Studio High-DR (ISO 500) | ... | ... | ... | ... | ... | ... | ... | ... |
-| Subway Platform (ISO 1250) | ... | ... | ... | ... | ... | ... | ... | ... |
-| Night Neon Puddle (ISO 12800) | ... | ... | ... | ... | ... | ... | ... | ... |
+![Real 35mm Scans and 100% Native Crops](../../renders/films/NN-slug/03-grain-and-detail-100pct.png)
 
-![Multi-Lighting Contact Sheet](../../renders/films/NN-slug/02-lighting-contact-sheet.png)
-
-![100% Native Pixel Grain & Detail Comparison](../../renders/films/NN-slug/03-grain-and-detail-100pct.png)
+| # | Platform | Photographer / Attribution | License | Real Scan `p5 / p25 / p50 / p99` | `IQR` | Provenance |
+|---:|---|---|---|---|---:|---|
+| 1..N | `flickr` / `wikimedia` | Author | License | `...` | `...` | Source URL |
 
 ---
 
-## 6. Primary References
+## 6. Field Notes for Ricoh GR IV Monochrome
 
-- Official manufacturer technical datasheet (publication code, revision, date).
-- Digitized sensitometry sources & multi-source real scan citations (see `samples/MANIFEST.md`).
+- **Signature look:** Concise tonal, shadow, highlight, and grain character summary.
+- **Best subjects on GR IV Monochrome:** Practical shooting guidance and optical filter notes.
+- **Contrast vs family peers:** Relative positioning within the 27-film collection.

@@ -1,7 +1,7 @@
 # 08. Kodak T-Max 400
 
 **Preset file:** [`presets/08-kodak-tmax-400.json`](../../presets/08-kodak-tmax-400.json)
-**Family:** 400-Speed Classics  |  **Era:** 1986 / redesigned 2007-present (400TMY-2)
+**RapidRAW Folder:** `B&W — 2. Modern Clean & Fine Grain`  |  **Family:** 400-Speed Classics  |  **Era:** 1986 / redesigned 2007-present (400TMY-2)
 **Family peers:** [Kodak Tri-X 400](./01-kodak-tri-x-400.md), [Ilford HP5 Plus 400](./02-ilford-hp5-plus-400.md), [Kodak T-Max 100](./05-kodak-tmax-100.md)
 
 ---
@@ -19,7 +19,7 @@
 | **Measured Simulation Z5 Grain** | `7.27 / 255` RMS, `4.25 px/cycle` at 6224 px |
 | **RapidRAW Micro-Contrast & Glow** | Clarity `6` · Structure `11` · Glow `2` |
 | **RapidRAW Grain Parameters** | Amount `29` · Size `36` · Roughness `36` |
-| **Highlight Shoulder Slopes (`x >= 166`)** | `[1.125, 0.8, 0.455, 0.289]` (strictly concave-down) |
+| **Highlight Shoulder Slopes (`x >= 166`)** | `[1.557, 1.175, 0.568, 0.553]` (strictly concave-down) |
 | **Real 35mm Reference Corpus** | **8 independent scans** from **8 unique photographers** (flickr: 4, wikimedia: 4) |
 
 ---
@@ -32,44 +32,44 @@ Kodak T-Max 400 (400TMY-2, redesigned in 2007) is widely regarded as the highest
 
 ## 3. Sensitometry & Post-AgX Transfer Curve
 
-The tone curve is derived by cascading the digitized manufacturer D–log H negative curve through the darkroom print model (`Kodak Polymax Grade 1.95 diffusion (Q = 1.04)`), applying ICC Black Point Compensation (paper `D-max = 2.05` -> display `0.008–0.045`), and inverting against RapidRAW v1.7.0's AgX tone mapper with the Ricoh GR IV Monochrome sensor baseline (`-0.5115 EV`).
+The tone curve is derived by cascading the digitized manufacturer D–log H negative curve through the darkroom print model (`Kodak Polymax Grade 1.95 diffusion (Q = 1.04)`), applying relative-colorimetric ICC Black-Point Compensation so paper `D-max` maps cleanly to deep display blacks, and inverting against RapidRAW v1.7.2's darktable-AgX tone mapper with strictly unimodal S-curve slope continuity.
 
 ![Kodak T-Max 400 Transfer Curve](../../renders/films/08-kodak-tmax-400/01-transfer-curve.png)
 
-### RapidRAW v1.7.0 Luma Curve Knots (Fritsch-Carlson Hermite)
+### RapidRAW v1.7.2 Luma Curve Knots (Fritsch-Carlson Hermite)
 
 | Input `x` (Post-AgX sRGB) | Output `y` (Film sRGB) | Delta (`y - x`) |
 |---:|---:|---:|
-| `  0.0` | `  3.0` | ` +3.0` |
-| ` 12.0` | ` 10.0` | ` -2.0` |
-| ` 26.0` | ` 23.5` | ` -2.5` |
-| ` 46.0` | ` 44.5` | ` -1.5` |
-| ` 72.0` | ` 71.0` | ` -1.0` |
-| `102.0` | `105.0` | ` +3.0` |
-| `134.0` | `146.5` | `+12.5` |
-| `166.0` | `191.0` | `+25.0` |
-| `194.0` | `222.5` | `+28.5` |
-| `214.0` | `238.5` | `+24.5` |
-| `236.0` | `248.5` | `+12.5` |
-| `255.0` | `254.0` | ` -1.0` |
+| `  0.0` | `  2.0` | ` +2.0` |
+| ` 12.0` | `  7.9` | ` -4.1` |
+| ` 26.0` | ` 16.7` | ` -9.3` |
+| ` 46.0` | ` 37.1` | ` -8.9` |
+| ` 72.0` | ` 63.5` | ` -8.5` |
+| `102.0` | ` 94.0` | ` -8.0` |
+| `134.0` | `126.6` | ` -7.4` |
+| `166.0` | `162.9` | ` -3.1` |
+| `194.0` | `206.5` | `+12.5` |
+| `214.0` | `230.0` | `+16.0` |
+| `236.0` | `242.5` | ` +6.5` |
+| `255.0` | `253.0` | ` -2.0` |
 
 ---
 
 ## 4. Empirical Multi-Lighting Validation (Ricoh GR IV Monochrome)
 
-Evaluated via the exact RapidRAW v1.7.0 GPU shader simulation (`scripts/rapidraw_sim.py`) across 7 diverse-lighting DPReview Ricoh GR IV Monochrome 14-bit LinearRaw DNGs (ISO 160 to ISO 12,800), honoring each frame's native `BlackLevel`, `WhiteLevel`, and `BaselineExposure`. Values in parentheses show **Default RapidRAW AgX** baseline for direct comparison.
+Evaluated directly through **RapidRAW v1.7.2's headless Vulkan GPU pipeline** (`baselineExposure: true`, matching the interactive GUI) across 7 diverse-lighting DPReview Ricoh GR IV Monochrome 14-bit LinearRaw DNGs (ISO 160 to ISO 12,800), honoring each frame's native `BlackLevel`, `WhiteLevel`, and `BaselineExposure`. Values in parentheses show **Default RapidRAW v1.7.2 AgX** baseline for direct comparison.
 
 ![Kodak T-Max 400 6-Scene Lighting Contact Sheet](../../renders/films/08-kodak-tmax-400/02-lighting-contact-sheet.png)
 
 | DPReview GR IV Monochrome Scene | `p5` (AgX) | `p25` (AgX) | `p50` (AgX) | `p99` (AgX) | `IQR` (AgX) | Clip White `>=253` |
 |---|---:|---:|---:|---:|---:|---:|
-| Portrait / Window (ISO 320) | `4` (`2`) | `11` (`13`) | `56` (`58`) | `229` (`200`) | `105` (`98`) | `0.00%` |
-| Harsh Desert Sun (ISO 160) | `13` (`16`) | `49` (`51`) | `85` (`84`) | `194` (`167`) | `73` (`64`) | `0.00%` |
-| River & Rock (ISO 160) | `9` (`11`) | `35` (`37`) | `101` (`97`) | `213` (`182`) | `149` (`124`) | `0.00%` |
-| Architectural Louvers (ISO 320) | `3` (`0`) | `4` (`1`) | `20` (`22`) | `181` (`155`) | `89` (`91`) | `0.00%` |
-| Studio High-DR (ISO 500) | `4` (`1`) | `11` (`13`) | `56` (`57`) | `249` (`235`) | `112` (`102`) | `0.00%` |
-| Subway Platform (ISO 1250) | `4` (`1`) | `8` (`9`) | `22` (`25`) | `224` (`193`) | `40` (`40`) | `0.00%` |
-| Night Neon Puddle (ISO 12800) | `3` (`0`) | `3` (`0`) | `5` (`3`) | `251` (`243`) | `12` (`17`) | `0.01%` |
+| Portrait / Window (ISO 320) | `5` (`5`) | `13` (`21`) | `57` (`66`) | `239` (`226`) | `111` (`110`) | `0.01%` |
+| Harsh Desert Sun (ISO 160) | `8` (`13`) | `25` (`35`) | `52` (`60`) | `146` (`150`) | `58` (`56`) | `0.00%` |
+| River & Rock (ISO 160) | `6` (`9`) | `17` (`26`) | `65` (`72`) | `169` (`166`) | `120` (`118`) | `0.00%` |
+| Architectural Louvers (ISO 320) | `2` (`1`) | `4` (`5`) | `21` (`30`) | `194` (`182`) | `95` (`102`) | `0.00%` |
+| Studio High-DR (ISO 500) | `4` (`4`) | `13` (`21`) | `56` (`65`) | `252` (`252`) | `118` (`116`) | `0.20%` |
+| Subway Platform (ISO 1250) | `4` (`5`) | `10` (`16`) | `23` (`32`) | `235` (`220`) | `38` (`40`) | `0.09%` |
+| Night Neon Puddle (ISO 12800) | `2` (`0`) | `3` (`1`) | `5` (`6`) | `251` (`252`) | `11` (`21`) | `0.08%` |
 
 ---
 
@@ -94,6 +94,6 @@ To eliminate single-photographer or single-scanner bias, this preset is cross-ch
 
 ## 6. Field Notes for Ricoh GR IV Monochrome
 
-- **Signature look:** Modern, razor-sharp 400-speed precision — tight fine tabular grain (Z5 RMS 7.20/255, matching 125-speed cubic films), open linear shadows (`p25=17`), and clean high-acutance micro-contrast.
+- **Signature look:** Modern, razor-sharp 400-speed precision — tight fine tabular grain (Z5 RMS 7.27/255, matching 125-speed cubic films), open linear shadows (`p25=13`), and clean high-acutance micro-contrast.
 - **Best subjects on GR IV Monochrome:** Contemporary street photography, fast-moving reportage, crisp low-light interiors where you want speed without coarse Tri-X clumping.
 - **Contrast vs family peers:** Dramatically finer, tighter grain and straighter shadows than Tri-X 400 and HP5+ 400; crisper silver bite than XP2 Super 400.

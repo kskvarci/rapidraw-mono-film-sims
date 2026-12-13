@@ -1,6 +1,6 @@
 # Validation Sample Corpus & Provenance Manifest
 
-Raw DNG camera files and third-party real-film scans are excluded from git (`.gitignore`) to keep the repository lightweight and strictly respect photographer copyrights. Every file used to calibrate and validate these 22 film presets and 6 stackable darkroom toners is fully documented below so anyone can reproduce the corpus independently.
+Raw DNG camera files and third-party real-film scans are excluded from git (`.gitignore`) to keep the repository lightweight and strictly respect photographer copyrights. Every file used to calibrate and validate these 27 film presets and 6 stackable darkroom toners is fully documented below so anyone can reproduce the corpus independently.
 
 ---
 

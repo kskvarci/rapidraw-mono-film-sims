@@ -40,7 +40,7 @@ MANIFEST_PATH = SCANS_DIR / "sources.json"
 CA_FILE = "/etc/ssl/certs/ca-certificates.crt" if os.path.exists("/etc/ssl/certs/ca-certificates.crt") else "/etc/ssl/certs/ca-bundle.crt"
 
 SSL_CTX = ssl.create_default_context(cafile=CA_FILE) if os.path.exists(CA_FILE) else ssl.create_default_context()
-UA = "rapidraw-film-sims/1.0 (https://github.com/kskvarci/rapidraw-film-sims; scientific-film-calibration)"
+UA = "rapidraw-mono-film-sims/1.0 (https://github.com/kskvarci/rapidraw-mono-film-sims; scientific-film-calibration)"
 
 # Per-stock search specifications across Openverse, Flickr tags, and Wikimedia Commons
 STOCKS: dict[str, dict[str, Any]] = {

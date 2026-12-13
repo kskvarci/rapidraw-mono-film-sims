@@ -1,7 +1,7 @@
 # 18. Agfa APX 25
 
 **Preset file:** [`presets/18-agfa-apx-25.json`](../../presets/18-agfa-apx-25.json)
-**Family:** German & Specialty Classics  |  **Era:** 1989-2001 (legendary Leverkusen ultra-slow classic)
+**RapidRAW Folder:** `B&W — 3. Classic Punch & Street`  |  **Family:** German & Specialty Classics  |  **Era:** 1989-2001 (legendary Leverkusen ultra-slow classic)
 **Family peers:** [Ilford Pan F Plus 50](./06-ilford-pan-f-plus-50.md), [Agfa APX 100](./19-agfa-apx-100.md), [Kodak Technical Pan 2415](./21-kodak-technical-pan.md)
 
 ---
@@ -19,57 +19,57 @@
 | **Measured Simulation Z5 Grain** | `3.49 / 255` RMS, `3.75 px/cycle` at 6224 px |
 | **RapidRAW Micro-Contrast & Glow** | Clarity `8` · Structure `12` · Glow `1` |
 | **RapidRAW Grain Parameters** | Amount `14` · Size `26` · Roughness `30` |
-| **Highlight Shoulder Slopes (`x >= 166`)** | `[1.25, 0.5, 0.182, 0.105]` (strictly concave-down) |
+| **Highlight Shoulder Slopes (`x >= 166`)** | `[1.436, 0.535, 0.464, 0.447]` (strictly concave-down) |
 | **Real 35mm Reference Corpus** | **8 independent scans** from **8 unique photographers** (wikimedia: 5, flickr: 3) |
 
 ---
 
 ## 2. Historical Context & Emulsion Physics
 
-Before Agfa-Gevaert ceased coating APX 25 in Leverkusen in 2001, Agfapan APX 25 was revered across Europe as the pinnacle of slow-speed classic cubic silver emulsions — the quintessential partner for Agfa Rodinal. Exact PDF vector extraction from Agfa Technical Data Sheet F-PF-E3 (p. 6) reveals a deep, sculptural shadow toe (`y@0=2.0`) paired with extraordinary upper-midtone brilliance (`x=166 -> y=204.2`, `x=194 -> y=240.8`) and razor-sharp micro-acutance (65/200 lpmm, RMS 7.0). Unlike flat modern tabular films, APX 25 produces a glowing, architectural silver sheen with chiseled edge contrast.
+Before Agfa-Gevaert ceased coating APX 25 in Leverkusen in 2001, Agfapan APX 25 was revered across Europe as the pinnacle of slow-speed classic cubic silver emulsions — the quintessential partner for Agfa Rodinal. Exact PDF vector extraction from Agfa Technical Data Sheet F-PF-E3 (p. 6) reveals a deep, sculptural shadow toe (`y@0=1.0`) paired with extraordinary upper-midtone brilliance (`x=166 -> y=184.4`, `x=194 -> y=224.6`) and razor-sharp micro-acutance (65/200 lpmm, RMS 7.0). Unlike flat modern tabular films, APX 25 produces a glowing, architectural silver sheen with chiseled edge contrast.
 
 ---
 
 ## 3. Sensitometry & Post-AgX Transfer Curve
 
-The tone curve is derived by cascading the digitized manufacturer D–log H negative curve through the darkroom print model (`Agfa Multicontrast Classic fiber Grade 2.30 (Q = 1.08)`), applying ICC Black Point Compensation (paper `D-max = 2.05` -> display `0.008–0.045`), and inverting against RapidRAW v1.7.0's AgX tone mapper with the Ricoh GR IV Monochrome sensor baseline (`-0.5115 EV`).
+The tone curve is derived by cascading the digitized manufacturer D–log H negative curve through the darkroom print model (`Agfa Multicontrast Classic fiber Grade 2.30 (Q = 1.08)`), applying relative-colorimetric ICC Black-Point Compensation so paper `D-max` maps cleanly to deep display blacks, and inverting against RapidRAW v1.7.2's darktable-AgX tone mapper with strictly unimodal S-curve slope continuity.
 
 ![Agfa APX 25 Transfer Curve](../../renders/films/18-agfa-apx-25/01-transfer-curve.png)
 
-### RapidRAW v1.7.0 Luma Curve Knots (Fritsch-Carlson Hermite)
+### RapidRAW v1.7.2 Luma Curve Knots (Fritsch-Carlson Hermite)
 
 | Input `x` (Post-AgX sRGB) | Output `y` (Film sRGB) | Delta (`y - x`) |
 |---:|---:|---:|
-| `  0.0` | `  2.0` | ` +2.0` |
-| ` 12.0` | `  5.0` | ` -7.0` |
-| ` 26.0` | ` 15.0` | `-11.0` |
-| ` 46.0` | ` 36.0` | `-10.0` |
-| ` 72.0` | ` 65.0` | ` -7.0` |
-| `102.0` | `103.0` | ` +1.0` |
-| `134.0` | `151.0` | `+17.0` |
-| `166.0` | `204.0` | `+38.0` |
-| `194.0` | `239.0` | `+45.0` |
-| `214.0` | `249.0` | `+35.0` |
-| `236.0` | `253.0` | `+17.0` |
-| `255.0` | `255.0` | ` +0.0` |
+| `  0.0` | `  1.0` | ` +1.0` |
+| ` 12.0` | `  3.9` | ` -8.1` |
+| ` 26.0` | `  7.4` | `-18.6` |
+| ` 46.0` | ` 21.2` | `-24.8` |
+| ` 72.0` | ` 49.0` | `-23.0` |
+| `102.0` | ` 81.2` | `-20.8` |
+| `134.0` | `126.1` | ` -7.9` |
+| `166.0` | `184.4` | `+18.4` |
+| `194.0` | `224.6` | `+30.6` |
+| `214.0` | `235.3` | `+21.3` |
+| `236.0` | `245.5` | ` +9.5` |
+| `255.0` | `254.0` | ` -1.0` |
 
 ---
 
 ## 4. Empirical Multi-Lighting Validation (Ricoh GR IV Monochrome)
 
-Evaluated via the exact RapidRAW v1.7.0 GPU shader simulation (`scripts/rapidraw_sim.py`) across 7 diverse-lighting DPReview Ricoh GR IV Monochrome 14-bit LinearRaw DNGs (ISO 160 to ISO 12,800), honoring each frame's native `BlackLevel`, `WhiteLevel`, and `BaselineExposure`. Values in parentheses show **Default RapidRAW AgX** baseline for direct comparison.
+Evaluated directly through **RapidRAW v1.7.2's headless Vulkan GPU pipeline** (`baselineExposure: true`, matching the interactive GUI) across 7 diverse-lighting DPReview Ricoh GR IV Monochrome 14-bit LinearRaw DNGs (ISO 160 to ISO 12,800), honoring each frame's native `BlackLevel`, `WhiteLevel`, and `BaselineExposure`. Values in parentheses show **Default RapidRAW v1.7.2 AgX** baseline for direct comparison.
 
 ![Agfa APX 25 6-Scene Lighting Contact Sheet](../../renders/films/18-agfa-apx-25/02-lighting-contact-sheet.png)
 
 | DPReview GR IV Monochrome Scene | `p5` (AgX) | `p25` (AgX) | `p50` (AgX) | `p99` (AgX) | `IQR` (AgX) | Clip White `>=253` |
 |---|---:|---:|---:|---:|---:|---:|
-| Portrait / Window (ISO 320) | `2` (`2`) | `5` (`13`) | `48` (`58`) | `243` (`200`) | `111` (`98`) | `0.23%` |
-| Harsh Desert Sun (ISO 160) | `7` (`16`) | `41` (`51`) | `81` (`84`) | `206` (`167`) | `81` (`64`) | `0.00%` |
-| River & Rock (ISO 160) | `4` (`11`) | `26` (`37`) | `98` (`97`) | `226` (`182`) | `171` (`124`) | `0.00%` |
-| Architectural Louvers (ISO 320) | `2` (`0`) | `2` (`1`) | `12` (`22`) | `189` (`155`) | `88` (`91`) | `0.00%` |
-| Studio High-DR (ISO 500) | `2` (`1`) | `5` (`13`) | `48` (`57`) | `253` (`235`) | `118` (`102`) | `3.85%` |
-| Subway Platform (ISO 1250) | `2` (`1`) | `4` (`9`) | `14` (`25`) | `240` (`193`) | `36` (`40`) | `0.50%` |
-| Night Neon Puddle (ISO 12800) | `2` (`0`) | `2` (`0`) | `3` (`3`) | `254` (`243`) | `7` (`17`) | `1.45%` |
+| Portrait / Window (ISO 320) | `2` (`5`) | `6` (`21`) | `42` (`66`) | `241` (`226`) | `117` (`110`) | `0.18%` |
+| Harsh Desert Sun (ISO 160) | `4` (`13`) | `13` (`35`) | `37` (`60`) | `156` (`150`) | `55` (`56`) | `0.00%` |
+| River & Rock (ISO 160) | `3` (`9`) | `7` (`26`) | `51` (`72`) | `187` (`166`) | `136` (`118`) | `0.00%` |
+| Architectural Louvers (ISO 320) | `1` (`1`) | `2` (`5`) | `10` (`30`) | `213` (`182`) | `86` (`102`) | `0.00%` |
+| Studio High-DR (ISO 500) | `2` (`4`) | `6` (`21`) | `41` (`65`) | `253` (`252`) | `126` (`116`) | `2.80%` |
+| Subway Platform (ISO 1250) | `2` (`5`) | `5` (`16`) | `11` (`32`) | `239` (`220`) | `27` (`40`) | `0.45%` |
+| Night Neon Puddle (ISO 12800) | `1` (`0`) | `1` (`1`) | `2` (`6`) | `253` (`252`) | `5` (`21`) | `1.09%` |
 
 ---
 
@@ -94,6 +94,6 @@ To eliminate single-photographer or single-scanner bias, this preset is cross-ch
 
 ## 6. Field Notes for Ricoh GR IV Monochrome
 
-- **Signature look:** Chiseled Germanic fine-art brilliance — velvety deep blacks, bold sculptural upper-midtones, crisp Rodinal-style edge acutance (`clarity=8, structure=12`), and ultra-fine RMS 7 grain (Z5 RMS 3.47/255).
+- **Signature look:** Chiseled Germanic fine-art brilliance — velvety deep blacks, bold sculptural upper-midtones, crisp Rodinal-style edge acutance (`clarity=8, structure=12`), and ultra-fine RMS 7 grain (Z5 RMS 3.53/255).
 - **Best subjects on GR IV Monochrome:** Architecture, fine-art landscapes, studio still life, dramatic bright-daylight geometry.
 - **Contrast vs family peers:** Brighter, more chiseled upper-midtones than Fuji Acros 100 II and Kodak T-Max 100; slightly cleaner highlight polish than Ilford Pan F Plus 50; slightly more organic grain than Kodak Technical Pan.

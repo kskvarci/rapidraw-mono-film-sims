@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """
-Faithful Python/NumPy implementation of RapidRAW v1.7.0's GPU shader pipeline
-(src-tauri/src/shaders/shader.wgsl + uniforms.rs + raw_processing.rs)
+Faithful Python/NumPy implementation of RapidRAW v1.7.2's GPU shader pipeline
+(src-tauri/src/shaders/shader.wgsl + render/agx.rs + uniforms.rs + raw_processing.rs)
 for monochrome LinearRaw DNGs (specifically Ricoh GR IV Monochrome).
 """
 

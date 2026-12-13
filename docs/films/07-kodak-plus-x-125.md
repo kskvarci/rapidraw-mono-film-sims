@@ -1,7 +1,7 @@
 # 07. Kodak Plus-X Pan 125
 
 **Preset file:** [`presets/07-kodak-plus-x-125.json`](../../presets/07-kodak-plus-x-125.json)
-**Family:** Fine & Medium-Speed Daylight  |  **Era:** 1938-2011 (125PX classic daylight standard)
+**RapidRAW Folder:** `B&W — 1. Wide Latitude & Smooth`  |  **Family:** Fine & Medium-Speed Daylight  |  **Era:** 1938-2011 (125PX classic daylight standard)
 **Family peers:** [Ilford FP4 Plus 125](./04-ilford-fp4-plus-125.md), [Kodak T-Max 100](./05-kodak-tmax-100.md), [Kodak Tri-X 400](./01-kodak-tri-x-400.md)
 
 ---
@@ -19,7 +19,7 @@
 | **Measured Simulation Z5 Grain** | `7.57 / 255` RMS, `4.58 px/cycle` at 6224 px |
 | **RapidRAW Micro-Contrast & Glow** | Clarity `5` · Structure `8` · Glow `4` |
 | **RapidRAW Grain Parameters** | Amount `30` · Size `40` · Roughness `54` |
-| **Highlight Shoulder Slopes (`x >= 166`)** | `[1.171, 0.73, 0.245, 0.226]` (strictly concave-down) |
+| **Highlight Shoulder Slopes (`x >= 166`)** | `[1.493, 1.37, 0.568, 0.553]` (strictly concave-down) |
 | **Real 35mm Reference Corpus** | **8 independent scans** from **8 unique photographers** (flickr: 8) |
 
 ---
@@ -32,44 +32,44 @@ Before its discontinuation in 2011, Kodak Plus-X Pan 125 (125PX) was Tri-X's ref
 
 ## 3. Sensitometry & Post-AgX Transfer Curve
 
-The tone curve is derived by cascading the digitized manufacturer D–log H negative curve through the darkroom print model (`Kodak Polymax Fine Art Grade 2.25 fiber, semi-condenser (Q = 1.09)`), applying ICC Black Point Compensation (paper `D-max = 2.05` -> display `0.008–0.045`), and inverting against RapidRAW v1.7.0's AgX tone mapper with the Ricoh GR IV Monochrome sensor baseline (`-0.5115 EV`).
+The tone curve is derived by cascading the digitized manufacturer D–log H negative curve through the darkroom print model (`Kodak Polymax Fine Art Grade 2.25 fiber, semi-condenser (Q = 1.09)`), applying relative-colorimetric ICC Black-Point Compensation so paper `D-max` maps cleanly to deep display blacks, and inverting against RapidRAW v1.7.2's darktable-AgX tone mapper with strictly unimodal S-curve slope continuity.
 
 ![Kodak Plus-X Pan 125 Transfer Curve](../../renders/films/07-kodak-plus-x-125/01-transfer-curve.png)
 
-### RapidRAW v1.7.0 Luma Curve Knots (Fritsch-Carlson Hermite)
+### RapidRAW v1.7.2 Luma Curve Knots (Fritsch-Carlson Hermite)
 
 | Input `x` (Post-AgX sRGB) | Output `y` (Film sRGB) | Delta (`y - x`) |
 |---:|---:|---:|
-| `  0.0` | `  3.5` | ` +3.5` |
-| ` 12.0` | ` 10.3` | ` -1.7` |
-| ` 26.0` | ` 22.2` | ` -3.8` |
-| ` 46.0` | ` 42.8` | ` -3.2` |
-| ` 72.0` | ` 70.0` | ` -2.0` |
-| `102.0` | `104.7` | ` +2.7` |
-| `134.0` | `147.4` | `+13.4` |
-| `166.0` | `195.4` | `+29.4` |
-| `194.0` | `228.2` | `+34.2` |
-| `214.0` | `242.8` | `+28.8` |
-| `236.0` | `248.2` | `+12.2` |
-| `255.0` | `252.5` | ` -2.5` |
+| `  0.0` | `  2.5` | ` +2.5` |
+| ` 12.0` | `  6.4` | ` -5.6` |
+| ` 26.0` | ` 11.6` | `-14.4` |
+| ` 46.0` | ` 28.5` | `-17.5` |
+| ` 72.0` | ` 57.2` | `-14.8` |
+| `102.0` | ` 90.2` | `-11.8` |
+| `134.0` | `125.5` | ` -8.5` |
+| `166.0` | `160.8` | ` -5.2` |
+| `194.0` | `202.6` | ` +8.6` |
+| `214.0` | `230.0` | `+16.0` |
+| `236.0` | `242.5` | ` +6.5` |
+| `255.0` | `253.0` | ` -2.0` |
 
 ---
 
 ## 4. Empirical Multi-Lighting Validation (Ricoh GR IV Monochrome)
 
-Evaluated via the exact RapidRAW v1.7.0 GPU shader simulation (`scripts/rapidraw_sim.py`) across 7 diverse-lighting DPReview Ricoh GR IV Monochrome 14-bit LinearRaw DNGs (ISO 160 to ISO 12,800), honoring each frame's native `BlackLevel`, `WhiteLevel`, and `BaselineExposure`. Values in parentheses show **Default RapidRAW AgX** baseline for direct comparison.
+Evaluated directly through **RapidRAW v1.7.2's headless Vulkan GPU pipeline** (`baselineExposure: true`, matching the interactive GUI) across 7 diverse-lighting DPReview Ricoh GR IV Monochrome 14-bit LinearRaw DNGs (ISO 160 to ISO 12,800), honoring each frame's native `BlackLevel`, `WhiteLevel`, and `BaselineExposure`. Values in parentheses show **Default RapidRAW v1.7.2 AgX** baseline for direct comparison.
 
 ![Kodak Plus-X Pan 125 6-Scene Lighting Contact Sheet](../../renders/films/07-kodak-plus-x-125/02-lighting-contact-sheet.png)
 
 | DPReview GR IV Monochrome Scene | `p5` (AgX) | `p25` (AgX) | `p50` (AgX) | `p99` (AgX) | `IQR` (AgX) | Clip White `>=253` |
 |---|---:|---:|---:|---:|---:|---:|
-| Portrait / Window (ISO 320) | `4` (`2`) | `11` (`13`) | `54` (`58`) | `234` (`200`) | `105` (`98`) | `0.00%` |
-| Harsh Desert Sun (ISO 160) | `13` (`16`) | `47` (`51`) | `84` (`84`) | `198` (`167`) | `75` (`64`) | `0.00%` |
-| River & Rock (ISO 160) | `10` (`11`) | `33` (`37`) | `100` (`97`) | `218` (`182`) | `155` (`124`) | `0.00%` |
-| Architectural Louvers (ISO 320) | `3` (`0`) | `4` (`1`) | `19` (`22`) | `184` (`155`) | `89` (`91`) | `0.00%` |
-| Studio High-DR (ISO 500) | `4` (`1`) | `11` (`13`) | `54` (`57`) | `249` (`235`) | `112` (`102`) | `0.00%` |
-| Subway Platform (ISO 1250) | `4` (`1`) | `9` (`9`) | `21` (`25`) | `229` (`193`) | `37` (`40`) | `0.00%` |
-| Night Neon Puddle (ISO 12800) | `3` (`0`) | `4` (`0`) | `5` (`3`) | `250` (`243`) | `11` (`17`) | `0.00%` |
+| Portrait / Window (ISO 320) | `4` (`5`) | `9` (`21`) | `50` (`66`) | `239` (`226`) | `114` (`110`) | `0.00%` |
+| Harsh Desert Sun (ISO 160) | `6` (`13`) | `18` (`35`) | `45` (`60`) | `145` (`150`) | `60` (`56`) | `0.00%` |
+| River & Rock (ISO 160) | `5` (`9`) | `12` (`26`) | `59` (`72`) | `167` (`166`) | `123` (`118`) | `0.00%` |
+| Architectural Louvers (ISO 320) | `3` (`1`) | `4` (`5`) | `15` (`30`) | `190` (`182`) | `92` (`102`) | `0.00%` |
+| Studio High-DR (ISO 500) | `4` (`4`) | `9` (`21`) | `49` (`65`) | `252` (`252`) | `120` (`116`) | `0.16%` |
+| Subway Platform (ISO 1250) | `4` (`5`) | `8` (`16`) | `16` (`32`) | `235` (`220`) | `31` (`40`) | `0.06%` |
+| Night Neon Puddle (ISO 12800) | `2` (`0`) | `3` (`1`) | `4` (`6`) | `251` (`252`) | `7` (`21`) | `0.06%` |
 
 ---
 
@@ -94,6 +94,6 @@ To eliminate single-photographer or single-scanner bias, this preset is cross-ch
 
 ## 6. Field Notes for Ricoh GR IV Monochrome
 
-- **Signature look:** Creamy vintage editorial tonality, open flattering shadows (`p25=16`), sparkling upper-midtone skin luminescence (`p99=246`), and classic fine cubic silver grain.
+- **Signature look:** Creamy vintage editorial tonality, open flattering shadows (`p25=9`), sparkling upper-midtone skin luminescence (`p99=239` on portrait, `252` on High-DR), and classic fine cubic silver grain (Z5 RMS 7.57/255).
 - **Best subjects on GR IV Monochrome:** Classic daylight portraits, editorial street photography, sunlit architecture, timeless 1960s-90s documentary frames.
 - **Contrast vs family peers:** More luminous highlight snap than Ilford FP4+ 125; warmer, softer shadows and richer classic grain than Kodak T-Max 100; much finer and cleaner than Tri-X 400.

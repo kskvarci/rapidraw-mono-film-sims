@@ -1,7 +1,7 @@
 # 14. Ilford Delta 400 Professional
 
 **Preset file:** [`presets/14-ilford-delta-400.json`](../../presets/14-ilford-delta-400.json)
-**Family:** 400-Speed Classics  |  **Era:** 1990-present (redesigned 2001)
+**RapidRAW Folder:** `B&W — 2. Modern Clean & Fine Grain`  |  **Family:** 400-Speed Classics  |  **Era:** 1990-present (redesigned 2001)
 **Family peers:** [Ilford HP5 Plus 400](./02-ilford-hp5-plus-400.md), [Kodak T-Max 400](./08-kodak-tmax-400.md), [Ilford Delta 100 Professional](./13-ilford-delta-100.md)
 
 ---
@@ -16,10 +16,10 @@
 | **Darkroom Print Model** | Ilford Multigrade fiber Grade 2.05 diffusion (Q = 1.04) |
 | **Datasheet RMS Granularity** | `11` (48 um diffuse aperture) |
 | **Datasheet Resolving Power** | `50 / 145 lines/mm` |
-| **Measured Simulation Z5 Grain** | `7.56 / 255` RMS, `4.45 px/cycle` at 6224 px |
+| **Measured Simulation Z5 Grain** | `7.55 / 255` RMS, `4.45 px/cycle` at 6224 px |
 | **RapidRAW Micro-Contrast & Glow** | Clarity `4` · Structure `7` · Glow `3` |
 | **RapidRAW Grain Parameters** | Amount `30` · Size `39` · Roughness `44` |
-| **Highlight Shoulder Slopes (`x >= 166`)** | `[1.179, 0.8, 0.409, 0.158]` (strictly concave-down) |
+| **Highlight Shoulder Slopes (`x >= 166`)** | `[1.289, 1.27, 0.723, 0.553]` (strictly concave-down) |
 | **Real 35mm Reference Corpus** | **8 independent scans** from **8 unique photographers** (flickr: 4, wikimedia: 4) |
 
 ---
@@ -32,44 +32,44 @@ Ilford Delta 400 Professional bridges the gap between classic HP5 Plus 400 and K
 
 ## 3. Sensitometry & Post-AgX Transfer Curve
 
-The tone curve is derived by cascading the digitized manufacturer D–log H negative curve through the darkroom print model (`Ilford Multigrade fiber Grade 2.05 diffusion (Q = 1.04)`), applying ICC Black Point Compensation (paper `D-max = 2.05` -> display `0.008–0.045`), and inverting against RapidRAW v1.7.0's AgX tone mapper with the Ricoh GR IV Monochrome sensor baseline (`-0.5115 EV`).
+The tone curve is derived by cascading the digitized manufacturer D–log H negative curve through the darkroom print model (`Ilford Multigrade fiber Grade 2.05 diffusion (Q = 1.04)`), applying relative-colorimetric ICC Black-Point Compensation so paper `D-max` maps cleanly to deep display blacks, and inverting against RapidRAW v1.7.2's darktable-AgX tone mapper with strictly unimodal S-curve slope continuity.
 
 ![Ilford Delta 400 Professional Transfer Curve](../../renders/films/14-ilford-delta-400/01-transfer-curve.png)
 
-### RapidRAW v1.7.0 Luma Curve Knots (Fritsch-Carlson Hermite)
+### RapidRAW v1.7.2 Luma Curve Knots (Fritsch-Carlson Hermite)
 
 | Input `x` (Post-AgX sRGB) | Output `y` (Film sRGB) | Delta (`y - x`) |
 |---:|---:|---:|
-| `  0.0` | `  4.0` | ` +4.0` |
-| ` 12.0` | `  8.0` | ` -4.0` |
-| ` 26.0` | ` 19.0` | ` -7.0` |
-| ` 46.0` | ` 41.0` | ` -5.0` |
-| ` 72.0` | ` 70.0` | ` -2.0` |
-| `102.0` | `106.0` | ` +4.0` |
-| `134.0` | `147.0` | `+13.0` |
-| `166.0` | `192.0` | `+26.0` |
-| `194.0` | `225.0` | `+31.0` |
-| `214.0` | `241.0` | `+27.0` |
-| `236.0` | `250.0` | `+14.0` |
-| `255.0` | `253.0` | ` -2.0` |
+| `  0.0` | `  2.5` | ` +2.5` |
+| ` 12.0` | `  5.4` | ` -6.6` |
+| ` 26.0` | `  9.1` | `-16.9` |
+| ` 46.0` | ` 26.6` | `-19.4` |
+| ` 72.0` | ` 55.1` | `-16.9` |
+| `102.0` | ` 88.3` | `-13.7` |
+| `134.0` | `126.4` | ` -7.6` |
+| `166.0` | `164.6` | ` -1.4` |
+| `194.0` | `200.7` | ` +6.7` |
+| `214.0` | `226.1` | `+12.1` |
+| `236.0` | `242.0` | ` +6.0` |
+| `255.0` | `252.5` | ` -2.5` |
 
 ---
 
 ## 4. Empirical Multi-Lighting Validation (Ricoh GR IV Monochrome)
 
-Evaluated via the exact RapidRAW v1.7.0 GPU shader simulation (`scripts/rapidraw_sim.py`) across 7 diverse-lighting DPReview Ricoh GR IV Monochrome 14-bit LinearRaw DNGs (ISO 160 to ISO 12,800), honoring each frame's native `BlackLevel`, `WhiteLevel`, and `BaselineExposure`. Values in parentheses show **Default RapidRAW AgX** baseline for direct comparison.
+Evaluated directly through **RapidRAW v1.7.2's headless Vulkan GPU pipeline** (`baselineExposure: true`, matching the interactive GUI) across 7 diverse-lighting DPReview Ricoh GR IV Monochrome 14-bit LinearRaw DNGs (ISO 160 to ISO 12,800), honoring each frame's native `BlackLevel`, `WhiteLevel`, and `BaselineExposure`. Values in parentheses show **Default RapidRAW v1.7.2 AgX** baseline for direct comparison.
 
 ![Ilford Delta 400 Professional 6-Scene Lighting Contact Sheet](../../renders/films/14-ilford-delta-400/02-lighting-contact-sheet.png)
 
 | DPReview GR IV Monochrome Scene | `p5` (AgX) | `p25` (AgX) | `p50` (AgX) | `p99` (AgX) | `IQR` (AgX) | Clip White `>=253` |
 |---|---:|---:|---:|---:|---:|---:|
-| Portrait / Window (ISO 320) | `4` (`2`) | `9` (`13`) | `53` (`58`) | `231` (`200`) | `108` (`98`) | `0.00%` |
-| Harsh Desert Sun (ISO 160) | `10` (`16`) | `46` (`51`) | `85` (`84`) | `194` (`167`) | `77` (`64`) | `0.00%` |
-| River & Rock (ISO 160) | `8` (`11`) | `31` (`37`) | `101` (`97`) | `214` (`182`) | `154` (`124`) | `0.00%` |
-| Architectural Louvers (ISO 320) | `4` (`0`) | `5` (`1`) | `16` (`22`) | `181` (`155`) | `89` (`91`) | `0.00%` |
-| Studio High-DR (ISO 500) | `4` (`1`) | `9` (`13`) | `53` (`57`) | `250` (`235`) | `114` (`102`) | `0.00%` |
-| Subway Platform (ISO 1250) | `4` (`1`) | `7` (`9`) | `18` (`25`) | `226` (`193`) | `37` (`40`) | `0.00%` |
-| Night Neon Puddle (ISO 12800) | `3` (`0`) | `4` (`0`) | `5` (`3`) | `251` (`243`) | `8` (`17`) | `0.03%` |
+| Portrait / Window (ISO 320) | `4` (`5`) | `7` (`21`) | `48` (`66`) | `237` (`226`) | `117` (`110`) | `0.00%` |
+| Harsh Desert Sun (ISO 160) | `5` (`13`) | `16` (`35`) | `43` (`60`) | `148` (`150`) | `60` (`56`) | `0.00%` |
+| River & Rock (ISO 160) | `5` (`9`) | `9` (`26`) | `56` (`72`) | `171` (`166`) | `128` (`118`) | `0.00%` |
+| Architectural Louvers (ISO 320) | `3` (`1`) | `4` (`5`) | `12` (`30`) | `190` (`182`) | `90` (`102`) | `0.00%` |
+| Studio High-DR (ISO 500) | `4` (`4`) | `7` (`21`) | `47` (`65`) | `251` (`252`) | `124` (`116`) | `0.03%` |
+| Subway Platform (ISO 1250) | `4` (`5`) | `6` (`16`) | `14` (`32`) | `232` (`220`) | `31` (`40`) | `0.01%` |
+| Night Neon Puddle (ISO 12800) | `2` (`0`) | `3` (`1`) | `4` (`6`) | `251` (`252`) | `5` (`21`) | `0.01%` |
 
 ---
 

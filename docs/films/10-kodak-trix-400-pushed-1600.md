@@ -1,7 +1,7 @@
 # 10. Kodak Tri-X 400 Pushed +2 (EI 1600)
 
 **Preset file:** [`presets/10-kodak-trix-400-pushed-1600.json`](../../presets/10-kodak-trix-400-pushed-1600.json)
-**Family:** High-Speed & Character  |  **Era:** 1960s-present (classic +2 stop press/street push)
+**RapidRAW Folder:** `B&W — 4. High-Speed, Pushed & Gritty`  |  **Family:** High-Speed & Character  |  **Era:** 1960s-present (classic +2 stop press/street push)
 **Family peers:** [Kodak Tri-X 400](./01-kodak-tri-x-400.md), [Ilford Delta 3200](./09-ilford-delta-3200.md), [Kodak Eastman Double-X 5222](./12-kodak-double-x-5222.md)
 
 ---
@@ -19,7 +19,7 @@
 | **Measured Simulation Z5 Grain** | `16.46 / 255` RMS, `5.44 px/cycle` at 6224 px |
 | **RapidRAW Micro-Contrast & Glow** | Clarity `10` · Structure `16` · Glow `7` |
 | **RapidRAW Grain Parameters** | Amount `66` · Size `58` · Roughness `86` |
-| **Highlight Shoulder Slopes (`x >= 166`)** | `[0.9, 0.19, 0.059, 0.047]` (strictly concave-down) |
+| **Highlight Shoulder Slopes (`x >= 166`)** | `[1.657, 0.425, 0.409, 0.395]` (strictly concave-down) |
 | **Real 35mm Reference Corpus** | **8 independent scans** from **8 unique photographers** (flickr: 3, wikimedia: 5) |
 
 ---
@@ -32,44 +32,44 @@ Rating Tri-X 400 at EI 1600 and pushing development two stops (modeled directly 
 
 ## 3. Sensitometry & Post-AgX Transfer Curve
 
-The tone curve is derived by cascading the digitized manufacturer D–log H negative curve through the darkroom print model (`Kodak Polymax Grade 2.25 condenser, -1.4 EV shadow toe shift (Q = 1.14)`), applying ICC Black Point Compensation (paper `D-max = 2.05` -> display `0.008–0.045`), and inverting against RapidRAW v1.7.0's AgX tone mapper with the Ricoh GR IV Monochrome sensor baseline (`-0.5115 EV`).
+The tone curve is derived by cascading the digitized manufacturer D–log H negative curve through the darkroom print model (`Kodak Polymax Grade 2.25 condenser, -1.4 EV shadow toe shift (Q = 1.14)`), applying relative-colorimetric ICC Black-Point Compensation so paper `D-max` maps cleanly to deep display blacks, and inverting against RapidRAW v1.7.2's darktable-AgX tone mapper with strictly unimodal S-curve slope continuity.
 
 ![Kodak Tri-X 400 Pushed +2 (EI 1600) Transfer Curve](../../renders/films/10-kodak-trix-400-pushed-1600/01-transfer-curve.png)
 
-### RapidRAW v1.7.0 Luma Curve Knots (Fritsch-Carlson Hermite)
+### RapidRAW v1.7.2 Luma Curve Knots (Fritsch-Carlson Hermite)
 
 | Input `x` (Post-AgX sRGB) | Output `y` (Film sRGB) | Delta (`y - x`) |
 |---:|---:|---:|
-| `  0.0` | `  1.5` | ` +1.5` |
-| ` 12.0` | `  1.8` | `-10.2` |
-| ` 26.0` | `  5.1` | `-20.9` |
-| ` 46.0` | ` 14.6` | `-31.4` |
-| ` 72.0` | ` 45.5` | `-26.5` |
-| `102.0` | ` 94.7` | ` -7.3` |
-| `134.0` | `162.1` | `+28.1` |
-| `166.0` | `223.8` | `+57.8` |
-| `194.0` | `249.0` | `+55.0` |
-| `214.0` | `252.8` | `+38.8` |
-| `236.0` | `254.1` | `+18.1` |
-| `255.0` | `255.0` | ` +0.0` |
+| `  0.0` | `  0.5` | ` +0.5` |
+| ` 12.0` | `  1.6` | `-10.4` |
+| ` 26.0` | `  2.8` | `-23.2` |
+| ` 46.0` | `  5.8` | `-40.2` |
+| ` 72.0` | ` 28.2` | `-43.8` |
+| `102.0` | ` 74.1` | `-27.9` |
+| `134.0` | `123.1` | `-10.9` |
+| `166.0` | `183.1` | `+17.1` |
+| `194.0` | `229.5` | `+35.5` |
+| `214.0` | `238.0` | `+24.0` |
+| `236.0` | `247.0` | `+11.0` |
+| `255.0` | `254.5` | ` -0.5` |
 
 ---
 
 ## 4. Empirical Multi-Lighting Validation (Ricoh GR IV Monochrome)
 
-Evaluated via the exact RapidRAW v1.7.0 GPU shader simulation (`scripts/rapidraw_sim.py`) across 7 diverse-lighting DPReview Ricoh GR IV Monochrome 14-bit LinearRaw DNGs (ISO 160 to ISO 12,800), honoring each frame's native `BlackLevel`, `WhiteLevel`, and `BaselineExposure`. Values in parentheses show **Default RapidRAW AgX** baseline for direct comparison.
+Evaluated directly through **RapidRAW v1.7.2's headless Vulkan GPU pipeline** (`baselineExposure: true`, matching the interactive GUI) across 7 diverse-lighting DPReview Ricoh GR IV Monochrome 14-bit LinearRaw DNGs (ISO 160 to ISO 12,800), honoring each frame's native `BlackLevel`, `WhiteLevel`, and `BaselineExposure`. Values in parentheses show **Default RapidRAW v1.7.2 AgX** baseline for direct comparison.
 
 ![Kodak Tri-X 400 Pushed +2 (EI 1600) 6-Scene Lighting Contact Sheet](../../renders/films/10-kodak-trix-400-pushed-1600/02-lighting-contact-sheet.png)
 
 | DPReview GR IV Monochrome Scene | `p5` (AgX) | `p25` (AgX) | `p50` (AgX) | `p99` (AgX) | `IQR` (AgX) | Clip White `>=253` |
 |---|---:|---:|---:|---:|---:|---:|
-| Portrait / Window (ISO 320) | `1` (`2`) | `2` (`13`) | `26` (`58`) | `252` (`200`) | `111` (`98`) | `0.57%` |
-| Harsh Desert Sun (ISO 160) | `2` (`16`) | `19` (`51`) | `65` (`84`) | `227` (`167`) | `104` (`64`) | `0.00%` |
-| River & Rock (ISO 160) | `2` (`11`) | `9` (`37`) | `89` (`97`) | `243` (`182`) | `207` (`124`) | `0.00%` |
-| Architectural Louvers (ISO 320) | `1` (`0`) | `2` (`1`) | `4` (`22`) | `214` (`155`) | `75` (`91`) | `0.01%` |
-| Studio High-DR (ISO 500) | `1` (`1`) | `2` (`13`) | `26` (`57`) | `254` (`235`) | `122` (`102`) | `5.60%` |
-| Subway Platform (ISO 1250) | `1` (`1`) | `2` (`9`) | `5` (`25`) | `250` (`193`) | `16` (`40`) | `0.75%` |
-| Night Neon Puddle (ISO 12800) | `1` (`0`) | `1` (`0`) | `2` (`3`) | `254` (`243`) | `2` (`17`) | `1.70%` |
+| Portrait / Window (ISO 320) | `1` (`5`) | `2` (`21`) | `21` (`66`) | `245` (`226`) | `118` (`110`) | `0.25%` |
+| Harsh Desert Sun (ISO 160) | `1` (`13`) | `4` (`35`) | `17` (`60`) | `160` (`150`) | `52` (`56`) | `0.00%` |
+| River & Rock (ISO 160) | `1` (`9`) | `3` (`26`) | `31` (`72`) | `197` (`166`) | `137` (`118`) | `0.00%` |
+| Architectural Louvers (ISO 320) | `0` (`1`) | `1` (`5`) | `3` (`30`) | `221` (`182`) | `81` (`102`) | `0.00%` |
+| Studio High-DR (ISO 500) | `1` (`4`) | `2` (`21`) | `21` (`65`) | `254` (`252`) | `128` (`116`) | `4.35%` |
+| Subway Platform (ISO 1250) | `1` (`5`) | `2` (`16`) | `3` (`32`) | `242` (`220`) | `10` (`40`) | `0.48%` |
+| Night Neon Puddle (ISO 12800) | `0` (`0`) | `1` (`1`) | `1` (`6`) | `253` (`252`) | `2` (`21`) | `1.29%` |
 
 ---
 
@@ -94,6 +94,6 @@ To eliminate single-photographer or single-scanner bias, this preset is cross-ch
 
 ## 6. Field Notes for Ricoh GR IV Monochrome
 
-- **Signature look:** High-drama, graphic 'are-bure-boke' street contrast — crushed inky shadows (`p25=3`), searing luminous highlights (`IQR=151`), pronounced silver clumping (Z5 RMS 15.72/255), and gritty edge bite.
+- **Signature look:** High-drama, graphic 'are-bure-boke' street contrast — crushed inky shadows (`p25=2`), searing luminous highlights (`IQR=118–128`), pronounced silver clumping (Z5 RMS 16.46/255), and gritty edge bite.
 - **Best subjects on GR IV Monochrome:** High-energy street photography, nocturnal neon/headlights, rainy reflections, stark graphic silhouettes.
-- **Contrast vs family peers:** Dramatic opposite of Ilford Delta 3200 — instead of smoky lifted shadows, Tri-X +2 delivers ruthless graphic black-and-white punch.
+- **Contrast vs family peers:** Dramatic opposite of Ilford Delta 3200 — instead of smoky lifted shadows, Tri-X +2 delivers ruthless graphic black-and-white punch; far grittier than the clean Japanese hard-print stocks (`23–27`).

@@ -1,80 +1,88 @@
 #!/usr/bin/env python3
 """
 Physical B&W film + silver-gelatin darkroom paper Jones-diagram sensitometry
-and exact RapidRAW v1.7.0 AgX inverse curve solver.
+and exact RapidRAW v1.7.2 darktable-AgX inverse curve solver.
 
 All film and paper curves are vector-digitized directly from primary
 manufacturer technical datasheets.
 """
 
+import math
 import numpy as np
 from scipy.interpolate import PchipInterpolator
+from scipy.optimize import minimize
 
 # ---------------------------------------------------------------------------
-# 1. Exact RapidRAW v1.7.0 AgX tone mapper (from src-tauri/src/shaders/shader.wgsl)
+# 1. Exact RapidRAW v1.7.2 darktable-AgX tone mapper
+#    (from CyberTimon/RapidRAW v1.7.2 src-tauri/src/render/agx.rs + shader.wgsl)
 # ---------------------------------------------------------------------------
-AGX_EPSILON = 1.0e-6
-AGX_MIN_EV = -15.2
-AGX_MAX_EV = 5.0
-AGX_RANGE_EV = AGX_MAX_EV - AGX_MIN_EV
-AGX_GAMMA = 2.4
-AGX_SLOPE = 2.3843
+AGX_BLACK_EV = -10.0
+AGX_WHITE_EV = 3.4
+AGX_HDR_WHITE_EV = 6.5
+AGX_MIDDLE_GREY = 0.18
+AGX_EXPOSURE_BIAS_EV = 0.3
+AGX_CONTRAST = 3.0
 AGX_TOE_POWER = 1.5
-AGX_SHOULDER_POWER = 1.5
-AGX_TOE_TRANSITION_X = 0.6060606
-AGX_TOE_TRANSITION_Y = 0.43446
-AGX_SHOULDER_TRANSITION_X = 0.6060606
-AGX_SHOULDER_TRANSITION_Y = 0.43446
-AGX_INTERCEPT = -1.0112
-AGX_TOE_SCALE = -1.0359
-AGX_SHOULDER_SCALE = 1.3475
+AGX_SHOULDER_POWER = 3.3
+AGX_GAMMA = 2.2
+AGX_EPS = 1e-6
 
 
-def agx_sigmoid(x, power):
-    return x / np.power(1.0 + np.power(np.maximum(x, 0.0), power), 1.0 / power)
+def _linear_to_srgb_scalar_or_arr(c):
+    c = np.clip(c, 0.0, 1.0)
+    return np.where(c <= 0.0031308, 12.92 * c, 1.055 * np.power(c, 1.0 / 2.4) - 0.055)
 
 
-def agx_scaled_sigmoid(x, scale, slope, power, tx, ty):
-    # Note: in WGSL, pow(negative, 1.5) is NaN unless arg >= 0; for toe x < tx and scale < 0,
-    # slope * (x - tx) / scale > 0! For shoulder x > tx and scale > 0, arg > 0!
-    arg = np.maximum(slope * (x - tx) / scale, 0.0)
-    return scale * agx_sigmoid(arg, power) + ty
-
-
-def agx_curve_channel(x):
-    x = np.asarray(x, dtype=np.float64)
-    out = np.where(
-        x < AGX_TOE_TRANSITION_X,
-        agx_scaled_sigmoid(
-            x, AGX_TOE_SCALE, AGX_SLOPE, AGX_TOE_POWER,
-            AGX_TOE_TRANSITION_X, AGX_TOE_TRANSITION_Y
-        ),
-        agx_scaled_sigmoid(
-            x, AGX_SHOULDER_SCALE, AGX_SLOPE, AGX_SHOULDER_POWER,
-            AGX_SHOULDER_TRANSITION_X, AGX_SHOULDER_TRANSITION_Y
-        ),
-    )
-    return np.clip(out, 0.0, 1.0)
+def _agx_sigmoid_scale(run: float, rise: float, slope: float, power: float) -> float:
+    return (rise ** (-power) - (slope * run) ** (-power)) ** (-1.0 / power)
 
 
 def agx_tonemap_linear(L):
-    """Map linear scene luminance L (0.18 = middle gray, EV 0) -> AgX display sRGB [0, 1]."""
+    """Map linear scene luminance L (0.18 = middle gray, EV 0) -> RapidRAW v1.7.2 darktable-AgX display sRGB [0, 1]."""
+    range_ev = AGX_WHITE_EV - AGX_BLACK_EV
+    pivot_x = -AGX_BLACK_EV / range_ev
+    pivot_y = AGX_MIDDLE_GREY ** (1.0 / AGX_GAMMA)
+    slope = AGX_CONTRAST * range_ev / (AGX_HDR_WHITE_EV - AGX_BLACK_EV)
+    scene_grey = AGX_MIDDLE_GREY * (2.0 ** (-AGX_EXPOSURE_BIAS_EV))
+
+    toe_scale = -_agx_sigmoid_scale(pivot_x, pivot_y, slope, AGX_TOE_POWER)
+    sh_scale = _agx_sigmoid_scale(1.0 - pivot_x, 1.0 - pivot_y, slope, AGX_SHOULDER_POWER)
+
     L = np.asarray(L, dtype=np.float64)
-    x_rel = np.maximum(L / 0.18, AGX_EPSILON)
-    log_enc = (np.log2(x_rel) - AGX_MIN_EV) / AGX_RANGE_EV
-    mapped = np.clip(log_enc, 0.0, 1.0)
-    curved = agx_curve_channel(mapped)
-    return np.power(np.maximum(curved, 0.0), AGX_GAMMA)
+    exp_v = np.log2(np.maximum(L / scene_grey, AGX_EPS))
+    x = np.clip((exp_v - AGX_BLACK_EV) / range_ev, 0.0, 1.0)
+
+    is_toe = x < pivot_x
+    scale = np.where(is_toe, toe_scale, sh_scale)
+    power = np.where(is_toe, AGX_TOE_POWER, AGX_SHOULDER_POWER)
+    u = slope * (x - pivot_x) / scale
+    sig = u / np.power(1.0 + np.power(np.maximum(u, 0.0), power), 1.0 / power)
+    curved = np.clip(scale * sig + pivot_y, 0.0, 1.0)
+    return _linear_to_srgb_scalar_or_arr(np.power(curved, AGX_GAMMA))
 
 
 def agx_tonemap_ev(ev):
-    """Map scene stops relative to 18% middle gray (EV = log2(L / 0.18)) -> AgX sRGB [0, 1]."""
+    """Map scene stops relative to 18% middle gray (EV = log2(L / 0.18)) -> RapidRAW v1.7.2 AgX sRGB [0, 1]."""
     return agx_tonemap_linear(0.18 * np.power(2.0, ev))
 
 
 def linear_to_srgb(c):
-    c = np.clip(c, 0.0, 1.0)
-    return np.where(c <= 0.0031308, 12.92 * c, 1.055 * np.power(c, 1.0 / 2.4) - 0.055)
+    return _linear_to_srgb_scalar_or_arr(c)
+
+
+# Legacy RapidRAW v1.7.0 AgX retained only for historical v1.7.0 vs v1.7.2 diffing
+def agx_v170_tonemap_linear(L):
+    L = np.asarray(L, dtype=np.float64)
+    x_rel = np.maximum(L / 0.18, 1.0e-6)
+    x = np.clip((np.log2(x_rel) - (-15.2)) / 20.2, 0.0, 1.0)
+    tx, ty = 0.6060606, 0.43446
+    slope = 2.3843
+    toe_arg = np.maximum(slope * (x - tx) / (-1.0359), 0.0)
+    toe = -1.0359 * (toe_arg / np.power(1.0 + np.power(toe_arg, 1.5), 1.0 / 1.5)) + ty
+    sh_arg = np.maximum(slope * (x - tx) / 1.3475, 0.0)
+    sh = 1.3475 * (sh_arg / np.power(1.0 + np.power(sh_arg, 1.5), 1.0 / 1.5)) + ty
+    curved = np.clip(np.where(x < tx, toe, sh), 0.0, 1.0)
+    return np.power(np.maximum(curved, 0.0), 2.4)
 
 
 # ---------------------------------------------------------------------------
@@ -184,25 +192,20 @@ def jones_cascade(
     paper_d,
     iso_mid_offset_decades=1.007,
     callier_gamma=1.08,
-    enlarger_flare=0.008,
-    camera_flare=0.003,
-    target_mid_srgb=0.455,
-    print_viewing_flare=0.003,
+    enlarger_flare=0.004,
+    camera_flare=0.002,
+    target_mid_srgb=0.470,
+    print_viewing_flare=0.001,
+    black_point_compensation=True,
 ):
     """
     Simulate the physical Jones-diagram cascade:
       Scene EV -> Camera Lens Flare -> Film Negative Density (with Callier specular factor)
       -> Enlarger Lens Flare -> Silver-Gelatin Print Paper Density -> Viewing Reflectance -> sRGB.
 
-    Parameters:
-      iso_mid_offset_decades: ISO 6:1993 puts 18% middle gray ~1.007 log10 units
-                              (+3.345 stops) above the H_m speed point (D_min + 0.10).
-      callier_gamma: Effective printing density multiplier on net metallic silver
-                     (1.00 = diffusion/chromogenic, ~1.08–1.18 = semi-condenser/condenser on Tri-X).
-      enlarger_flare: Optical flare in the enlarger lens (softens deep print shadows slightly).
-      camera_flare: Typical 28mm multi-coated lens veiling glare (~0.3%, ~1/300).
-      target_mid_srgb: Desired print midtone (Zone V) sRGB value (0.455 ~ 18% reflectance).
-      print_viewing_flare: Surface specular reflection on fiber glossy print (~0.3%).
+    With black_point_compensation=True (standard ICC relative-colorimetric darkroom print display
+    mapping), paper D_max reflectance maps smoothly to display black (plus print_viewing_flare)
+    so deep shadows avoid an artificial sRGB charcoal shelf at ~15/255.
     """
     f_film = PchipInterpolator(film_log_e, film_d, extrapolate=True)
     f_paper = PchipInterpolator(paper_log_h, paper_d, extrapolate=True)
@@ -230,12 +233,15 @@ def jones_cascade(
     # Calibrate enlarger exposure time so EV 0 prints to target_mid_srgb
     d_paper_min = float(paper_d[0])
     d_paper_max = float(paper_d[-1])
+    r_dmax = float(np.power(10.0, -(d_paper_max - d_paper_min)))
 
     def eval_print_srgb(log_h_enlarger):
         log_h_paper = log_h_enlarger + np.log10(t_neg)
         d_print = np.clip(f_paper(log_h_paper), d_paper_min, d_paper_max)
-        # Normalize reflectance to paper white (D_min) + subtle viewing glare
+        # Normalize reflectance to paper white (D_min) with optional ICC BPC to display black
         r_raw = np.power(10.0, -(d_print - d_paper_min))
+        if black_point_compensation:
+            r_raw = np.clip((r_raw - r_dmax) / max(1.0 - r_dmax, 1e-6), 0.0, 1.0)
         r_view = (r_raw + print_viewing_flare) / (1.0 + print_viewing_flare)
         return linear_to_srgb(r_view), d_print
 
@@ -252,6 +258,304 @@ def jones_cascade(
             hi = mid
     srgb_out, d_print_out = eval_print_srgb(0.5 * (lo + hi))
     return srgb_out, d_neg_diff, d_print_out, log_e_hm, log_e_mid
+
+
+# ---------------------------------------------------------------------------
+# 3. Continuous ISO 6846 Multigrade Paper Curves (Grade 1.5 -> Grade 5.0)
+#    Anchored to Kodak Polymax G2/G3 + Oriental New Seagull G (Grades 4–5)
+# ---------------------------------------------------------------------------
+def get_paper_curve(grade: float = 2.0):
+    """Return (log_h, density) arrays for a silver-gelatin paper at continuous ISO 6846 grade [1.5..5.0].
+
+    - Grade 2.0 -> Kodak Polymax Fine Art G2 (ISO R ~ 115, D_max = 2.305)
+    - Grade 3.0 -> Kodak Polymax Fine Art G3 (ISO R ~ 90,  D_max = 2.318)
+    - Grade 4.0 -> Oriental New Seagull G-4 glossy baryta (ISO R ~ 62, D_max = 2.38)
+    - Grade 4.5 -> Oriental New Seagull G-4.5 / Shinjuku hard print (ISO R ~ 50, D_max = 2.42)
+    - Grade 5.0 -> Ultra-hard Grade 5 lith/graphic glossy fiber (ISO R ~ 40, D_max = 2.46)
+    """
+    # Parameterize all grades on a unified normalized density curve mapped onto Polymax G3's real shape,
+    # scaling logH width smoothly to exact ISO 6846 exposure range R(grade) while preserving authentic
+    # silver-gelatin baryta toe & shoulder curvature.
+    if abs(grade - 2.0) < 1e-6:
+        return POLYMAX_G2_LOG_H.copy(), POLYMAX_G2_D.copy()
+    if abs(grade - 3.0) < 1e-6:
+        return POLYMAX_G3_LOG_H.copy(), POLYMAX_G3_D.copy()
+
+    # Smooth ISO 6846 logH scale relative to Grade 3.0 (R_3 ~ 0.90 logH)
+    g_knots = np.array([1.5, 2.0, 2.5, 3.0, 3.5, 4.0, 4.5, 5.0])
+    s_knots = np.array([1.30, 1.16, 1.08, 1.00, 0.85, 0.70, 0.56, 0.44])
+    dmax_knots = np.array([2.28, 2.305, 2.312, 2.318, 2.36, 2.40, 2.44, 2.48])
+    scale = float(np.interp(grade, g_knots, s_knots))
+    dmax = float(np.interp(grade, g_knots, dmax_knots))
+
+    # Anchor around Polymax G3's midpoint (log_h = 1.52, D ~ 1.10)
+    mid_h = 1.52
+    log_h = mid_h + (POLYMAX_G3_LOG_H - mid_h) * scale
+    d_min = float(POLYMAX_G3_D[0])
+    d_norm = (POLYMAX_G3_D - d_min) / (float(POLYMAX_G3_D[-1]) - d_min)
+    d = d_min + d_norm * (dmax - d_min)
+    return log_h, d
+
+
+# ---------------------------------------------------------------------------
+# 4. Exact RapidRAW v1.7.2 Closed-Loop Inverse Curve Solver
+# ---------------------------------------------------------------------------
+STANDARD_LUMA_XS = np.array([0.0, 12.0, 26.0, 46.0, 72.0, 102.0, 134.0, 166.0, 194.0, 214.0, 236.0, 255.0])
+
+
+def _hermite_eval_np(x_255: np.ndarray, xs: np.ndarray, ys: np.ndarray) -> np.ndarray:
+    """Exact RapidRAW Fritsch-Carlson monotonic cubic Hermite evaluator in [0..255]."""
+    n = len(xs)
+    deltas = (ys[1:] - ys[:-1]) / np.maximum(0.001, xs[1:] - xs[:-1])
+    m = np.zeros(n, dtype=np.float64)
+    m[0] = deltas[0]
+    m[-1] = deltas[-1]
+    for i in range(1, n - 1):
+        if deltas[i - 1] * deltas[i] <= 0.0:
+            m[i] = 0.0
+        else:
+            m[i] = 0.5 * (deltas[i - 1] + deltas[i])
+    m1 = m[:-1].copy()
+    m2 = m[1:].copy()
+    for i in range(n - 1):
+        if deltas[i] != 0.0:
+            a = m1[i] / deltas[i]
+            b = m2[i] / deltas[i]
+            r2 = a * a + b * b
+            if r2 > 9.0:
+                tau = 3.0 / math.sqrt(r2)
+                m1[i] *= tau
+                m2[i] *= tau
+
+    out = np.empty_like(x_255, dtype=np.float64)
+    out[x_255 <= xs[0]] = ys[0]
+    out[x_255 >= xs[-1]] = ys[-1]
+    mask = (x_255 > xs[0]) & (x_255 < xs[-1])
+    xm = x_255[mask]
+    idx = np.clip(np.searchsorted(xs, xm, side="right") - 1, 0, n - 2)
+    dx = xs[idx + 1] - xs[idx]
+    t = (xm - xs[idx]) / np.maximum(dx, 1e-9)
+    t2 = t * t
+    t3 = t2 * t
+    h00 = 2.0 * t3 - 3.0 * t2 + 1.0
+    h10 = t3 - 2.0 * t2 + t
+    h01 = -2.0 * t3 + 3.0 * t2
+    h11 = t3 - t2
+    res = h00 * ys[idx] + h10 * m1[idx] * dx + h01 * ys[idx + 1] + h11 * m2[idx] * dx
+    out[mask] = np.clip(res, 0.0, 255.0)
+    return out
+
+
+def solve_v172_luma_curve(
+    ev_grid: np.ndarray,
+    target_srgb_255: np.ndarray,
+    y0_floor: float = 2.0,
+    y255_ceil: float = 254.0,
+    max_y236: float = 247.0,
+    xs: np.ndarray = STANDARD_LUMA_XS,
+) -> list[dict[str, float]]:
+    """Solve a 12-knot RapidRAW v1.7.2 post-AgX luma curve matching target_srgb_255(ev_grid).
+
+    Guarantees:
+      1. Exact Fritsch-Carlson Hermite spline fit against RapidRAW v1.7.2 darktable AgX
+      2. Strict monotonicity across [0..255]
+      3. Strictly concave-down highlight shoulder (d2y/dx2 <= 0) for x >= 166
+      4. Highlight headroom ceiling at x = 236 (+2.45 EV) so high-DR windows stay unclipped
+    """
+    agx_x = agx_tonemap_ev(ev_grid) * 255.0
+    # Keep strictly increasing interior range
+    order = np.argsort(agx_x)
+    ax = agx_x[order]
+    ty = target_srgb_255[order]
+
+    # Sample optimization grid across [-5.0 .. +3.2 EV] weighted slightly heavier in midtones & upper highlights
+    eval_evs = np.linspace(-5.0, 3.2, 165)
+    eval_x = agx_tonemap_ev(eval_evs) * 255.0
+    eval_target = np.interp(eval_evs, ev_grid, target_srgb_255)
+    weights = np.where((eval_evs >= -2.5) & (eval_evs <= 2.5), 1.5, 0.8)
+
+    # Initial guess by direct interpolation onto knots
+    y_init = np.interp(xs, ax, ty)
+    y_init[0] = y0_floor
+    y_init[-1] = min(max(y_init[-1], 242.0), y255_ceil)
+    y_init[-2] = min(y_init[-2], max_y236)
+    for i in range(1, len(y_init)):
+        y_init[i] = max(y_init[i], y_init[i - 1] + 0.5)
+
+    # Enforce shoulder concavity cleanly in initial guess (indices for xs >= 166)
+    sh_start = int(np.where(xs == 166.0)[0][0])
+    n_seg = len(xs) - 1
+    dxs = np.diff(xs)
+
+    def _solve_for_peak(peak_seg: int):
+        cons = [
+            {"type": "eq", "fun": lambda y: y[0] - y0_floor},
+            {"type": "eq", "fun": lambda y: y[-1] - y255_ceil},
+            {"type": "ineq", "fun": lambda y: max_y236 - y[-2]},
+        ]
+        # Monotonicity with >= 0.3 code step
+        for i in range(n_seg):
+            cons.append({"type": "ineq", "fun": lambda y, i=i: (y[i + 1] - y[i]) - 0.3})
+        # Strictly unimodal derivative:
+        #   convex-up toe:        slope[0] <= slope[1] <= ... <= slope[peak_seg]
+        #   concave-down shoulder: slope[peak_seg] >= ... >= slope[n_seg - 1]
+        for i in range(peak_seg):
+            dx0, dx1 = dxs[i], dxs[i + 1]
+            cons.append({
+                "type": "ineq",
+                "fun": lambda y, i=i, dx0=dx0, dx1=dx1: ((y[i + 2] - y[i + 1]) / dx1) - ((y[i + 1] - y[i]) / dx0),
+            })
+        for i in range(peak_seg, n_seg - 1):
+            dx0, dx1 = dxs[i], dxs[i + 1]
+            margin = 0.015 if i >= sh_start else 0.0
+            cons.append({
+                "type": "ineq",
+                "fun": lambda y, i=i, dx0=dx0, dx1=dx1, margin=margin: ((y[i + 1] - y[i]) / dx0) - ((y[i + 2] - y[i + 1]) / dx1) - margin,
+            })
+
+        def loss(y):
+            pred = _hermite_eval_np(eval_x, xs, y)
+            diff = (pred - eval_target) * weights
+            # Mild curvature regularizer for smooth darkroom S-curve transitions
+            d2 = np.diff(np.diff(y) / dxs)
+            return float(np.mean(diff * diff) + 2.5 * np.mean(d2 * d2))
+
+        bounds = [(0.0, 255.0)] * len(xs)
+        res = minimize(loss, y_init, method="SLSQP", bounds=bounds, constraints=cons, options={"maxiter": 450, "ftol": 1e-9})
+        pred = _hermite_eval_np(eval_x, xs, res.x)
+        fit_err = float(np.mean(((pred - eval_target) * weights) ** 2))
+        return fit_err, res.x
+
+    # Try midtone peak at segments 4 (72..102), 5 (102..134), 6 (134..166), or 7 (166..194) and pick best physical fit
+    best_err, best_y = min((_solve_for_peak(pk) for pk in (4, 5, 6, 7)), key=lambda t: t[0])
+    y_opt = np.round(np.clip(best_y, 0.0, 255.0), 1)
+    y_opt[0] = round(y0_floor, 1)
+    y_opt[-1] = round(y255_ceil, 1)
+
+    # Guarantee post-rounding strict concave-down shoulder (in case 0.1 rounding nudged a slope)
+    for _ in range(8):
+        slopes = np.diff(y_opt) / dxs
+        ok = True
+        for i in range(sh_start, n_seg - 1):
+            if slopes[i] < slopes[i + 1] + 0.005:
+                y_opt[i + 1] = round(min(y_opt[i + 1] + 0.2, y_opt[i + 2] - 0.5), 1)
+                ok = False
+        if ok:
+            break
+
+    return [{"x": float(x), "y": float(y)} for x, y in zip(xs, y_opt)]
+
+
+# Canonical exhibition darkroom calibration specifications for all 27 stocks in the library.
+# Each entry maps slug -> dict of physical Jones-cascade parameters:
+#   hd_key: key in data/datasheets/digitized_curves.json, or "TRIX"/"HP5"/"XP2"
+#   grade: ISO 6846 multigrade paper contrast grade (None for reversal slide Scala 200X)
+#   callier_q: enlarger Callier specular factor on net metallic silver density
+#   iso_offset: log10 exposure offset above ISO speed point H_m (standard = 1.007; lower = pushed/underexposed)
+#   target_mid: target sRGB reflectance at Zone V (EV 0.0; 0.482 ~ 19.5% linear / sRGB 123)
+#   y0, y255, max_y236: curve endpoint & Studio highlight-headroom constraints (in 0..255 sRGB)
+#   enlarger_flare, view_flare: optical veiling flare fractions
+FILM_CALIBRATION_SPECS = {
+    "01-kodak-tri-x-400":               {"hd_key": "TRIX",                             "grade": 3.15, "callier_q": 1.13, "iso_offset": 1.007, "target_mid": 0.482, "y0": 2.0, "y255": 253.5, "max_y236": 243.5, "enlarger_flare": 0.0020, "view_flare": 0.0005},
+    "02-ilford-hp5-plus-400":           {"hd_key": "HP5",                              "grade": 2.00, "callier_q": 1.03, "iso_offset": 1.007, "target_mid": 0.486, "y0": 4.0, "y255": 251.5, "max_y236": 239.0, "enlarger_flare": 0.0045, "view_flare": 0.0014},
+    "03-ilford-xp2-super-400":          {"hd_key": "XP2",                              "grade": 2.10, "callier_q": 1.00, "iso_offset": 1.007, "target_mid": 0.490, "y0": 3.0, "y255": 248.5, "max_y236": 235.5, "enlarger_flare": 0.0035, "view_flare": 0.0010},
+    "04-ilford-fp4-plus-125":           {"hd_key": "04_ilford_fp4_plus_125",           "grade": 2.05, "callier_q": 1.04, "iso_offset": 1.007, "target_mid": 0.484, "y0": 2.5, "y255": 252.5, "max_y236": 241.5, "enlarger_flare": 0.0030, "view_flare": 0.0008},
+    "05-kodak-tmax-100":                {"hd_key": "05_kodak_tmax100_d76_7p5m",        "grade": 2.55, "callier_q": 1.04, "iso_offset": 1.120, "target_mid": 0.488, "y0": 2.5, "y255": 253.5, "max_y236": 243.5, "enlarger_flare": 0.0022, "view_flare": 0.0006},
+    "06-ilford-pan-f-plus-50":          {"hd_key": "06_ilford_panf_plus_50",           "grade": 2.55, "callier_q": 1.06, "iso_offset": 1.007, "target_mid": 0.482, "y0": 1.0, "y255": 254.0, "max_y236": 245.5, "enlarger_flare": 0.0012, "view_flare": 0.0003},
+    "07-kodak-plus-x-125":              {"hd_key": "07_kodak_plusx125_d76_5p5m",       "grade": 3.05, "callier_q": 1.10, "iso_offset": 1.007, "target_mid": 0.484, "y0": 2.5, "y255": 253.0, "max_y236": 242.5, "enlarger_flare": 0.0022, "view_flare": 0.0007},
+    "08-kodak-tmax-400":                {"hd_key": "08_kodak_tmax400_d76_8m",          "grade": 2.95, "callier_q": 1.05, "iso_offset": 1.007, "target_mid": 0.486, "y0": 2.0, "y255": 253.0, "max_y236": 242.5, "enlarger_flare": 0.0025, "view_flare": 0.0007},
+    "09-ilford-delta-3200":             {"hd_key": "09_ilford_delta3200_ddx_9m",       "grade": 2.55, "callier_q": 1.06, "iso_offset": 1.007, "target_mid": 0.484, "y0": 7.0, "y255": 250.5, "max_y236": 238.0, "enlarger_flare": 0.0055, "view_flare": 0.0020},
+    "10-kodak-trix-400-pushed-1600":    {"hd_key": "10_kodak_trix400_push1600_d76_12m","grade": 2.90, "callier_q": 1.14, "iso_offset": 0.720, "target_mid": 0.468, "y0": 0.5, "y255": 254.5, "max_y236": 247.0, "enlarger_flare": 0.0008, "view_flare": 0.0002},
+    "11-fuji-acros-100":                {"hd_key": "11_fuji_acros100_ii_d76_7m",       "grade": 3.30, "callier_q": 1.03, "iso_offset": 1.007, "target_mid": 0.482, "y0": 1.5, "y255": 253.5, "max_y236": 243.5, "enlarger_flare": 0.0016, "view_flare": 0.0005},
+    "12-kodak-double-x-5222":           {"hd_key": "12_kodak_doublex5222_d96_6p5m",    "grade": 2.80, "callier_q": 1.11, "iso_offset": 0.960, "target_mid": 0.478, "y0": 1.0, "y255": 254.0, "max_y236": 245.0, "enlarger_flare": 0.0015, "view_flare": 0.0004},
+    "13-ilford-delta-100":              {"hd_key": "13_ilford_delta100_id11_8p5m",     "grade": 2.30, "callier_q": 1.04, "iso_offset": 1.007, "target_mid": 0.486, "y0": 1.5, "y255": 253.5, "max_y236": 243.5, "enlarger_flare": 0.0018, "view_flare": 0.0005},
+    "14-ilford-delta-400":              {"hd_key": "14_ilford_delta400_id11_8m",       "grade": 2.30, "callier_q": 1.05, "iso_offset": 1.007, "target_mid": 0.486, "y0": 2.5, "y255": 252.5, "max_y236": 242.0, "enlarger_flare": 0.0025, "view_flare": 0.0008},
+    "15-kodak-tmax-p3200":              {"hd_key": "15_kodak_tmax_p3200_tmaxdev_10m",  "grade": 2.40, "callier_q": 1.08, "iso_offset": 1.007, "target_mid": 0.484, "y0": 4.5, "y255": 251.5, "max_y236": 240.0, "enlarger_flare": 0.0040, "view_flare": 0.0012},
+    "16-fuji-neopan-400":               {"hd_key": "16_fuji_neopan400_d76_8p75m",      "grade": 2.75, "callier_q": 1.08, "iso_offset": 1.080, "target_mid": 0.484, "y0": 2.0, "y255": 253.5, "max_y236": 243.5, "enlarger_flare": 0.0022, "view_flare": 0.0006},
+    "17-fuji-neopan-1600":              {"hd_key": "17_fuji_neopan1600_d76_5p25m",     "grade": 2.75, "callier_q": 1.09, "iso_offset": 0.990, "target_mid": 0.492, "y0": 2.5, "y255": 252.0, "max_y236": 241.5, "enlarger_flare": 0.0030, "view_flare": 0.0009},
+    "18-agfa-apx-25":                   {"hd_key": "18_agfa_apx25_refinal_6m",         "grade": 2.60, "callier_q": 1.08, "iso_offset": 1.007, "target_mid": 0.482, "y0": 1.0, "y255": 254.0, "max_y236": 245.5, "enlarger_flare": 0.0012, "view_flare": 0.0003},
+    "19-agfa-apx-100":                  {"hd_key": "19_agfa_apx100_refinal_6m",        "grade": 2.35, "callier_q": 1.06, "iso_offset": 1.007, "target_mid": 0.484, "y0": 2.0, "y255": 253.5, "max_y236": 243.0, "enlarger_flare": 0.0022, "view_flare": 0.0007},
+    "20-agfa-scala-200x":               {"hd_key": "20_agfa_scala200x_std",            "grade": None, "callier_q": 1.00, "iso_offset": 0.000, "target_mid": 0.478, "y0": 0.0, "y255": 254.5, "max_y236": 246.0, "enlarger_flare": 0.0000, "view_flare": 0.0002},
+    "21-kodak-technical-pan":           {"hd_key": "21_kodak_techpan_technidol_9m",    "grade": 2.90, "callier_q": 1.02, "iso_offset": 1.007, "target_mid": 0.484, "y0": 1.5, "y255": 253.5, "max_y236": 243.5, "enlarger_flare": 0.0016, "view_flare": 0.0005},
+    "22-fomapan-400-action":            {"hd_key": "22_foma_fomapan400_microphen_9m",  "grade": 1.85, "callier_q": 1.08, "iso_offset": 0.980, "target_mid": 0.478, "y0": 2.5, "y255": 252.0, "max_y236": 241.0, "enlarger_flare": 0.0025, "view_flare": 0.0008},
+    # Japanese Street & Hard-Print Silver-Gelatin High-Contrast Expansion (clean, tight grain)
+    "23-fuji-neopan-ss-100-seagull":    {"hd_key": "07_kodak_plusx125_d76_5p5m",       "grade": 3.90, "callier_q": 1.09, "iso_offset": 0.910, "target_mid": 0.474, "y0": 0.5, "y255": 254.0, "max_y236": 246.0, "enlarger_flare": 0.0008, "view_flare": 0.0002},
+    "24-fuji-neopan-400-shinjuku-hard": {"hd_key": "16_fuji_neopan400_d76_8p75m",      "grade": 3.85, "callier_q": 1.11, "iso_offset": 0.900, "target_mid": 0.468, "y0": 0.0, "y255": 254.5, "max_y236": 247.5, "enlarger_flare": 0.0006, "view_flare": 0.0001},
+    "25-fuji-acros-100-hard-print":     {"hd_key": "11_fuji_acros100_ii_d76_7m",       "grade": 4.15, "callier_q": 1.04, "iso_offset": 0.935, "target_mid": 0.476, "y0": 0.5, "y255": 254.0, "max_y236": 245.5, "enlarger_flare": 0.0008, "view_flare": 0.0002},
+    "26-fuji-minicopy-hr-ii":           {"hd_key": "21_kodak_techpan_technidol_9m",    "grade": 4.75, "callier_q": 1.07, "iso_offset": 0.785, "target_mid": 0.458, "y0": 0.0, "y255": 255.0, "max_y236": 248.5, "enlarger_flare": 0.0002, "view_flare": 0.0000},
+    "27-kodak-techpan-hc110-hard":      {"hd_key": "21_kodak_techpan_technidol_9m",    "grade": 4.15, "callier_q": 1.04, "iso_offset": 0.945, "target_mid": 0.472, "y0": 0.5, "y255": 254.0, "max_y236": 246.5, "enlarger_flare": 0.0006, "view_flare": 0.0002},
+}
+
+
+def get_film_hd_curve(hd_key: str, digitized_curves: dict | None = None) -> tuple[np.ndarray, np.ndarray]:
+    """Return strictly increasing (log_e, density) H&D arrays for a catalog hd_key."""
+    if hd_key == "TRIX":
+        return TRIX_400_EXT_LOG_E, TRIX_400_EXT_D
+    if hd_key == "HP5":
+        return HP5_400_EXT_LOG_E, HP5_400_EXT_D
+    if hd_key == "XP2":
+        return XP2_400_EXT_LOG_E, XP2_400_EXT_D
+    if digitized_curves is None:
+        import json
+        from pathlib import Path
+        dc_path = Path(__file__).resolve().parent.parent / "data" / "datasheets" / "digitized_curves.json"
+        digitized_curves = json.loads(dc_path.read_text(encoding="utf-8"))
+    pts = digitized_curves[hd_key]["points"]
+    le = np.array([p[0] for p in pts], dtype=np.float64)
+    d = np.array([p[1] for p in pts], dtype=np.float64)
+    order = np.argsort(le)
+    le, d = le[order], d[order]
+    uniq = np.concatenate([[True], np.diff(le) > 1e-6])
+    return le[uniq], d[uniq]
+
+
+def compute_film_target_curve(
+    slug: str,
+    ev_grid: np.ndarray,
+    digitized_curves: dict | None = None,
+) -> np.ndarray:
+    """Compute the physical target sRGB print reflectance (0..255) across ev_grid for any catalog stock."""
+    spec = FILM_CALIBRATION_SPECS[slug]
+    le, d = get_film_hd_curve(spec["hd_key"], digitized_curves)
+    if spec["grade"] is None:
+        # B&W reversal transparency (Agfa Scala 200X): direct projection density -> transmittance
+        f_rev = PchipInterpolator(le, d, extrapolate=True)
+        le_fine = np.linspace(le[0], le[-1], 4000)
+        d_fine = np.clip(f_rev(le_fine), float(np.min(d)), float(np.max(d)))
+        d_min, d_max = float(np.min(d)), float(np.max(d))
+        r_dmax = 10.0 ** (-(d_max - d_min))
+        r_raw = (np.power(10.0, -(d_fine - d_min)) - r_dmax) / max(1.0 - r_dmax, 1e-6)
+        vfl = spec["view_flare"]
+        srgb_rev = linear_to_srgb(np.clip((r_raw + vfl) / (1.0 + vfl), 0.0, 1.0))
+        le_mid = float(le_fine[int(np.argmin(np.abs(srgb_rev - spec["target_mid"])))])
+        return np.interp(le_mid + ev_grid * np.log10(2.0), le_fine, srgb_rev) * 255.0
+
+    ph, pd = get_paper_curve(spec["grade"])
+    srgb_01, _, _, _, _ = jones_cascade(
+        ev_grid, le, d, ph, pd,
+        iso_mid_offset_decades=spec["iso_offset"],
+        callier_gamma=spec["callier_q"],
+        enlarger_flare=spec["enlarger_flare"],
+        camera_flare=0.001,
+        target_mid_srgb=spec["target_mid"],
+        print_viewing_flare=spec["view_flare"],
+        black_point_compensation=True,
+    )
+    return srgb_01 * 255.0
+
+
+def solve_catalog_luma_curve(slug: str, digitized_curves: dict | None = None) -> list[dict[str, float]]:
+    """Solve the exact RapidRAW v1.7.2 post-AgX 12-knot luma curve for a stock in FILM_CALIBRATION_SPECS."""
+    spec = FILM_CALIBRATION_SPECS[slug]
+    evs = np.linspace(-5.5, 3.8, 373)
+    target_255 = compute_film_target_curve(slug, evs, digitized_curves)
+    return solve_v172_luma_curve(
+        evs,
+        target_255,
+        y0_floor=spec["y0"],
+        y255_ceil=spec["y255"],
+        max_y236=spec["max_y236"],
+    )
 
 
 if __name__ == "__main__":

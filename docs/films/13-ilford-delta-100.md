@@ -1,7 +1,7 @@
 # 13. Ilford Delta 100 Professional
 
 **Preset file:** [`presets/13-ilford-delta-100.json`](../../presets/13-ilford-delta-100.json)
-**Family:** Fine & Medium-Speed Daylight  |  **Era:** 1992-present
+**RapidRAW Folder:** `B&W — 2. Modern Clean & Fine Grain`  |  **Family:** Fine & Medium-Speed Daylight  |  **Era:** 1992-present
 **Family peers:** [Kodak T-Max 100](./05-kodak-tmax-100.md), [Fujifilm Neopan Acros 100 II](./11-fuji-acros-100.md), [Ilford Delta 400 Professional](./14-ilford-delta-400.md)
 
 ---
@@ -19,7 +19,7 @@
 | **Measured Simulation Z5 Grain** | `4.75 / 255` RMS, `3.97 px/cycle` at 6224 px |
 | **RapidRAW Micro-Contrast & Glow** | Clarity `5` · Structure `9` · Glow `2` |
 | **RapidRAW Grain Parameters** | Amount `19` · Size `31` · Roughness `30` |
-| **Highlight Shoulder Slopes (`x >= 166`)** | `[1.286, 0.7, 0.227, 0.105]` (strictly concave-down) |
+| **Highlight Shoulder Slopes (`x >= 166`)** | `[1.743, 0.915, 0.541, 0.526]` (strictly concave-down) |
 | **Real 35mm Reference Corpus** | **8 independent scans** from **8 unique photographers** (flickr: 5, wikimedia: 3) |
 
 ---
@@ -32,44 +32,44 @@ Ilford Delta 100 Professional is HARMAN/Ilford's modern tabular answer to Kodak 
 
 ## 3. Sensitometry & Post-AgX Transfer Curve
 
-The tone curve is derived by cascading the digitized manufacturer D–log H negative curve through the darkroom print model (`Ilford Multigrade fiber Grade 1.95 diffusion (Q = 1.03)`), applying ICC Black Point Compensation (paper `D-max = 2.05` -> display `0.008–0.045`), and inverting against RapidRAW v1.7.0's AgX tone mapper with the Ricoh GR IV Monochrome sensor baseline (`-0.5115 EV`).
+The tone curve is derived by cascading the digitized manufacturer D–log H negative curve through the darkroom print model (`Ilford Multigrade fiber Grade 1.95 diffusion (Q = 1.03)`), applying relative-colorimetric ICC Black-Point Compensation so paper `D-max` maps cleanly to deep display blacks, and inverting against RapidRAW v1.7.2's darktable-AgX tone mapper with strictly unimodal S-curve slope continuity.
 
 ![Ilford Delta 100 Professional Transfer Curve](../../renders/films/13-ilford-delta-100/01-transfer-curve.png)
 
-### RapidRAW v1.7.0 Luma Curve Knots (Fritsch-Carlson Hermite)
+### RapidRAW v1.7.2 Luma Curve Knots (Fritsch-Carlson Hermite)
 
 | Input `x` (Post-AgX sRGB) | Output `y` (Film sRGB) | Delta (`y - x`) |
 |---:|---:|---:|
-| `  0.0` | `  2.0` | ` +2.0` |
-| ` 12.0` | `  6.0` | ` -6.0` |
-| ` 26.0` | ` 16.0` | `-10.0` |
-| ` 46.0` | ` 38.0` | ` -8.0` |
-| ` 72.0` | ` 69.0` | ` -3.0` |
-| `102.0` | `105.0` | ` +3.0` |
-| `134.0` | `149.0` | `+15.0` |
-| `166.0` | `197.0` | `+31.0` |
-| `194.0` | `233.0` | `+39.0` |
-| `214.0` | `247.0` | `+33.0` |
-| `236.0` | `252.0` | `+16.0` |
-| `255.0` | `254.0` | ` -1.0` |
+| `  0.0` | `  1.5` | ` +1.5` |
+| ` 12.0` | `  5.1` | ` -6.9` |
+| ` 26.0` | `  9.7` | `-16.3` |
+| ` 46.0` | ` 27.9` | `-18.1` |
+| ` 72.0` | ` 57.5` | `-14.5` |
+| `102.0` | ` 91.7` | `-10.3` |
+| `134.0` | `128.1` | ` -5.9` |
+| `166.0` | `164.5` | ` -1.5` |
+| `194.0` | `213.3` | `+19.3` |
+| `214.0` | `231.6` | `+17.6` |
+| `236.0` | `243.5` | ` +7.5` |
+| `255.0` | `253.5` | ` -1.5` |
 
 ---
 
 ## 4. Empirical Multi-Lighting Validation (Ricoh GR IV Monochrome)
 
-Evaluated via the exact RapidRAW v1.7.0 GPU shader simulation (`scripts/rapidraw_sim.py`) across 7 diverse-lighting DPReview Ricoh GR IV Monochrome 14-bit LinearRaw DNGs (ISO 160 to ISO 12,800), honoring each frame's native `BlackLevel`, `WhiteLevel`, and `BaselineExposure`. Values in parentheses show **Default RapidRAW AgX** baseline for direct comparison.
+Evaluated directly through **RapidRAW v1.7.2's headless Vulkan GPU pipeline** (`baselineExposure: true`, matching the interactive GUI) across 7 diverse-lighting DPReview Ricoh GR IV Monochrome 14-bit LinearRaw DNGs (ISO 160 to ISO 12,800), honoring each frame's native `BlackLevel`, `WhiteLevel`, and `BaselineExposure`. Values in parentheses show **Default RapidRAW v1.7.2 AgX** baseline for direct comparison.
 
 ![Ilford Delta 100 Professional 6-Scene Lighting Contact Sheet](../../renders/films/13-ilford-delta-100/02-lighting-contact-sheet.png)
 
 | DPReview GR IV Monochrome Scene | `p5` (AgX) | `p25` (AgX) | `p50` (AgX) | `p99` (AgX) | `IQR` (AgX) | Clip White `>=253` |
 |---|---:|---:|---:|---:|---:|---:|
-| Portrait / Window (ISO 320) | `2` (`2`) | `6` (`13`) | `51` (`58`) | `239` (`200`) | `111` (`98`) | `0.01%` |
-| Harsh Desert Sun (ISO 160) | `8` (`16`) | `43` (`51`) | `84` (`84`) | `199` (`167`) | `80` (`64`) | `0.00%` |
-| River & Rock (ISO 160) | `5` (`11`) | `27` (`37`) | `100` (`97`) | `220` (`182`) | `163` (`124`) | `0.00%` |
-| Architectural Louvers (ISO 320) | `2` (`0`) | `3` (`1`) | `13` (`22`) | `184` (`155`) | `90` (`91`) | `0.00%` |
-| Studio High-DR (ISO 500) | `2` (`1`) | `7` (`13`) | `51` (`57`) | `252` (`235`) | `116` (`102`) | `0.25%` |
-| Subway Platform (ISO 1250) | `2` (`1`) | `5` (`9`) | `15` (`25`) | `234` (`193`) | `37` (`40`) | `0.09%` |
-| Night Neon Puddle (ISO 12800) | `2` (`0`) | `2` (`0`) | `3` (`3`) | `253` (`243`) | `8` (`17`) | `1.23%` |
+| Portrait / Window (ISO 320) | `3` (`5`) | `8` (`21`) | `50` (`66`) | `239` (`226`) | `117` (`110`) | `0.03%` |
+| Harsh Desert Sun (ISO 160) | `5` (`13`) | `17` (`35`) | `45` (`60`) | `146` (`150`) | `62` (`56`) | `0.00%` |
+| River & Rock (ISO 160) | `4` (`9`) | `10` (`26`) | `59` (`72`) | `168` (`166`) | `128` (`118`) | `0.00%` |
+| Architectural Louvers (ISO 320) | `2` (`1`) | `3` (`5`) | `13` (`30`) | `197` (`182`) | `94` (`102`) | `0.00%` |
+| Studio High-DR (ISO 500) | `3` (`4`) | `7` (`21`) | `49` (`65`) | `252` (`252`) | `125` (`116`) | `0.48%` |
+| Subway Platform (ISO 1250) | `3` (`5`) | `6` (`16`) | `15` (`32`) | `236` (`220`) | `33` (`40`) | `0.17%` |
+| Night Neon Puddle (ISO 12800) | `1` (`0`) | `2` (`1`) | `3` (`6`) | `252` (`252`) | `6` (`21`) | `0.28%` |
 
 ---
 
@@ -94,6 +94,6 @@ To eliminate single-photographer or single-scanner bias, this preset is cross-ch
 
 ## 6. Field Notes for Ricoh GR IV Monochrome
 
-- **Signature look:** Modern ultra-fine Core-Shell elegance (Z5 RMS 4.73/255), luminous creamy highlights (`p99=251`), clean velvety blacks, and crisp architectural detail.
+- **Signature look:** Modern ultra-fine Core-Shell elegance (Z5 RMS 4.78/255), luminous creamy highlights (`p99=252` on Studio High-DR), clean velvety blacks, and crisp architectural detail.
 - **Best subjects on GR IV Monochrome:** Fine-art landscapes, studio portraits, architectural minimalism, high-detail daylight scenes.
 - **Contrast vs family peers:** Slightly smoother highlight shoulder and rounder midtone transition than Kodak T-Max 100; marginally livelier highlight sparkle than Fuji Acros 100 II; much finer grain than FP4+ 125.
