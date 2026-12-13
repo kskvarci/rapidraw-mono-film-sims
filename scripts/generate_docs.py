@@ -789,123 +789,202 @@ def write_readme() -> None:
     total_presets = len(FILMS) + len(DARKROOM_TONERS)
     total_artifacts = len(FILMS) * 3 + 5
 
+    # Concise, evocative storefront taglines for all 27 stocks (each row still links to the full scientific dossier)
+    storefront_blurbs: dict[str, str] = {
+        # Folder 1 — Wide Latitude & Smooth
+        "02-ilford-hp5-plus-400": "Open shadows, creamy highlight roll-off, forgiving everyday documentary classic",
+        "03-ilford-xp2-super-400": "Velvety C-41 chromogenic midtones with unbeatable highlight protection",
+        "04-ilford-fp4-plus-125": "Smooth British daylight silver with deeper blacks and seamless tonal transitions",
+        "07-kodak-plus-x-125": "Golden-age American daylight snap with pearlescent, vintage-smooth highlights",
+        "19-agfa-apx-100": "Sculptural European portrait & street tones with crisp Rodinal edge bite",
+        # Folder 2 — Modern Clean & Fine Grain
+        "05-kodak-tmax-100": "Razor-linear modern tabular emulsion with architectural micro-acutance",
+        "08-kodak-tmax-400": "Finest-grained 400-speed silver film — neutral shadows, crisp modern bite",
+        "11-fuji-acros-100": "Ultra-clean velvet blacks and silky Japanese tonal precision",
+        "13-ilford-delta-100": "Creamy Core-Shell detail with rounder, more luminous highlight roll-off",
+        "14-ilford-delta-400": "Cleaner, tighter grain than HP5+ with classic British open-shadow poise",
+        "21-kodak-technical-pan": "Porcelain-smooth continuous tones and 320 lp/mm virtually grainless clarity",
+        # Folder 3 — Classic Punch & Street
+        "01-kodak-tri-x-400": "Deep graphic shadows, punchy midtone snap, and unmistakable 35mm cubic grit",
+        "16-fuji-neopan-400": "Cult Japanese street stock — deep anchor blacks, electric midtones, tight grain",
+        "12-kodak-double-x-5222": "Classic 35mm monochrome cinema — velvety theater blacks & glowing highlights",
+        "06-ilford-pan-f-plus-50": "Jewel-like slow-speed contrast with deep inky blacks and gleaming whites",
+        "18-agfa-apx-25": "Bottomless Leverkusen velvet blacks and bold, luminous upper-midtone pop",
+        # Folder 4 — High-Speed, Pushed & Gritty
+        "09-ilford-delta-3200": "Smoky charcoal nocturnal floor, soft night-bulb roll-off, bold popcorn grain",
+        "15-kodak-tmax-p3200": "Tighter, punchier night-street 3200-speed grit with crisp tabular texture",
+        "17-fuji-neopan-1600": "Tokyo-night available-light legend — inkier shadows and finer grain than pushed Tri-X",
+        "10-kodak-trix-400-pushed-1600": "Raw 1960s–90s photojournalism grit — crushed graphic blacks and blazing highlights",
+        "20-agfa-scala-200x": "True B&W slide transparency — bottomless projector blacks and shimmering whites",
+        "22-fomapan-400-action": "Old-school Bohemian character — abrupt shadow drop, halation glow, gritty grain",
+        # Folder 5 — High-Contrast Japanese Hard Print
+        "23-fuji-neopan-ss-100-seagull": "Showa-era Tokyo documentary print — lacquer blacks, Grade 4 silver highlights",
+        "25-fuji-acros-100-hard-print": "Glass-clean architectural minimalism — Acros micro-grain meets Grade 4 contrast",
+        "27-kodak-techpan-hc110-hard": "Liquid-mercury GR IV acutance — virtually grainless HC-110 graphic snap",
+        "24-fuji-neopan-400-shinjuku-hard": "Shinjuku night-and-asphalt Grade 4.5 drama without muddy pushed-soup grain",
+        "26-fuji-minicopy-hr-ii": "Provoke-era sumi-ink shadows and chalk-bright concrete — boldest look in the pack",
+    }
+
+    toner_blurbs: dict[str, str] = {
+        "t01-selenium-fiber": "Deep plum-black Dmax with whisper-warm baryta highlights — the classic gallery finish",
+        "t02-warmtone-chlorobromide": "Creamy ivory fiber base and rich chocolate-umber shadows without synthetic yellow",
+        "t03-classic-archival-sepia": "Restrained archival sulfide warmth across midtones & highlights with crisp blacks",
+        "t04-split-selenium-warmtone": "Dual-bath exhibition split — cool eggplant shadows gliding into creamy warm highlights",
+        "t05-gold-chloride-blue-black": "Architectural cool slate-blue metallic sheen with crisp, icy-neutral highlights",
+        "t06-cyanotype-prussian-blue": "Historical ferric Prussian blue shadows tapering into softly tinted cotton rag",
+    }
+
+    def grain_badge(film: dict[str, Any]) -> str:
+        ga = int(film["overrides"]["grainAmount"])
+        if ga <= 6:
+            return "Virtually Grainless"
+        if ga <= 16:
+            return "Ultra-Fine"
+        if ga <= 24:
+            return "Subtle Fine"
+        if ga <= 34:
+            return "Fine"
+        if ga <= 48:
+            return "Classic 35mm"
+        return "Bold / High-ISO"
+
     group_sections = []
-    for grp in PRESET_GROUPS:
+    for idx, grp in enumerate(PRESET_GROUPS, start=1):
         rows = []
         for slug in grp["slugs"]:
             f = FILMS_BY_SLUG[slug]
-            m = METRICS["films"][slug]
-            ov = f["overrides"]
-            z5 = m["grain_z5"]
+            blurb = storefront_blurbs[slug]
             rows.append(
-                f"| {f['num']:02d} | **[{f['name']}](docs/films/{slug}.md)** "
-                f"| `{f['rms_granularity']}` | `{z5['z5_rms_255']:.1f}/255` (`{z5['px_per_cycle_6k']:.1f}px`) "
-                f"| `{ov['grainAmount']}/{ov['grainSize']}/{ov['grainRoughness']}` "
-                f"| {m['real_scans_count']} scans ({m['real_scans_unique_authors']} authors) "
-                f"| [`{slug}.json`](presets/{slug}.json) |"
+                f"| **[{f['name']}](docs/films/{slug}.md)** "
+                f"| {blurb} "
+                f"| {grain_badge(f)} "
+                f"| [`JSON`](presets/{slug}.json) |"
             )
         rows_md = "\n".join(rows)
         group_sections.append(
-            f"### `{grp['name']}` ({len(grp['slugs'])} stocks)\n"
+            f"### {idx}. `{grp['name']}` ({len(grp['slugs'])} stocks)\n"
             f"*{grp['subtitle']}*\n\n"
-            f"| # | Film Stock & Scientific Dossier | Datasheet RMS | Measured Z5 Grain | RapidRAW Grain (A/S/R) | Real 35mm Reference | Preset File |\n"
-            f"|---:|---|---:|---:|---:|---|---|\n"
+            f"| Film Stock *(full dossier)* | Character & Look | Grain | Preset |\n"
+            f"|---|---|---|---|\n"
             f"{rows_md}"
         )
     catalog_sections = "\n\n".join(group_sections)
 
     toner_rows = []
     for t in DARKROOM_TONERS:
-        tn = t["toning"]
+        clean_name = t["name"].replace("Toner: ", "")
         toner_rows.append(
-            f"| `T{t['num']:02d}` | **[{t['name']}](docs/darkroom-toning.md)** "
-            f"| `{tn['shadowHue']}° / {tn['shadowSaturation']}` | `{tn['highlightHue']}° / {tn['highlightSaturation']}` "
-            f"| `{tn['balance']:+d}` | {t['paper_base']} "
-            f"| [`toning/{t['slug']}.json`](presets/toning/{t['slug']}.json) |"
+            f"| **[`T{t['num']:02d}` · {clean_name}](docs/darkroom-toning.md)** "
+            f"| {toner_blurbs[t['slug']]} "
+            f"| [`JSON`](presets/toning/{t['slug']}.json) |"
         )
     toner_table = "\n".join(toner_rows)
 
-    md = f"""# RapidRAW Classic B&W Film Simulations & Darkroom Toners (Ricoh GR IV Monochrome)
+    md = f"""<div align="center">
 
-Scientifically derived, empirically validated **1960s–2000s classic black-and-white film simulation library ({len(FILMS)} film stocks — 22 classic emulsions + 5 subtle-clean Japanese street & high-contrast hard-print stocks — plus {len(DARKROOM_TONERS)} stackable darkroom paper toners)** for **[RapidRAW](https://github.com/CyberTimon/RapidRAW) (v1.7.2+)**, calibrated specifically for the **Ricoh GR IV Monochrome** (14-bit LinearRaw monochrome DNG).
+# Classic B&W Film Simulations for RapidRAW
 
-Every film stock in this repository is derived from **primary manufacturer technical datasheets** (Kodak, Ilford, Fujifilm, Agfa-Gevaert, Foma Bohemia), cascaded through a physical **darkroom Jones-diagram paper model with ICC Black-Point Compensation** (or direct-positive slide transmittance for Agfa Scala 200x), inverted analytically against RapidRAW v1.7.2's **darktable-AgX tone mapper** with strictly unimodal S-curve slope continuity, validated directly through RapidRAW's **headless Vulkan GPU pipeline** across **18 real Ricoh GR IV Monochrome DNGs (ISO 160–25,600)**, and cross-checked against **{total_scans} real 35mm film negative scans from {len(all_authors)} independent photographers**.
+**{len(FILMS)} iconic monochrome film emulsions + {len(DARKROOM_TONERS)} stackable darkroom paper toners**<br>
+Engineered from primary Kodak, Ilford, Fujifilm, Agfa & Foma technical datasheets — GPU-verified on real 14-bit monochrome RAWs for **[RapidRAW v1.7.2+](https://github.com/CyberTimon/RapidRAW)**.
 
-> **Full scientific methodology:** See [`METHODOLOGY.md`](METHODOLOGY.md).
-> **Stackable OKLab darkroom toning guide:** See [`docs/darkroom-toning.md`](docs/darkroom-toning.md).
-> **Sample provenance & attribution:** See [`samples/MANIFEST.md`](samples/MANIFEST.md).
+[**Download All {total_presets} Presets**](presets/bw-film-collection-import.json) &nbsp;·&nbsp; [**Install in 30 Seconds**](#install-in-30-seconds) &nbsp;·&nbsp; [**Browse the 6 Collections**](#the-6-collections) &nbsp;·&nbsp; [**Science & Benchmarks**](METHODOLOGY.md)
 
----
+</div>
 
-## Visual Overview — All {len(FILMS)} B&W Film Stocks & {len(DARKROOM_TONERS)} Stackable Toners
+<br>
 
-### Identical Ricoh GR IV Monochrome Portrait (ISO 320)
-![All 27 B&W Film Simulations on Ricoh GR IV Monochrome Portrait](renders/overview/all-27-portrait-grid.png)
-
-### Sensitometric Scene EV → Display sRGB Transfer Curves (5 Families + Contrast/Grain Map)
-![All 27 Transfer Curves](renders/overview/all-27-transfer-curves.png)
-
-### 100% Native 6224px Grain Ladder (Kodak Tech Pan / Minicopy → Ilford Delta 3200 RMS 28)
-![All 27 Film Grain Ladder at 100%](renders/overview/all-27-grain-ladder-100pct.png)
-
-### Stackable Darkroom Paper Toners (OKLab `presetType: "tool"` Overlay)
-![Stackable B&W Darkroom Paper Toners](renders/overview/darkroom-toning-sheet.png)
-
-### High-Dynamic-Range Studio Window Stress Test (ISO 500)
-![All 27 Film Simulations High-DR Stress Test](renders/overview/all-27-highdr-grid.png)
+![One RAW Frame. Four Darkroom Voices.](renders/showcase/01-hero-four-voices.png)
 
 ---
 
-## The {len(FILMS)}-Film Catalog (5 Shooting-Intent Folders · `presetType: "style"`)
+## Why This Pack Feels Different
 
-Organized directly inside RapidRAW from softest/widest-latitude to boldest high-contrast Japanese hard-print renderings. Click any film name to inspect its full scientific dossier (datasheet analysis, 12-knot curve, 6-scene lighting contact sheet, multi-source real 35mm scans, and 100% native pixel crops).
-
-{catalog_sections}
+- **Real Film Sensitometry, Not Random Sliders** — Every tone curve is derived from published manufacturer H&D datasheets, cascaded through physical darkroom paper grades, and analytically inverted for RapidRAW v1.7.2's darktable-AgX engine. HP5 opens shadows like HP5; Tri-X bites like Tri-X; Acros stays whisper-clean.
+- **Organized by Shooting Intent** — No flat wall of 30 names. All {len(FILMS)} stocks arrive pre-sorted inside RapidRAW into **5 intuitive folders**, ordered from forgiving wide-latitude classics to bold, low-grain Japanese street hard prints.
+- **Non-Destructive, Stackable Darkroom Toning** — Layer **6 authentic OKLab chemical toners** (Selenium, Warmtone, Archival Sepia, Split-Tone, Gold Chloride, Cyanotype) over *any* active film without altering its curve or grain — then dial dilution `0–100%` with RapidRAW's Preset Intensity slider.
+- **Calibrated on Ricoh GR IV Monochrome · Works on Every Camera** — Dialed in across 18 real 14-bit GR IV Monochrome DNGs (ISO 160–25,600) and equally clean on Leica Monochrom, Pentax K-3 III Monochrome, and any Bayer color RAW (Fujifilm, Sony, Nikon, Canon, GR III/IV).
 
 ---
 
-## The {len(DARKROOM_TONERS)} Stackable Darkroom Paper Toners (`{TONING_FOLDER_NAME}` · `presetType: "tool"`)
+## Before & After — Zero Manual Sliders
 
-Every toner stacks cleanly on top of **any** active film stock without altering its tone curve, micro-contrast, glow, or 35mm grain, and responds smoothly to RapidRAW's **Preset Intensity** slider (`0–100%`). See [`docs/darkroom-toning.md`](docs/darkroom-toning.md) for darkroom chemistry details.
+Every preset transforms flat digital monochrome RAW directly into a darkroom-inspired silver-gelatin print in one click while keeping your exposure, white balance, crop, and masks untouched.
 
-| ID | Toner Preset | Shadow (`H / S`) | Highlight (`H / S`) | Balance | Reference Darkroom Paper | Preset File |
-|---|---|---|---|---:|---|---|
+![From Flat Digital RAW to Silver-Gelatin Print](renders/showcase/02-before-after-stories.png)
+
+---
+
+## Install in 30 Seconds
+
+1. **Download** [`presets/bw-film-collection-import.json`](presets/bw-film-collection-import.json) *(on GitHub, click the **Download raw file** icon or **Raw → Save As**)*.
+2. **Import** inside **RapidRAW v1.7.2+**: open **Presets** → **Import Presets** → select the downloaded JSON file.
+3. **Shoot & stack**: all **6 folders (`B&W — 1.` through `B&W — 6.`)** appear immediately in your Presets panel.
+
+> [!TIP]
+> **Safe switching & non-destructive stacking:** Switching between any of the {len(FILMS)} film stocks preserves your frame **Exposure**, Crop/Transform, Masks, Lens Profile, and AI Denoise while cleanly resetting curves, grain, and toning. Applying any toner from **`B&W — 6. Darkroom Toning (Stackable)`** layers cleanly over your active film and responds smoothly to RapidRAW's **Preset Intensity** slider (`0–100%`).
+
+<details>
+<summary><strong>Linux / macOS Automated CLI Install</strong> (merges directly into RapidRAW without touching your user presets)</summary>
+
+```bash
+python3 scripts/build_presets.py --install
+```
+
+Validates all {len(FILMS)} film curves and {len(DARKROOM_TONERS)} toners, builds fresh JSONs, and merges all 6 organized folders into `~/.local/share/io.github.CyberTimon.RapidRAW/presets/presets.json` while preserving your existing presets.
+
+</details>
+
+---
+
+## True 35mm Silver Grain — Calibrated to Manufacturer RMS
+
+Grain scales continuously from virtually grainless micro-emulsions (`Kodak Technical Pan`, `RMS 4`) and subtle-clean Japanese hard prints (`Acros 100 Hard Print`, `Shinjuku Hard`) all the way to bold nocturnal silver storms (`Ilford Delta 3200`, `RMS 28`).
+
+![True 35mm Silver Grain — 200% Native 6K Pixel Loupe](renders/showcase/03-grain-100pct.png)
+
+---
+
+## Stackable Darkroom Paper Toning
+
+In a real darkroom, film emulsion and paper toning are two separate decisions. Apply **any** of the {len(FILMS)} film stocks first, click **any** toner in **`{TONING_FOLDER_NAME}`**, and use RapidRAW's **Preset Intensity** slider like chemical tray dilution (`0–100%`).
+
+![Stackable Darkroom Paper Toning](renders/showcase/04-darkroom-toning.png)
+
+| Stackable Toner *(chemistry guide)* | Look & Paper Feel | Preset |
+|---|---|---|
 {toner_table}
 
 ---
 
-## Installation (RapidRAW v1.7.2+)
+## The 6 Collections
 
-### Option A — One-Click Import inside RapidRAW (Recommended)
-1. Download [`presets/bw-film-collection-import.json`](presets/bw-film-collection-import.json) (or any individual `presets/NN-*.json` / `presets/toning/tNN-*.json` file).
-2. Open **RapidRAW** → **Presets** panel → **Import Presets** → select the JSON file.
-3. All {len(FILMS)} film stocks appear in 5 shooting-intent folders (**`B&W — 1. Wide Latitude & Smooth`** through **`B&W — 5. High-Contrast Japanese Hard Print`**) and all {len(DARKROOM_TONERS)} stackable toners appear under **`{TONING_FOLDER_NAME}`**.
+Click **any film name** to open its complete scientific dossier — including manufacturer datasheet analysis, 12-knot transfer curve, 6-scene lighting contact sheet, independent real 35mm scans, and 100% native pixel crops.
 
-### Option B — Automated CLI Install (Linux / macOS)
-```bash
-python3 scripts/build_presets.py --install
-```
-This validates all {len(FILMS)} film curves + {len(DARKROOM_TONERS)} toners, builds fresh JSONs, and safely merges all 6 organized folders into `~/.local/share/io.github.CyberTimon.RapidRAW/presets/presets.json` (upgrading any legacy flat `B&W Film` folder automatically without touching your other user presets).
+{catalog_sections}
 
-### Switching & Stacking Behavior
-- **Film Stocks (`presetType: "style"`):** Preserve frame-level **Exposure**, White Balance, Crop/Transform, Masks, Lens Profile, and AI Denoise; cleanly reset curves, tone mapper (`agx`), clarity, structure, glow, grain, and neutral monochrome toning when switching stocks.
-- **Darkroom Toners (`presetType: "tool"`):** Write **only** `monochromeEnabled` + `monochromeToning`, so they stack non-destructively over any active film simulation and scale smoothly with RapidRAW's intensity slider.
+### 6. `{TONING_FOLDER_NAME}` ({len(DARKROOM_TONERS)} toners)
+*Stackable OKLab darkroom paper baths — [see visual showcase & table above](#stackable-darkroom-paper-toning) or read the [full toning chemistry guide](docs/darkroom-toning.md).*
 
 ---
 
-## Why Calibrate Specifically for the Ricoh GR IV Monochrome?
+## Under the Hood — Science, Full 27-Stock Reference Grids & Reproducibility
 
-> **Works on any camera in RapidRAW v1.7.2+:** Because every preset sets `monochromeEnabled: true` and calibrates in scene-referred post-AgX luminance space, all 27 film stocks and 6 stackable toners also work cleanly on Leica Monochrom, Pentax K-3 III Monochrome, and standard Bayer color RAWs (Fujifilm, Sony, Nikon, Canon, Ricoh GR III/IV, etc.). On color sensors you can optionally tweak RapidRAW's monochrome channel mixer after applying a stock to emulate yellow/orange/red/green glass filters.
+Every preset in this repository is backed by reproducible physics, live headless Vulkan GPU validation across 18 Ricoh GR IV Monochrome DNGs (ISO 160–25,600), and cross-checks against **{total_scans} real 35mm film negative scans from {len(all_authors)} independent photographers**.
 
-1. **No Bayer CFA:** Every pixel captures full visible luminance directly; there is no RGB channel mixer to emulate film spectral sensitivity (use physical yellow/orange/red/green glass filters on the lens when desired, just as with real silver film).
-2. **Dynamic DNG `BaselineExposure`:** The GR IV Monochrome shifts `BaselineExposure` from `-0.506 EV` at ISO 160 to `+0.494 EV` at ISO 320 and `+0.306 EV` at ISO 12,800–25,600. RapidRAW applies this automatically before tone mapping, so calibrating in post-AgX scene-referred space guarantees consistent film contrast across the entire ISO range.
-3. **Native 6K Grain Scaling:** RapidRAW scales procedural film grain relative to `min(W, H) / 1080`. All {len(FILMS)} grain recipes are calibrated specifically for the GR IV Monochrome's `6224×4160` active sensor area (`6192×4128` DNG `DefaultCropSize` output) so 35mm grain particle size (`3.4–5.5 px/cycle`) and RMS amplitude (`1.1–17.9 / 255`) track official manufacturer RMS granularity from Kodak Technical Pan (`RMS < 4`) to Ilford Delta 3200 (`RMS 28`).
+- **Deep-Dive Guides:** [`METHODOLOGY.md`](METHODOLOGY.md) *(sensitometry, Jones-diagram cascade, darktable-AgX inversion & 6-axis optical benchmarks)* · [`docs/darkroom-toning.md`](docs/darkroom-toning.md) *(OKLab toning chemistry)* · [`samples/MANIFEST.md`](samples/MANIFEST.md) *(DNG & scan attribution)*
+- **Full 27-Stock Reference Sheets:** [All 27 Portraits](renders/overview/all-27-portrait-grid.png) · [All 27 High-DR Stress Test](renders/overview/all-27-highdr-grid.png) · [All 27 Transfer Curves](renders/overview/all-27-transfer-curves.png) · [All 27 Grain Ladder (100%)](renders/overview/all-27-grain-ladder-100pct.png) · [Full Toning Proof Sheet](renders/overview/darkroom-toning-sheet.png)
 
----
+<details>
+<summary><strong>Why calibrate specifically on the Ricoh GR IV Monochrome?</strong> (and tips for Bayer color RAWs)</summary>
 
-## Reproducing the Validation & Renders
+1. **Pure Luminance Sensor (No Bayer CFA):** Every pixel captures full visible luminance directly; physical yellow, orange, red, or green glass lens filters emulate film spectral sensitivity just as with silver film. *(On Bayer color RAWs, you can also adjust RapidRAW's monochrome channel mixer after applying any preset.)*
+2. **Dynamic DNG `BaselineExposure`:** The GR IV Monochrome shifts `BaselineExposure` from `-0.506 EV` (ISO 160) to `+0.494 EV` (ISO 320) and `+0.306 EV` (ISO 12,800–25,600). Calibrating in post-AgX scene-referred space keeps film contrast consistent across every ISO.
+3. **Native 6K Grain Scaling:** RapidRAW scales procedural grain relative to `min(W, H) / 1080`. All {len(FILMS)} grain recipes are calibrated to the GR IV Monochrome's `6224×4160` active sensor area (`6192×4128` DNG `DefaultCropSize` output) so grain pitch (`3.4–5.5 px/cycle`) and Zone V RMS (`1.1–17.9 / 255`) track official manufacturer RMS granularity.
 
-All datasheets, digitized curves, shader simulator, preset builder, 6-axis optical benchmark, and contact-sheet generators live in this repository:
+</details>
+
+<details>
+<summary><strong>Reproducing the Build, 6-Axis Benchmarks & GPU Renders</strong></summary>
 
 ```bash
 # 1. Digitize primary manufacturer PDF datasheets (vector extraction + 300 DPI verification)
@@ -914,23 +993,27 @@ python3 scripts/digitize_datasheets.py
 # 2. Rebuild and validate all {len(FILMS)} film presets + {len(DARKROOM_TONERS)} stackable darkroom toners
 python3 scripts/build_presets.py
 
-# 3. Run full {len(FILMS)}-film x 7-scene live GPU validation + darkroom toning sheet ({total_artifacts} proof artifacts)
+# 3. Run full {len(FILMS)}-film x 7-scene live GPU validation + overview sheets ({total_artifacts} proof artifacts)
 python3 scripts/validate_and_render.py --engine gpu
 
-# 4. Run 6-axis ISO/ANSI B&W optical benchmark (step-wedge sensitometry, grain PSD, slanted-edge MTF)
+# 4. Render the 4 large-format README storefront showcase plates on GPU
+python3 scripts/render_showcase.py
+
+# 5. Run 6-axis ISO/ANSI B&W optical benchmark (step-wedge sensitometry, grain PSD, slanted-edge MTF)
 python3 scripts/benchmark_6axis.py
 
-# 5. Regenerate all {len(FILMS)} dossiers, darkroom toning guide, samples/MANIFEST.md, and README.md
+# 6. Regenerate all {len(FILMS)} dossiers, darkroom toning guide, samples/MANIFEST.md, and README.md
 python3 scripts/generate_docs.py
 ```
 
----
+</details>
 
-## Repository Layout
+<details>
+<summary><strong>Repository Layout</strong></summary>
 
 ```text
 rapidraw-mono-film-sims/
-├── README.md                              # Project overview & {total_presets}-preset catalog
+├── README.md                              # Product overview & {total_presets}-preset catalog
 ├── METHODOLOGY.md                         # Full scientific & engineering methodology
 ├── LICENSE                                # MIT License
 ├── presets/
@@ -943,7 +1026,8 @@ rapidraw-mono-film-sims/
 │   ├── darkroom-toning.md                 # OKLab darkroom paper toning chemistry & guide
 │   └── films/01..27-*.md                  # Complete per-film scientific dossiers
 ├── renders/
-│   ├── overview/                          # 5 master comparison sheets ({len(FILMS)}-film + toning)
+│   ├── showcase/                          # 4 large-format editorial storefront plates (GPU-rendered)
+│   ├── overview/                          # 5 master 27-film & toning comparison sheets
 │   └── films/01..27-*/                    # Standardized 3-artifact proof pack per stock
 ├── data/
 │   ├── datasheets/                        # Digitized D-log H curves (JSON) + manufacturer PDFs
@@ -959,8 +1043,11 @@ rapidraw-mono-film-sims/
     ├── fetch_multisource_scans.py         # Multi-source real-35mm scan harvester
     ├── build_presets.py                   # Strict validator, builder, and live installer
     ├── validate_and_render.py             # 7-scene live GPU validator & {total_artifacts}-image proof-pack renderer
+    ├── render_showcase.py                 # 4-plate large-format storefront showcase renderer
     └── generate_docs.py                   # Dossier, toning guide, manifest, and README generator
 ```
+
+</details>
 
 ---
 
